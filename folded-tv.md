@@ -6,6 +6,8 @@
 
 Two Gaussian models can have identical pairwise magnitude distributions but different total variation distances from independence. Under a fixed factor bound the first two asymptotic terms depend only on absolute correlations. At the next order the **sign of a product around three coordinates** enters.
 
+The [independent audit](folded-audit.md) recovers the uniform bound via a [product risk estimate](product-risk.md) and computes a candidate nonzero limit of the $n$-scaled remainder on a single pair.
+
 ## 1. Statement
 
 Use the [simple alternatives and notation](folded-factors.md) for $n$ iid Gaussian rows with specified unit marginals and correlation matrix $R=(\rho_{ij})$. Compare magnitudes against independent matched marginals. Let $D^2=\sum_{i<j}\rho_{ij}^4$, $h=\sqrt n D$. Write

@@ -4,7 +4,7 @@
 
 [Comparison with spherical noise](orbits.md) · [Sign-flip test with sharp power](hub-flips.md) · [Checks](check_orbits.py)
 
-The [independent audit](folded-factors.md) proves the same curve for any fixed number of factors, including pure factor coordinates. A [higher-order expansion](folded-tv.md) explains the finite-sample error in the original two-column simulation and identifies a signed triangle correction. [Code](folded_score.py) · [Additional checks](check_folded.py)
+The [independent audit](folded-factors.md) proves the same curve for any fixed number of factors, including pure factor coordinates. A [higher-order expansion](folded-tv.md) explains the finite-sample error in the original two-column simulation and identifies a signed triangle correction. [Direct first-moment proof](folded-audit.md) · [Code](folded_score.py) · [Additional checks](check_folded.py)
 
 Flipping independent fair signs destroys the original signs but keeps *all* the magnitudes. This note gives a sharp total variation comparison with independent Gaussian noise having the same marginal variances. It concerns a fixed alternative at each dimension, so a distinguishing test may know the loadings. It does not give a minimax threshold for unknown directions.
 

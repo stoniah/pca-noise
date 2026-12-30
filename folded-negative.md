@@ -200,6 +200,8 @@ C p^{d/2} B^{m-d}(1-2^{-d})^p .
 $$
 This is exponentially small. The distinct-row argument has a close precedent in [Borgs et al., Lemma 3.8, especially (4)](https://arxiv.org/pdf/cond-mat/0501760#page=17). Together these cases prove (7).
 
+An [exact count of distinct sign classes losing rank](folded-audit.md#3-a-stress-test-outside-the-assumptions) independently checks this exceptional contribution for all four moments.
+
 ## 5. From rows to the experiment
 
 Consider first $nV\to h^2<\infty$ with $n\to\infty$. Write $Z=L-1$. We have $\mathbb E_Q Z=0$ and $n\mathbb E_Q Z^2\to h^2$ by (6). We check the triangular-array Lindeberg condition.

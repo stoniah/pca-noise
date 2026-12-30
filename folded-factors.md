@@ -6,6 +6,8 @@
 
 **Any fixed number of factors gives the same total variation curve.** The proof allows pure factor coordinates and arbitrarily many small loadings. It also shows why the fourth powers of correlations alone cannot characterize arbitrary Gaussian covariance matrices. One almost deterministic linear relation can survive folding even when all correlations are small.
 
+A [second proof](folded-audit.md) bounds the original likelihood in first absolute moment by a finite Hermite sum. It also checks mutual contiguity without modifying the product law.
+
 ## 1. Statement
 
 Observe the absolute values of $n$ iid centered Gaussian rows, after dividing by their specified nonzero marginal standard deviations. Equivalently, attach independent fair signs to these magnitudes. Magnitudes are recoverable from the signed output and the reverse operation is a probability kernel. Let $P$ denote the product law under the specified row correlation $R$, and $Q$ the product law under independence. We use total variation in $[0,1]$. Write
