@@ -4,6 +4,8 @@
 
 ## What is checked
 
+The [contour proof guide](contour-descent.md) gives the precise recurrence assumptions, weight accounting, endpoint choices, coefficient multiplicities and a separate one-variable consistency theorem.
+
 These are general finite identities. The count weights can be arbitrary, even signed, and the support can be any finite subset of the natural numbers. The proofs use neither an eigenvalue distribution nor an asymptotic approximation.
 
 | Manuscript step | Lean result | Scope |
@@ -13,6 +15,10 @@ These are general finite identities. The count weights can be arbitrary, even si
 | [Finite auxiliary functions](edge-count.md#1-statement) | [`auxiliary_split`, `ordinary_split` and `branch_difference`](Bornemann/Count.lean) | Decompose the two signed products and extract their exact difference over a commutative ring. |
 | [Finite counterpart of (1)](edge-count.md#1-statement) | [`reconstruct_regular`, `numerator_error` and `reconstruct`](Bornemann/Count.lean) | Prove the regular identity, calculate the error of any numerator, then recover the quotient formula for either nonzero root over a field with $2\ne0$. |
 | [Pair interaction below (9)](edge-contour.md#5-integration-by-parts-closes-the-calculation) | [`oddPair_telescopes`, `pair_interaction`, `interaction_balance` and `contour_pairs`](Bornemann/Interaction.lean) | Prove the polynomial cancellation for every positive odd exponent and its rational version away from both diagonals. |
+| [Weight descent and evaluation of (9)](contour-descent.md#1-the-input-and-the-conditional-theorem) | [`hits_product`, `step_descent`, `operator_correct` and `derivative_support`](Bornemann/Descent.lean) | Construct the integer operator for every word. Evaluation assumes permutation symmetry, the terminal derivative values and the recursion. The weight proof needs none of these. |
+| [Endpoint substitution](contour-descent.md#3-restoring-the-endpoint) | [`principal`, `taylor_support`, `extremal_iff` and `near_top`](Bornemann/Leading.lean) | Prove termwise order, degree, congruence and the equality cases, including the order-zero input. |
+| [Highest coefficients (1)–(2)](edge-contour.md#1-statement) | [`extremal_terms`, `near_terms`, `slot_unique` and `leading_factor`](Bornemann/Coefficient.lean) | Count the contributing terms per word and compute their scalar factors. The Pfaffian insertion coefficients are external inputs. |
+| [One-variable check](contour-descent.md#4-independent-checks-and-limitations) | [`single_law`, `single_correct` and `forced_coefficients`](Bornemann/Single.lean) | Verify all three hypotheses algebraically for the formal integrated Airy recursion with arbitrary initial values and determine both signed multipliers. |
 
 ### Signs
 
@@ -54,8 +60,8 @@ lake --wfail build
 lake env lean -DwarningAsError=true CheckAxioms.lean
 ```
 
-The [first command](fetch-mathlib.sh) runs the pinned cache helper through Lean’s interpreter to download precompiled dependencies. This avoids a native linker incompatibility on some macOS systems. Keep the committed manifest. The ordinary [check script](check.sh) runs the last two commands alongside the Python checks. [The axiom audit](CheckAxioms.lean) inspects the transitive dependencies of all safe declarations in the imported Bornemann, RankBound and Witness modules, including private helpers. Unsafe compiler specializations are excluded as starting points. The dependency traversal itself is unfiltered. It allows only `propext`, `Classical.choice` and `Quot.sound`. A placeholder or an added axiom fails this check. The two older proofs still import only Std.
+The [first command](fetch-mathlib.sh) runs the pinned cache helper through Lean’s interpreter to download precompiled dependencies. This avoids a native linker incompatibility on some macOS systems. Keep the committed manifest. The ordinary [check script](check.sh) runs the last two commands alongside the Python checks, including a [finite comparison of 987 words](check_descent.py) using the [Lean driver](CheckDescent.lean). [The axiom audit](CheckAxioms.lean) inspects the transitive dependencies of all safe declarations in the imported Bornemann, RankBound and Witness modules, including private helpers. Unsafe compiler specializations are excluded as starting points. The dependency traversal itself is unfiltered. It allows only `propext`, `Classical.choice` and `Quot.sound`. A placeholder or an added axiom fails this check. The two older proofs still import only Std.
 
 ## Remaining proof obligations
 
-The all-orders argument for the classical white ensembles remains a candidate hand proof. Formalization has yet to reach the skew inverse, Pfaffian identities, derivative-order recurrence, shared wave estimates, endpoint regularity or uniform remainders. Agreement of [the contour](edge-contour.md) and [exterior](edge-exterior.md) algorithms at finite orders gives no bound at arbitrary order. [Hypotheses I and II and conditional Theorem 3.4](https://sigma-journal.com/2026/047/sigma26-047.pdf#page=15) remain outside this Lean result. The normalized PCA and conditional randomization estimates require additional arguments.
+The all-orders argument for the classical white ensembles remains a candidate hand proof. Formalization has yet to reach the skew inverse, Pfaffian identities, derivation of (9) by integration, insertion support, shared wave estimates, endpoint regularity or uniform remainders. Agreement of [the contour](edge-contour.md) and [exterior](edge-exterior.md) algorithms at finite orders gives no bound at arbitrary order. [Hypotheses I and II and conditional Theorem 3.4](https://sigma-journal.com/2026/047/sigma26-047.pdf#page=15) remain outside this Lean result. The normalized PCA and conditional randomization estimates require additional arguments.

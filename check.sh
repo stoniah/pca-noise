@@ -53,4 +53,5 @@ python_bin="${PYTHON:-python3}"
 lake env lean --version
 lake --wfail build
 lake env lean -DwarningAsError=true CheckAxioms.lean
+"$python_bin" -B check_descent.py
 printf '%s\n' 'All checks passed'

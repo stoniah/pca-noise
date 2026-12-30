@@ -156,7 +156,7 @@ For fixed $j$, stability under appending zero gives one polynomial in the power 
 
 ## 5. Integration by parts closes the calculation
 
-[Lean verification](formalization.md#pair-interaction-in-the-contour-recurrence) covers the rational pair identity and diagonal cancellation below (9) for every positive odd exponent. The analytic integration step and the derivative-order induction remain hand arguments.
+[Lean verification](formalization.md#pair-interaction-in-the-contour-recurrence) covers the rational pair identity and diagonal cancellation below (9) for every positive odd exponent. The [executable formal reduction](contour-descent.md) proves the derivative-order induction for any input word with the stated weight bounds. Its evaluation as an integral assumes (9), permutation symmetry and the terminal derivative identity. The analytic integration step remains a hand argument.
 
 For any positive odd $k$ and polynomial $A$ in the odd power sums, let
 $$
@@ -184,6 +184,8 @@ Give $P_l$ weight $l$. The right side in (9) lowers power-sum weight by two in t
 Return to the original endpoint by evaluating at $\chi(s)=s+c h s^2+O(h^2)$, from (3). At order $j$, an input term at order $l$ acquires at most $j-l$ additional derivatives. A Taylor term acquiring $a$ derivatives replaces $s^p\partial_s^k$ by a multiple of $s^{p+j-l+a}\partial_s^{k+a}$. Thus the order remains at most $2j$ and the congruence persists. All operations use rational polynomial coefficients in $\tau$. The parameter degree is at most $j$ as in [the first proof](edge-exterior.md#5-cutting-the-order-from-five-times-the-index-to-twice-the-index). This establishes the linear form by a second route.
 
 ## 6. The top-degree Pfaffian is a change of spectral coordinate
+
+[The endpoint proofs](contour-descent.md#3-restoring-the-endpoint) verify the multiplicity, sign and Taylor factors for (1)–(2) per word. The derivation of the Pfaffian insertion coefficients below remains a hand proof.
 
 Retain at order $j$ only terms of total degree $2j$ in the contour variables, keeping $S$ at order zero. For $T=h z^2$, put
 $$
