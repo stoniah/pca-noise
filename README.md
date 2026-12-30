@@ -4,6 +4,12 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/2026-12-30.md)
 
+## Noise after regression
+
+How accurately can two residual columns determine the variance of their inner product? For a known rank-$r$ orthogonal projection in $n$ rows, the [minimax note](overlap.md) derives matching upper and lower bounds. The worst-case root mean squared error for the variance **divided by residual rank** is of order $\min(\sqrt n/r,r^{-1/3})$. The estimator works even when the entrywise square of the projection is singular. The proof assumes independent centered errors, variances between 0.5 and 1.5, bounded fourth moments and access only to residuals.
+
+The [two-column application](residual-test.md) explains why subtracting means within pairs can make a nominal 5% exhaustive sign-flip test reject about **16.58%** of the time on independent Gaussian noise. A variance-adjusted scalar comparison restores asymptotic calibration under the stated assumptions. [NumPy implementation](overlap.py) · [Simulation](simulate_overlap.py)
+
 ## Center once or twice?
 
 [Centering and null calibration](centering.md) studies a fixed number of columns as the sample grows. With independent mean-zero entries, bounded fourth moments and positive pairwise variance overlap, centering once before sign flips gives asymptotically uniform exhaustive p-values. Centering **each flipped reference again** can inflate the false-positive rate even with independent Gaussian columns.
@@ -61,7 +67,7 @@ python3 -B bounds.py
 sh check.sh
 ```
 
-The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib build is needed. The Python checks in the table use only the standard library. The separate optional simulation uses NumPy and runs with `python3 -B simulate_centering.py`.
+The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib build is needed. The Python checks in the table use only the standard library. Optional NumPy simulations run with `python3 -B simulate_centering.py` and `python3 -B simulate_overlap.py`.
 
 | File | What it checks |
 | --- | --- |
@@ -70,6 +76,7 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [extensions.py](extensions.py) | Two disjoint squares, independent cycle bias, and a case with overlapping cycles. |
 | [check_theta.py](check_theta.py) | Rational checks of the [parallel-path calculator](theta.py), ordering of 32 classes and spectral separation on one weighted grid. |
 | [calibration.py](calibration.py) | Angular integration for the Gaussian centering example and a numerical check of the finite-draw limit. |
+| [check_overlap.py](check_overlap.py) | Exact frame and mixture identities, asymmetric residual moments, and numerical integration for the paired example. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 
