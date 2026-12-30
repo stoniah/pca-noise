@@ -26,7 +26,7 @@ $$
 \|f_n-f_1\|_\infty\longrightarrow0,
 \tag{1}
 $$
-where $f_1$ denotes the real Tracy–Widom density. The rate in (1) compares the two **finite-dimensional** profiles. A [later comparison with the shifted Wishart density](edge-normalization.md) gives a rate for that comparison, and a [Tracy–Widom expansion for all comparable dimensions](edge-parity.md) on any fixed half-line bounded below.
+where $f_1$ denotes the real Tracy–Widom density. The rate in (1) compares the two **finite-dimensional** profiles. A [later comparison with the shifted Wishart density](edge-normalization.md) gives a rate for that comparison, and a [Tracy–Widom expansion for all comparable dimensions](edge-parity.md) that now extends to [all thresholds](edge-global.md).
 
 In particular, for every bounded interval $I$ of positive length,
 $$

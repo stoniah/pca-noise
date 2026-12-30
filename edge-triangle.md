@@ -47,7 +47,7 @@ with independent standard normals. In particular $n^{4/3}\|\sup_x|F^*(x)-F(x-D)|
 
 **Permutation consequence.** For independent unit columns in the centered subspace of $\mathbb R^{n+1}$, average independent permutations within each column instead. With the same $n$-dimensional fresh CDF, the root mean square supremum distance is $o(n^{-8/3})$. This also holds for independent signed permutations on the uncentered $n$-dimensional spheres. A [later calculation](edge-permutation.md) obtains the first nonzero term at order $n^{-10/3}$. Centering changes the permitted action. Entry signs on the centered subspace in its original coordinates are outside (2).
 
-The statements use the exact finite-dimensional fresh distribution, equal column lengths and exhaustive randomization. They imply no error rate for replacing $F$ by its limiting CDF. For a finite-sample warning see Section 7.
+The statements use the exact finite-dimensional fresh distribution, equal column lengths and exhaustive randomization. They imply no error rate for replacing $F$ by its limiting CDF. For a finite-sample warning see Section 7. A [separate comparison](edge-global.md) quantifies the error from substituting a Tracy–Widom density in the leading conditional effect.
 
 ## 2. Spectral inputs and notation
 

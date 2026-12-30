@@ -36,7 +36,7 @@ $$
 \end{aligned}
 \tag{2}
 $$
-The first line uses [Ma's Theorem 1](https://arxiv.org/pdf/1203.0839#page=4) only at unequal dimensions with even minimum. A fixed lower endpoint remains necessary for **this proof** of (2). The bound on adjacent sizes (1) is global.
+The first line uses [Ma's Theorem 1](https://arxiv.org/pdf/1203.0839#page=4) only at unequal dimensions with even minimum. A fixed lower endpoint remains necessary for **this proof** of (2). The bound on adjacent sizes (1) is global. A [relative determinant comparison](edge-global.md) removes the restriction on the threshold. It records the analytic continuation issue at $|n-p|=1$ and bypasses that kernel endpoint by deleting up to three columns.
 
 **Unit columns.** Set $g=p/n$, $b=(1+\sqrt g)^2$, $h=b^{2/3}g^{-1/6}n^{-2/3}$ and $a=b/(nh\sqrt g)$. Use $F_C,f_C$ for the CDF and density of the largest Gram root after normalizing each column, subtracting $b$ and dividing by $h$. Then uniformly for $x\ge s_0$,
 $$
@@ -130,7 +130,7 @@ $$
 F_W(x)=F_1(x+a/2)+O(n^{-2/3}),\qquad
 f_W(x)=f_1(x+a/2)+O_\varepsilon(n^{-2/3+\varepsilon}).
 $$
-Apply [the normalization and midpoint formulas (1)–(2)](edge-normalization.md#1-statement). They evaluate the raw reference at $x+2a$ for the normalized law and the raw density at $x+a$ for the permutation coefficient. Since $\|S\|_2=O(n^{-10/3})$ and $\varepsilon$ may be small, this gives (3). Equivalently, the leading correlation center is $(\sqrt{n-5/2}+\sqrt{p-5/2})^2/n$ to this accuracy. The full-line rate of approximation by the limiting law remains open here.
+Apply [the normalization and midpoint formulas (1)–(2)](edge-normalization.md#1-statement). They evaluate the raw reference at $x+2a$ for the normalized law and the raw density at $x+a$ for the permutation coefficient. Since $\|S\|_2=O(n^{-10/3})$ and $\varepsilon$ may be small, this gives (3). Equivalently, the leading correlation center is $(\sqrt{n-5/2}+\sqrt{p-5/2})^2/n$ to this accuracy. The [later proof](edge-global.md) supplies the full-line rate.
 
 ## 6. Direct finite CDF comparison
 
