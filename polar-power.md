@@ -33,7 +33,7 @@ $$
 $$
 Here $\Phi$ is the standard normal CDF. The same holds for two independent Gaussian observations with the same arbitrary unknown mean and covariance. The separation is in mean squared eigenvalue deviation. The scale $1/d$ has order $r^{-3/10}$ on this sequence.
 
-The power jump is pointwise in fixed $t$. At $t=w^2$ the off-diagonal entries can still supply the entire required mass. At any strictly larger fixed value the diagonal must contribute on a scale detected with probability tending to one. No transition window or sharp constant over other designs is claimed.
+The power jump is pointwise in fixed $t$. At $t=w^2$ the off-diagonal entries can still supply the entire required mass. At any strictly larger fixed value the diagonal must contribute on a scale detected with probability tending to one. A [separate boundary audit](polar-boundary.md) proposes the transition on the finer $r^{-1/2}$ scale for this design. In its notation $z=q^5(H_0/w^2-1/d)$, the test below can miss the increase for fixed $z>2$. Its fixed-$t$ conclusion is unchanged. The sharp constant over other designs remains open.
 
 ## 2. The quartic weight and its dual interpretation
 

@@ -74,6 +74,8 @@ The [hard examples](polar-mixture.md) use a graph to make random changes in the 
 
 On [repeated polar graph blocks](polar-power.md) we derive the limiting minimax power over all allowed variance profiles for that design. An [independent likelihood calculation](polar-audit.md) bounds every higher Hermite degree together. A [quartic test](polar_power.py) matches the resulting power bound and uses one empirical scale across the blocks.
 
+A [closer look at the jump in power](polar-boundary.md) suggests a plateau just above the largest possible contribution from correlations. Power then rises on a scale of $r^{-1/2}$ in mean squared eigenvalue deviation. The earlier test can miss that rise. The proposed [test for the transition](polar_boundary.py) uses the target separation. This is a candidate hand proof for the repeated graph design. [Exact checks](check_polar_boundary.py) and [small examples](polar_boundary_test.py) also show why estimating the scale matters.
+
 ## How many independent measurements do we need?
 
 Suppose repeated measurements share an arbitrary mean vector and a noise variance profile. Under bounded fourth moments, [four replicates suffice and three can fail](small-samples.md) even for deciding whether the noise variances are equal. The proof gives matching rates when the mean has bounded energy. With three **Gaussian** replicates, two independent contrasts suffice.
