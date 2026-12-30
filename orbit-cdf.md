@@ -16,10 +16,17 @@ The expectation defining $a$ uses fresh directions. It can depend on the statist
 For all statistics in the table,
 $$
 F_K(x)-F(x)=\sqrt r\sum_{j<k}a_{jk}(x)V_{jk}+R(x),\qquad
-\left\|\sup_x |R(x)|\right\|_2=O(\sqrt s\log n).
+\left\|\sup_x |R(x)|\right\|_2=O(\sqrt s).
 \tag{1}
 $$
-The supremum of the sum before multiplication by $\sqrt r$ has bounded fourth moment, uniformly in $p,n$ and the statistic. As $\sqrt s\log n=o(\sqrt r)$ this proves the upper bound in (2) of [the main result](orbits.md).
+The supremum of the sum before multiplication by $\sqrt r$ has bounded fourth moment, uniformly in $p,n$ and the statistic. As $\sqrt s=o(\sqrt r)$ this proves the upper bound in (2) of [the main result](orbits.md). The residual orders are **sharp even in expected supremum**.
+
+| Rule | Worst residual order after the leading pair sum | Total degree cutoff $L$ |
+| --- | ---: | ---: |
+| Signs | $n^{-1}$ | 8 |
+| Unrestricted centered permutations | $n^{-2}$ | 8 |
+| Column-even centered permutations | $n^{-3}$ | 12 |
+| Signed permutations | $n^{-3}$ | 12 |
 
 **Ties.** Work first on the probability scale. Add an independent uniform mark $W$ and put $Y=F(T-)+W(F(T)-F(T-))$. This is uniform on $[0,1]$. Use the functions $f_t=\Pr_W(Y\le t\mid X)$, which are nested and have expectations $t$. For each $x$, $f_{F(x)}=1_{\{T\le x\}}$ almost surely. We may transfer bounds back using countably many rational $x$ and right continuity, also for the averaged functions. The coefficient vector defined with $f_t$ is continuous since
 $$
@@ -27,11 +34,25 @@ $$
 $$
 Here and in this proof the probability-scale coefficients use $f_t$ instead of the original indicator.
 
-**Pair sum.** Every linear combination $S=\sum b_{jk}V_{jk}$ has $\|S\|_4\le C_l\|b\|_{\ell^2}$. To see this, extend each degree-$l$ single-column harmonic homogeneously to a standard Gaussian vector in that column divided by $\sqrt d$. The resulting polynomial has total degree $2l$. Each pair term is multiplied by two independent powers of normalized chi radii. The conditional expectation given the directions is a common factor times $S$, bounded away from zero in factor, and its unconditional squared norm is a bounded factor times $\|b\|^2$ by orthogonality and the chi moments. Apply Gaussian polynomial hypercontractivity $\|Q\|_4\le3^{\deg(Q)/2}\|Q\|_2$ and Jensen's inequality.
+**Low-degree terms.** Every sum $S$ of product harmonics of total degree at most $L$ has $\|S\|_4\le C_L\|S\|_2$, uniformly in both dimensions. For a block of degrees $(l_j)$, extend its harmonics homogeneously to independent standard Gaussian columns divided by $\sqrt d$. Divide each block by $\prod_j\mathbb E R_j^{l_j}$, where $R_j$ are the lengths of those scaled columns. The resulting polynomial $Q$ has total degree at most $L$ and conditional expectation $S$ given the directions. Distinct blocks remain orthogonal by conditioning on the radii. Their squared norms are multiplied by $\prod_j\mathbb E R_j^{2l_j}/(\mathbb E R_j^{l_j})^2$, bounded by a constant depending only on $L$ by chi moments and the bound of $L$ on the number of active columns. Apply Gaussian polynomial hypercontractivity $\|Q\|_4\le3^{L/2}\|Q\|_2$ and Jensen's inequality.
 
 Over the $2^m$ adjacent intervals of the dyadic grid at level $m$, the fourth norm of the largest increment of $\sum a_{jk}(t)V_{jk}$ is thus at most $C_l 2^{-m/4}$, by summing fourth moments. Summing this bound over levels gives the claimed supremum estimate and a fourth-norm bound $O(2^{-M/4})$ on the oscillation within cells of level $M$, by following nested dyadic endpoints. The pair sum vanishes at both ends.
 
-**Remainder.** Subtract the constant and pair parts of $P f_t$. Its residual increments have squared norm at most $Cs|t-u|$ by (2) of the projection proof. The second norm of the largest increment at each dyadic level is at most $C\sqrt s$. Up to level $M$ the sum costs $O(M\sqrt s)$. Between grid points use monotonicity of $P f_t$, bracketing the residual by its endpoint values with errors at most $2^{-M}$ plus $\sqrt r$ times the oscillation of the pair sum. Taking $M=\lceil 16\log_2 n\rceil$ proves (1).
+**Remainder.** Summing second-norm bounds over dyadic levels for the whole residual would cost a logarithm. Instead, with the projections of [Sections 3 and 4](orbit-proof.md), split it as
+$$
+B_t=P(Q_{\le L}-\Pi)(f_t-t),\qquad H_t=P(I-Q_{\le L})f_t .
+$$
+Their increments have squared norms at most $Cs|t-u|$ and $C(s/n)|t-u|$, respectively. Both vanish at the endpoints almost surely. The finite harmonic sum $B_t$ has continuous coefficients as for the pair term. The fourth-moment argument just given yields $\|\sup_t |B_t|\|_4\le C\sqrt s$ and a fourth-norm oscillation bound $C\sqrt s\,2^{-M/4}$ over all level-$M$ cells.
+
+For $H_t$, the second norm of the largest adjacent increment at each dyadic level is at most $C\sqrt{s/n}$ by summing squared norms. This costs $CM\sqrt{s/n}$ on the level-$M$ grid. Within a cell, monotonicity of $P f_t$ brackets $H_t$ by its endpoint values with errors at most $2^{-M}$ plus the oscillation of $B_t$ and the leading term including $\sqrt r$. Thus
+$$
+\left\|\sup_t |H_t|\right\|_2
+\le C\left(M\sqrt{s/n}+2^{-M}+(\sqrt r+\sqrt s)2^{-M/4}\right)
+=o(\sqrt s)
+$$
+for $M=\lceil16\log_2 n\rceil$. This proves (1), including for discrete laws. The argument uses monotonicity only for the original conditional CDF. The projected processes need not be monotone.
+
+**Sharp residual orders.** Take two columns and $T=|\sqrt d\,U_1^\top U_2|$ at the fixed threshold $x=1$. Consider the pair kernel of degree $k=4$ in the first two rows and $k=6$ in the other two. Its block lies in $B_{F(1)}$, orthogonal to the leading pair after projection. Its coefficient tends to $-2\phi(1)H_{k-1}(1)/\sqrt{k!}\ne0$ by Section 3, with $H_j$ the probabilists' Hermite polynomials. By the dimension count, $a_k/h_k(d)$ is of order $s$ in each row, where $a_k$ here denotes the invariant dimension. Indeed the permutation degrees in question have positive bounded multiplicity, and the sign multiplicity at degree four is $\binom n2$. Hence $\|B_{F(1)}\|_2\ge c\sqrt s$. The fourth-moment bound gives $\|B_{F(1)}\|_1\ge\|B_{F(1)}\|_2^3/\|B_{F(1)}\|_4^2\ge c'\sqrt s$. The high-degree term has smaller first norm. For unrestricted centered permutations the cubic leading term in this example vanishes by parity, which is allowed in the stated class.
 
 ## 2. Forms of the leading fluctuations
 
@@ -67,7 +88,7 @@ For varying $p$, couple the $Z_j$ independently to standard normals $G'_j$ by qu
 
 ## 3. Sharpness and constants for two columns
 
-For $z=\sqrt d\,u^\top v$ and $l=2,3,4$ the normalized kernels $K_l$ are the orthonormal polynomials in $z$ with positive leading coefficients. This follows from harmonic orthogonality and the addition formula. The moments of $z$ converge to standard Gaussian moments by the spherical moment formula. Hence the polynomials converge coefficientwise to $H_l(z)/\sqrt{l!}$. Integrating against the cosine law up to a threshold gives uniform convergence to the truncated Gaussian expectation. Indeed the polynomial tails are uniformly integrable by higher moments, and on compact intervals the signed integrals converge uniformly by a finite grid and continuity of the Gaussian CDF.
+For $z=\sqrt d\,u^\top v$ and any fixed $l$ the normalized kernels $K_l$ are the orthonormal polynomials in $z$ with positive leading coefficients. This follows from harmonic orthogonality and the addition formula. The moments of $z$ converge to standard Gaussian moments by the spherical moment formula. Hence the polynomials converge coefficientwise to $H_l(z)/\sqrt{l!}$. Integrating against the cosine law up to a threshold gives uniform convergence to the truncated Gaussian expectation. Indeed the polynomial tails are uniformly integrable by higher moments, and on compact intervals the signed integrals converge uniformly by a finite grid and continuity of the Gaussian CDF.
 
 For $Z=\sqrt d\,U_1^\top U_2$, the limit of $a_{12}(x)$ for $\{Z\le x\}$ is $-\phi(x)H_{l-1}(x)/\sqrt{l!}$ by integration. For $\{|Z|\le x\}$ and even $l$ it is twice that value at $x\ge0$. Since $\sqrt{nr}\to\sqrt2$ for signs and $n^{l/2}\sqrt r\to\sqrt{l!}$ in the other cases, (1) gives the three processes in [the table](orbits.md). More precisely each process is within $o_{\mathbb P}(1)$ in supremum norm of the given deterministic profile times the corresponding scalar $V_{12}$ after scaling. Uniform integrability of the scaled suprema follows from their bounded second moments. The absolute-cosine map to the top singular value at any two positive lengths preserves Kolmogorov distance.
 

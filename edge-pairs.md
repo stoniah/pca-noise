@@ -100,7 +100,7 @@ Indeed (4)–(5) imply $\mathbb E[M1_{\{X\in I\}}]=m_n\int_I f_1+o(|I|)$. Outsid
 Write $F_n^*$ for the exhaustive conditional sign CDF. By column exchangeability every coefficient of a degree-two pair kernel in $1_{\{X\le x\}}$ equals $a_n(x)/\sqrt N$. Thus the leading projection is exactly $a_n(x)S$. The [multicolumn expansion](orbit-cdf.md) gives
 $$
 F_n^*(x)-F_n(x)=\sqrt{\frac{2}{n+2}}\,a_n(x) Z_n+R_n(x),\qquad
-\left\|\sup_x|R_n(x)|\right\|_2=O(n^{-1}\log n),
+\left\|\sup_x|R_n(x)|\right\|_2=O(n^{-1}),
 $$
 where
 $$

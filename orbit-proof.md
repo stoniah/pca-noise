@@ -16,7 +16,7 @@ $$
 =\frac{a_l}{h_l(d)}\|v\|^2.
 \tag{1}
 $$
-This single-space averaging step for signs also appears in [Klartag, Proposition 3.2](https://arxiv.org/pdf/math/0312064#page=7). Summing over blocks gives the upper bound by the supremum of the fractions over allowed positive degrees.
+This single-space averaging step for signs also appears in [Klartag, Proposition 3.2](https://arxiv.org/pdf/math/0312064#page=8). Summing over blocks gives the upper bound by the supremum of the fractions over allowed positive degrees.
 
 For two columns the unit vector
 $$
@@ -68,6 +68,8 @@ n^{-6}&\text{both degree-four cases}.
 \tag{2}
 $$
 
+For signs an [independent sharp calculation](orbit-sharp.md) gives the best multiplier $12/((n+1)(n+6))$ in place of $Cs$, and $8/((n+2)(n+4))$ for the three-slot average below. We keep the original order proof to compare the methods.
+
 By Sections 1 and 2, only blocks with at least three positive degrees, all equal to $l_*$, still need attention. Keep any three such projections, replacing the others by identity in (1). We need only an operator norm bound on
 $$
 A=\int (gP_{l_*}g^{-1})^{\otimes3}\,dg
@@ -78,7 +80,7 @@ on the three factors. Here $g$ denotes also the induced harmonic action. This re
 
 We give details of the fixed-order [orthogonal Haar integration](https://arxiv.org/pdf/math-ph/0402073#page=9) used below. On $(\mathbb R^d)^{\otimes 2m}$ the average of $g^{\otimes 2m}$ is the projection onto invariant tensors. For fixed $m$ and sufficiently large $d$ these have basis the pairings $\pi$ of $2m$ slots, with tensor $\Delta_\pi$ imposing equality on every pair. Their Gram matrix is $H_{\pi\tau}=d^{c(\pi,\tau)}$, where $c$ counts components of the union of the two matchings. The projection is $\sum_{\pi,\tau}(H^{-1})_{\pi\tau}\Delta_\pi\Delta_\tau^\top$.
 
-The inverse has entries $O(d^{-m})$, improved to $O(d^{-m-1})$ off the diagonal and $O(d^{-m-2})$ if $c(\pi,\tau)\le m-2$. Indeed divide $H$ by $d^m$ and expand about identity, keeping the linear term. We use only these orders. The dimension condition is harmless for (2) since finitely many smaller values can be covered by increasing $C$.
+The inverse has entries $O(d^{-m})$, improved to $O(d^{-m-1})$ off the diagonal and $O(d^{-m-2})$ if $c(\pi,\tau)\le m-2$. Indeed divide $H$ by $d^m$ and expand about identity, keeping the linear term. These orders suffice in Section 3. Section 4 tracks the full distance. The dimension condition is harmless for (2) since finitely many smaller values can be covered by increasing $C$.
 
 ### A one-dimensional invariant space
 
@@ -105,3 +107,48 @@ where $g_i$ are the columns of a Haar orthogonal matrix. This uses the diagonal 
 * Off the diagonal the extra inverse power suffices unless $a=b=3$. In this case $\pi$ has only internal pairs joining distinct labels, and $\tau$ pairs only matching labels. They have no common edge. Thus $c(\pi,\tau)\le3$ and the second extra inverse power applies.
 
 Every summand is $O(n^{-2})$. The number of pairings is absolute, giving (2) also for signs. [An exhaustive check](check_orbits.py) verifies the slot conditions. The large constants in this argument are for asymptotic orders. The variance multiplier in (1) is exact.
+
+## 4. Extra decay above a fixed total degree
+
+The [uniform CDF argument](orbit-cdf.md) benefits from separating off a few more degrees. Let $Q_{\le L}$ retain **all** blocks of total harmonic degree $\sum_j l_j\le L$. With $s$ as in (2), we have
+$$
+\|P(I-Q_{\le L})f\|_2^2\le C(s/n)\|f\|_2^2,\qquad
+L=\begin{cases}
+8&\text{signs or unrestricted centered permutations},\\
+12&\text{the two degree-four cases}.
+\end{cases}
+\tag{3}
+$$
+Neither the degree threshold nor the constant depends on $p$. As above, any bounded set of small dimensions can be absorbed in $C$. We give the proof for large $n$.
+
+### Signs
+
+If any degree is odd the block vanishes under $P$. A degree at least six gives $O(n^{-3})$ by (1) and Section 2. Otherwise retain just enough positive-degree columns to have total degree at least ten, dropping the other projections and averaging over common rotations. The retained degrees are two or four with sum ten or twelve.
+
+Use the traceless symmetric tensor model in each factor. Each degree-two matrix has one pair of indices. For degree four group its indices into two pairs. The tensor is traceless and symmetric in each pair separately, so it belongs to $H\otimes H$ with $H$ the traceless symmetric matrix space. In any fixed basis the degree-four sign projection keeps just entries in which every label occurs evenly. Their squared norm is bounded by the sum of the three squared norms obtained by requiring equal labels on each pair of a pairing of the four positions. This possibly counts all-equal labels three times. Each fixed pairing amounts to diagonal projection on both $H$ factors in that basis. This inequality is on squared entries in the ambient tensor space and works with other slots present.
+
+There are at most $3^3$ choices of pairings. In each term keep only five doubled slots, replacing any extra diagonal projection by identity. The resulting average is controlled by the norm of $\mathbb E_g D_g^{\otimes5}$ in the notation of [the sharp proof](orbit-sharp.md). We show this is $O(n^{-3})$.
+
+More generally take a fixed number $k$ of doubled slots in Section 3's sign calculation. The Haar integral uses $4k$ indices, with $m=2k$ in the integration fact. Put $\delta(\pi,\eta)=2k-c(\pi,\eta)$ for two matchings. This is the least number of switches of two edges needed to transform one into the other. A switch can increase the component count with the target by at most one, and any nontrivial alternating cycle can be split off one target edge at a time. Thus it is a metric. The inverse Gram entry is
+$$
+O_k(n^{-2k-\delta(\pi,\eta)}).
+$$
+Indeed expand the inverse of $n^{-2k}H$ about the identity. Each term along a path of different consecutive pairings pays at least the sum of the switch distances in powers of $1/n$, hence at least the endpoint distance. Truncate after $2k$ steps, as the remaining operator norm is $O_k(n^{-2k-1})$. Here $H$ in this inverse formula denotes the pairing Gram matrix.
+
+For a surviving row pairing $\pi$, let $a$ count its edges internal to the first copy. As before the two-copy contraction costs at most $n^a$. Let $b(\eta)$ count the connected components on the $k$ doubled labels after imposing the column matching $\eta$ on both copies. Each switch changes $b$ by at most one. To see this, contract the unchanged edges. On the four affected endpoints two different pairings can differ in the number of mergers by at most one, since a pairing making zero mergers leaves at most two different labels there.
+
+In computing $b(\pi)$, a component with one label contributes no internal edges to $a$ by tracelessness. A component with $j\ge2$ labels contributes at most $j$ such edges, since it has $2j$ first-copy indices. Its contribution including the component itself is at most $j+1\le 3j/2$. Consequently
+$$
+a+b(\eta)-\delta(\pi,\eta)\le a+b(\pi)\le \lfloor3k/2\rfloor.
+$$
+This bounds each summand by $O_k(n^{-\lceil k/2\rceil})$. Taking $k=5$ proves (3). The same count for $k=3$ cross-checks the case analysis in Section 3. [Exact enumeration by merged states](check_orbit_sharp.py) checks the bound on $a+b(\pi)$ for $k\le5$.
+
+### Permutation rules
+
+A degree $l>L$ suffices by (1). For $l\ge12$ the product estimate of Section 2 at $l=12,b=4$ gives $O(n^{-9})$. The remaining fixed degrees above $L$ have fraction $O(n^{-l})$. A full invariant block has even total degree by common reflection $-I$. For blocks with all degrees at most $L$, keep just enough positive-degree projections for the sum $q$ of retained degrees to reach at least $L+2$. Thus $L+2\le q\le 2L+1$. There are boundedly many retained slots and each projection has bounded rank by Section 2.
+
+Expand the projections into rank-one summands. For one such product, use a unit vector $w_i$ of degree $l_i$ in each retained slot. As in Section 3 the norm of its common-rotation average is at most
+$$
+\mathbb E_g\prod_i|\langle w_i,g w_i\rangle|.
+$$
+For each fixed even $t$ the $t$-th moment of one factor is $O(n^{-t l_i/2})$. Use the integration fact on $t l_i$ indices and the same contraction of unit tensors, with all internal traces zero. Choose even $t$ at least the number of slots and apply Hölder, adjoining a constant factor if needed. This bounds the product expectation by $O(n^{-q/2})$ without assuming independence. Since $q\ge L+2$, summing the bounded number of terms gives (3).
