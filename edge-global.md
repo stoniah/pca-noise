@@ -2,6 +2,8 @@
 
 **Hand proof · 30 December 2026**
 
+**Later audit.** The [two-shift profile argument](edge-sign-profile.md) sharpens the normalization and conditional sign bounds. A [separate contraction estimate](edge-contraction.md) checks the global Gaussian density comparison.
+
 [Adjacent dimensions](edge-parity.md) · [Normalization](edge-normalization.md) · [Sign shifts](edge-triangle.md) · [Rational tests](check_global.py) · [Numerical comparison](global_tail.py)
 
 The usual half-unit Wishart estimate has a constant depending on a fixed lower threshold. To let that threshold move, we compare two Fredholm determinants **relatively**. One triangular row operation isolates a scalar Airy operator and two rank-one terms. Inverting the resulting matrix costs at most $\exp(C |s|^{3/2})$ deep on the left. The gap probability decays like $\exp(-|s|^3/24)$ on the logarithmic scale. The difference between these powers makes the absolute estimate uniform.

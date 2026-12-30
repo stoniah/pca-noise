@@ -2,6 +2,8 @@
 
 **Hand proof · 30 December 2026**
 
+**Later audit.** The [two-shift profile argument](edge-sign-profile.md) sharpens the normalization and conditional sign bounds. A [separate contraction estimate](edge-contraction.md) checks the global Gaussian density comparison.
+
 [First shift](edge-translation.md) · [Eigenvector estimates](edge-compression.md) · [Calculator](edge_signs.py) · [Checks](check_edge_triangle.py) · [Experiment](simulate_edge_triangle.py)
 
 After removing the leading shift, the remaining sign-flip CDF error for equally weighted unit columns has exact order $n^{-4/3}$. Its leading term is another shift, computed by summing products of three centered squared entries in a common row. The largest possible residual for arbitrary Gram statistics is of order $n^{-1}$. The pair of fourth harmonics that attains the worst case becomes negligible here. The same cancellation improves the bound for **permutations**.

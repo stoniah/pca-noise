@@ -29,7 +29,7 @@ H_\delta(s)=F_\delta(s)+\sum_{j=1}^m h^j A_{\delta,j}(s,\tau)
  +O_m(h^{m+1}e^{-s_+}),\qquad -\infty<s<\infty,\quad s_+=\max(s,0).
 \tag{1}
 $$
-On every $[s_0,\infty)$ with fixed $s_0$ the expansion holds after any fixed number of $s$ derivatives, with constants allowed to depend on $s_0$ and the derivative order. We do not assert this derivative remainder on a moving left interval. The coefficients are specified by the determinant rule below. In particular there are no intermediate $n^{-1/3}$ or $n^{-1}$ terms in these parameters.
+On every $[s_0,\infty)$ with fixed $s_0$ the expansion holds after any fixed number of $s$ derivatives, with constants allowed to depend on $s_0$ and the derivative order. We do not assert this derivative remainder on a moving left interval here. A [separate absolute argument](edge-contraction.md) treats $m=0$ for the largest root globally. The coefficients are specified by the determinant rule below. In particular there are no intermediate $n^{-1/3}$ or $n^{-1}$ terms in these parameters.
 
 For some $c,C>0$, both signs and **every shape above** satisfy
 $$
