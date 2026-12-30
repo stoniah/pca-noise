@@ -2,7 +2,7 @@
 
 **Candidate hand proof · 30 December 2026**
 
-[Ordered formula and inverse audit](edge-ordered.md) · [Wave estimates](wave-branch.md) · [Reduction to derivatives](edge-contour.md) · [Computations](ordered_test.py)
+[Ordered formula and inverse audit](edge-ordered.md) · [Wave estimates](wave-branch.md) · [Reduction to derivatives](edge-contour.md) · [Computations](ordered_test.py) · [Direct endpoint audit](edge-confluent.md)
 
 The question is whether the count calculation survives zeros of the limiting generating function. An ordered Pfaffian series gives factorial bounds term by term. These control complex weights, every count at once and both parity classes. The argument also permits a check on the dimension restrictions and on the Gaussian limit.
 
@@ -107,7 +107,7 @@ Two ranges require care. The orthogonal density permits $-1<d<0$. The symplectic
 
 For fixed $M\ge4$ and fixed positive physical threshold, each integral in [the ordered formula](edge-ordered.md) expressed via the two profiles is real analytic in $d>-2$. In physical variables this follows directly from (7) of that note by domination on each small complex neighborhood. The denominators in the integrals are separated from zero by the cut, the gamma factors are regular locally and the profiles decay exponentially at infinity. Integrals of order $p>M$ therefore remain zero. For the differentiated asymptotic bounds we must actually prove uniform wave estimates, since analytic continuation alone gives no uniform remainder.
 
-Use [the chi product proof](wave-branch.md) with $N=M$ and $n=M+d$. The positive branch and its scalar comparison in Section 3 there apply unchanged. Both chi degrees are positive, $u/v\to1$ uniformly over $-2<d<0$, and $g$ stays bounded by $\sqrt{nM}/(uv)$. The exact differential equation on $X>0$, the formal equations, right-hand comparison and energy argument on $x\ge-1/(2h)$ are unchanged. The issue is the one transform used for the amplitude. In particular neither an ordinary integral down to zero for $d\le-1$ nor the original norm identity is available throughout this range.
+Use [the chi product proof](wave-branch.md) with $N=M$ and $n=M+d$. The positive branch and its scalar comparison in Section 3 there apply unchanged. Both chi degrees are positive, $u/v\to1$ uniformly over $-2<d<0$, and $g$ stays bounded by $\sqrt{nM}/(uv)$. The exact differential equation on $X>0$, the formal equations, right-hand comparison and energy argument on $x\ge-1/(2h)$ are unchanged. The issue is the one transform used for the amplitude. For $-2<d<-1$ the ordinary integral of $V$ and the original norm $\int X V^2$ both diverge. At $d=-1$ both exist because the polynomial vanishes at zero. The ordinary transform then differs from the continued one by the endpoint term described below. An [alternative using the transform of $X V$](edge-confluent.md#2-determine-the-amplitude-using-one-extra-power-of-the-variable) avoids the subtraction on this entire range.
 
 Fix $t_*=1/2$, $\lambda=t_*/\sigma$, $\eta=(d+1)/2$, $\delta=M^{-2}$. In the notation of [the wave proof](wave-branch.md#1-statement) write
 $$
@@ -120,7 +120,7 @@ $$
 P(0)\frac{\delta^\eta}{\eta}+\int_0^\delta X^{\eta-1}[P(X)-P(0)]\,dX .
 \tag{6}
 $$
-Use the removable value at $\eta=0$ since $L_{M-1}^d(0)=\Gamma(M+d)/[\Gamma(M)\Gamma(d+1)]$ has a simple zero there. This is the ordinary integral for $d>-1$. The sum of (6) and the ordinary integral from $\delta$ to infinity, multiplied by $e^{-\mu\lambda}$, is analytic through $d=-1$. The first-transform identity [there, (4)](wave-branch.md#2-exact-separation-including-the-endpoint-defect) extends by equality on $d>0$. Its right side is real analytic by the chi integral, locally also for complex degrees with positive real part, since $|\rho|<1$ locally for large $M$.
+Use the removable value at $\eta=0$ since $L_{M-1}^d(0)=\Gamma(M+d)/[\Gamma(M)\Gamma(d+1)]$ has a simple zero there. This is the ordinary integral for $d>-1$. The sum of (6) and the ordinary integral from $\delta$ to infinity, multiplied by $e^{-\mu\lambda}$, is analytic through $d=-1$. The first-transform identity [there, (4)](wave-branch.md#2-exact-separation-including-the-endpoint-defect) extends by equality on $d>0$. Its right side is real analytic by the chi integral, locally also for complex degrees with positive real part, since $|\rho|<1$ locally for large $M$. At $d=-1$ the first term in (6) has removable value $2(-1)^{M-1}$. Simply integrating the pointwise wave at that parameter omits it. See [the independent check](edge-confluent.md#2-determine-the-amplitude-using-one-extra-power-of-the-variable).
 
 Here are explicit safeguards for the error in using this identity.
 
@@ -148,7 +148,7 @@ $$
 \sum_{r\ge0}a_{2r}(s)(1-z)^r .
 \tag{8}
 $$
-For $d>-1$, use the [Forrester–Rains decimation](https://arxiv.org/abs/solv-int/9907008) in [Bornemann III (3.1)–(3.3)](https://arxiv.org/pdf/2506.18673#page=11). Keeping the even ranks of $2N+1$ orthogonal levels gives the symplectic law and replaces $K$ by $\lfloor K/2\rfloor$. Here the orthogonal weight has power $(d-1)/2$ and the symplectic power is $d+1=\alpha$. Take the even part of the auxiliary function with $w^2=1-z$. For $-2<d\le-1$ continue the equality at each fixed positive physical cut. On the left the symplectic integral is real analytic locally for $\alpha>-1$ by local domination and positivity of its normalizer. On the right use Section 3. After continuation one may evaluate at the moving cut, which is positive on the stated half-line for all sufficiently large $N$ since $\sigma/\mu=\tau h$.
+For $d>-1$, use the [Forrester–Rains decimation](https://arxiv.org/abs/solv-int/9907008) in [Bornemann III (3.1)–(3.3)](https://arxiv.org/pdf/2506.18673#page=11). Keeping the even ranks of $2N+1$ orthogonal levels gives the symplectic law and replaces $K$ by $\lfloor K/2\rfloor$. Here the orthogonal weight has power $(d-1)/2$ and the symplectic power is $d+1=\alpha$. Take the even part of the auxiliary function with $w^2=1-z$. For $-2<d\le-1$ continue the equality at each fixed positive physical cut. On the left the symplectic integral is real analytic locally for $\alpha>-1$ by local domination and positivity of its normalizer. On the right use Section 3. After continuation one may evaluate at the moving cut, which is positive on the stated half-line for all sufficiently large $N$ since $\sigma/\mu=\tau h$. [A direct confluent Vandermonde proof](edge-confluent.md#1-start-with-the-symplectic-integral) gives (8) throughout $\alpha>-1$ without continuation.
 
 Define $C_{\beta,j}^*$ by replacing $a_p$ with $a_{p,j}$ in (7) or (8). Each fixed order is polynomial in $\tau$ with degree bounded independently of $p$ since the total positive order across factors is $j$ and the leading data are independent of shape. The factorial bound proves local uniform convergence with derivatives. At order zero these combinations give (1).
 
@@ -202,7 +202,7 @@ At $z=-1+2i$, the maximum absolute discrepancy in 20 orthogonal and 28 symplecti
 | Laguerre, $\alpha=-1/2$ | $1.59\cdot10^{-3}$ | $1.55\cdot10^{-6}$ | $2.62\cdot10^{-10}$ |
 | Laguerre, $\alpha=6401$ | $1.39\cdot10^{-3}$ | $8.05\cdot10^{-7}$ | $1.30\cdot10^{-10}$ |
 
-A first reference calculation at $\alpha=6401$ with 164 digits gave a spurious value differing by about $2.10$ from the high-precision answer. The monomial moments are very poorly conditioned. At 219 and 280 digits the difference fell below $3\cdot10^{-33}$. The final test uses $120+5N$ and $180+5N$ digits throughout, with differences below $10^{-30}$.
+A first reference calculation at $\alpha=6401$ with 164 digits gave a spurious value differing by about $2.10$ from the high-precision answer. The monomial moments are very poorly conditioned. At 219 and 280 digits the difference fell below $3\cdot10^{-33}$. The final test uses $120+5N$ and $180+5N$ digits throughout, with differences below $10^{-30}$. The [scaled tridiagonal calculation](edge-confluent.md#3-finite-computation-without-monomial-moments) reproduces the high-precision value in double precision for this example.
 
 **Simultaneous count errors.** [The vector test](count_vector_test.py) sets $s=-2$, $\alpha=-1+1/N^2$ for the actual number of levels $N$. It computes the finite probabilities by summing the ordered coefficients using (7) or (8) at 110 and 160 digits. It extracts the first 20 approximate probabilities by Fourier sampling on $|z|=1.6$ with 32 and 48 angles, using 60 and 92 Airy quadrature nodes respectively. The diagnostic is $\sum_{k=0}^{19}1.25^k|\text{error}_k|$. It includes all possible finite counts in these examples. It omits the approximating series beyond 19 and does not bound Fourier aliasing. The two grids differed by less than $6\cdot10^{-14}$ in this weighted norm.
 

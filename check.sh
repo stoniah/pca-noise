@@ -45,6 +45,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_exterior.py
 "$python_bin" -B check_branch.py
 "$python_bin" -B check_ordered.py
+"$python_bin" -B check_confluent.py
 "$python_bin" -B -c "from check_contour import run; run(4)"
 lean --version
 for proof in RankBound.lean Witness.lean
