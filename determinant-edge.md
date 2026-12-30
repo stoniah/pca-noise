@@ -4,6 +4,8 @@
 
 [Trace calculation](trace-generator.md) · [Edge density](edge-density.md) · [Prior work](#6-which-parts-are-already-known) · [Rational tests](check_determinant.py) · [Simulation](degree_transport.py)
 
+**Follow-up audit.** The [energy argument](determinant-audit.md) gives a sharper candidate error in (1)–(3), adds the singular endpoint to the coupling and checks the signed estimate by a [partial radius bound](determinant-audit.md#an-independent-check-of-the-short-interval-input). The likelihood at the singular endpoint remains undefined.
+
 The [fixed-degree trace calculation, (9)](trace-generator.md#4-local-signed-masses-at-the-edge) suggests that a larger top sample correlation eigenvalue goes with a smaller log determinant. Existing marginal laws for these statistics do not give the first nonzero covariance. Can we recover it independently, even at a square matrix where summing the polynomial predictions fails?
 
 Tilting by a power of the determinant changes the degrees of freedom of a Wishart correlation matrix. This classical observation turns the question into a comparison between **two nearby degrees of freedom with the same number of columns**. We use a common tridiagonal matrix construction followed by a common random rotation. It gives a nearly deterministic displacement, although adding a data row to the same observations would be a different coupling.
@@ -251,4 +253,4 @@ python3 -B check_determinant.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B degree_transport.py
 ```
 
-The regular suite uses only the first command for this comparison. The second requires NumPy and SciPy. The recorded run used NumPy 2.2.5 and SciPy 1.15.3. A separate proof audit should revisit the last diagonal as $n+t\downarrow p-1$, the uniform passage from (2) to (3), and the loss due to common Haar rotation in (8). This argument does not address $p>n$ with pseudo-determinants, arbitrary populations, or the higher-dimensional sign orbit itself.
+The regular suite uses only the first command for this comparison. The second requires NumPy and SciPy. The recorded run used NumPy 2.2.5 and SciPy 1.15.3. The [later audit](determinant-audit.md) revisits the last diagonal as $n+t\downarrow p-1$, the uniform passage from (2) to (3), and the loss due to common Haar rotation in (8). This argument does not address $p>n$ with pseudo-determinants, arbitrary populations, or the higher-dimensional sign orbit itself.
