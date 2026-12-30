@@ -16,6 +16,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_screen.py
 "$python_bin" -B check_shifted.py
 "$python_bin" -B check_replicates.py
+"$python_bin" -B check_pair.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do
