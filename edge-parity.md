@@ -157,7 +157,7 @@ n p     corrected(-1.25)  common(0)    corrected(0)   corrected(1)
 128 64 -9.76056095e-06 +3.50458913e-02 +1.16188984e-05 +5.36126395e-06
 ```
 
-At $64\times64$ the discrepancy at zero drops from about 0.0334 to 0.0000109. The corrected differences change sign across thresholds. Their apparent decay is faster than (1) guarantees. The table cannot settle the next exponent.
+At $64\times64$ the discrepancy at zero drops from about 0.0334 to 0.0000109. The corrected differences change sign across thresholds. Their apparent decay is faster than (1) guarantees. The table cannot settle the next exponent. A [new calculation via the gap determinant](edge-wave.md#5-sharp-adjacent-size-test) gives an order $n^{-5/3}$ asymptotic for the adjacent CDF distance.
 
 Run `python3 -B minor_pfaffian.py` with mpmath. The two-column calculation is cross-checked by integrating over relative gap and trace. For $4\times3$ the bottom root and gaps in half-root units have joint density proportional to $e^{-3u-2v-w}vw(v+w)$. Integrate each monomial by the distribution of a sum of exponentials, with normalized mixture weights $1/3,2/3$ respectively. All table entries were compared at 110 and 160 decimal digits and agreed within $10^{-28}$. This is a numerical consistency check, with no rigorous rounding enclosure.
 

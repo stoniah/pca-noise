@@ -41,6 +41,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_normalization.py
 "$python_bin" -B check_minor.py
 "$python_bin" -B check_global.py
+"$python_bin" -B check_wave.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do

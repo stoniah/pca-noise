@@ -25,7 +25,8 @@ def pfaffian(a):
     return out
 
 
-def integral(n, p, x):
+def integral(n, p, x, *, one_weight=0):
+    """Unnormalized zero-count mass plus one_weight times one-count mass."""
     # x is the threshold on the original eigenvalue divided by two.
     a = mp.mpf(n-p+1)/2
     shapes = [a+i for i in range(p)]
@@ -46,6 +47,13 @@ def integral(n, p, x):
             z[i][j+1] = z[i][j]-marginal[i]*end[j]+cross
         if p % 2:
             z[i][p] = marginal[i]
+        if one_weight:
+            # One root above the threshold. In the skew integral, the
+            # two-region cross term is a wedge of the two marginal vectors.
+            for j in range(i+1, p):
+                z[i][j] += one_weight*(marginal[i]-marginal[j])
+            if p % 2:
+                z[i][p] += one_weight*(1-marginal[i])
     return pfaffian(z)
 
 

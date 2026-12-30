@@ -35,7 +35,7 @@ $$
 0\le r\le c(\log n)^{2/3}.
 \tag{2}
 $$
-Here $c$ can be chosen small enough that the bound tends to zero uniformly. In this range the relative error for **all** comparable shapes is at most $O(n^{-1/3}(1+r)^2)$ after reducing $c$. The stronger relative estimate (2) is only asserted in the indicated dimensions and their transposes. The absolute bound for other shapes in (1) uses the separate [one-column cancellation](edge-minor.md). Section 6 gives a direct check on the weaker relative comparison by inclusion alone.
+Here $c$ can be chosen small enough that the bound tends to zero uniformly. In this range the relative error for **all** comparable shapes is at most $O(n^{-1/3}(1+r)^2)$ after reducing $c$. The stronger relative estimate (2) is only asserted in the indicated dimensions and their transposes. The absolute bound for other shapes in (1) uses the separate [one-column cancellation](edge-minor.md). Section 6 gives a direct check on the weaker relative comparison by inclusion alone. A [subsequent single-wave argument](edge-wave.md) gives the strong estimate at both parities with a separate proof.
 
 **PCA consequence.** With independent uniform unit columns in $\mathbb R^n$, write $F_C,f_C$ for the CDF and density of their largest Gram root centered at $b=(1+\sqrt g)^2$ and divided by $h=b^{2/3}g^{-1/6}n^{-2/3}$, where $g=p/n$. Put $a=b/(nh\sqrt g)$, $f_1=F_1'$. Then
 $$
