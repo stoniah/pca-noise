@@ -2,7 +2,7 @@
 
 **Hand proof · 30 December 2026**
 
-[Model and earlier bound](one-gaussian.md) · [Sparse basis audit](sparse-audit.md) · [Test](leverage_test.py) · [Checks](check_leverage.py)
+[At half leverage](half-leverage.md) · [Model and earlier bound](one-gaussian.md) · [Sparse basis audit](sparse-audit.md) · [Test](leverage_test.py) · [Checks](check_leverage.py)
 
 Dobriban, Su, Yang and Zhang [ask about testing heteroskedasticity using squared projections](https://arxiv.org/pdf/1807.00347#page=19). Here is a result for the identifiable part of that question. Heterogeneous raw variances can produce a spherical residual. The test targets the covariance **after** projection and permits any deterministic projection.
 

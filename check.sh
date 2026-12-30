@@ -21,6 +21,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_polar_boundary.py
 "$python_bin" -B check_sparse.py
 "$python_bin" -B check_leverage.py
+"$python_bin" -B check_directions.py
 "$python_bin" -B check_fourth.py
 "$python_bin" -B check_dpa.py
 "$python_bin" -B check_hub.py

@@ -4,7 +4,7 @@
 
 [Replicate theorem](replicates.md) · [General errors](small-samples.md) · [Code and quadrature](one_gaussian.py)
 
-The [leverage-weighted test](leverage-test.md) improves the testing guarantee here to order $r^{-1/2}+\min(n-r,r)^{3/4}/r$ for arbitrary designs. It reaches the sharp worst-design floor through $n-r=O(r^{2/3})$. The estimation results below are unchanged.
+The [half-leverage calculation](half-leverage.md) proposes a sharper test for dense designs at the boundary, including two stacked orthogonal bases. The [leverage-weighted test](leverage-test.md) improves the testing guarantee here to order $r^{-1/2}+\min(n-r,r)^{3/4}/r$ for arbitrary designs. It reaches the sharp worst-design floor through $n-r=O(r^{2/3})$. The estimation results below are unchanged.
 
 What happens with two Gaussian replicates sharing an arbitrary unknown mean? Differencing gives a single centered Gaussian vector. After a general projection this can be enough to test sphericity consistently even when the magnitude of the departure cannot be estimated consistently.
 
