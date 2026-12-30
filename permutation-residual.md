@@ -35,7 +35,7 @@ $$
 \sup_{Y,x}\operatorname{dist}_{L^2}(B f_x,D)\gtrsim n^{-5}.
 \tag{2a}
 $$
-The two-dimensional span in (1) gives a smaller error even for the CDF supremum. This concerns a common choice of directions for all spectral statistics. It leaves their relative importance at the top eigenvalue open.
+The two-dimensional span in (1) gives a smaller error even for the CDF supremum. This concerns a common choice of directions for all spectral statistics. The [edge calculation](edge-sixth.md) determines the two weights for the largest eigenvalue.
 
 The coefficient $\langle Q,f_x\rangle$ here is a **fresh population integral** at each threshold. The [edge proof, equation (4)](edge-permutation.md#2-a-sharp-bound-for-spectral-statistics) substitutes a leading trace approximation for that coefficient and bounds a different error. Neither the $n^{-5}$ order nor its lower bound measures the error of the explicit Tracy–Widom translation or of a Monte Carlo implementation.
 
