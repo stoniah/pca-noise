@@ -4,6 +4,8 @@
 
 [Projection inequality](profile.md) · [Variance estimator](overlap.md) · [Two columns](residual-test.md) · [Code](multi.py) · [Simulations](simulate_multi.py)
 
+For power against a factor, see the [separate detection rule](power.md). The [concentrated example](cap.md) explains why a successful null fit can still lead to low power.
+
 Suppose several noise columns were regressed on the same design. Can we run sign-flip parallel analysis on the residual matrix? For a fixed number of columns the answer depends on how much squared mass the residual projection has away from its diagonal. For moderate variance ratios we get an exact asymptotic criterion, including the direction of error. For arbitrary projections we give a correction using only the design and residuals.
 
 The challenge is that the diagonal of the Gram matrix can have non-Gaussian fluctuations. It is also shared by the observation and every sign-flipped copy. Our reference **keeps those observed diagonal entries** and adjusts only the cross products. The proof covers exact energy ties, gaps of order the fluctuation scale, and a single dominant column.
