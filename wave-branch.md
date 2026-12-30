@@ -8,6 +8,8 @@ The [two reductions](edge-contour.md) of real Wishart corrections share a normal
 
 The argument gives another way to establish the wave estimate itself. Its constants survive an arbitrarily large dimension ratio. This addresses the polynomial case of [Bornemann I, Remark 10.5](https://arxiv.org/pdf/2403.07628#page=58) and the uniformity issue in [II, Remark B.1](https://arxiv.org/pdf/2503.12644#page=20). The scope matters. The smaller dimension is integral here. Part I also considers Whittaker functions with both indices continued.
 
+**Independent check.** The [displaced-circle proof](wave-saddle.md) bypasses the chi transform, the negative-tilt stability estimate and the spatial amplitude match. It tests the uniform wave estimate and the two constant symbols. Its local average makes no claim about the full finite transform at zero.
+
 ## 1. Statement
 
 Let $N\ge2$ be integral, $n\ge N$ real, $d=n-N$, $\ell=n+N-1$, $\kappa=d^2-1$. Use

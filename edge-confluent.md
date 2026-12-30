@@ -63,6 +63,8 @@ where the wedge now denotes antisymmetrization in the two arguments. This is pre
 
 ## 2. Determine the amplitude using one extra power of the variable
 
+The later [circle audit](wave-saddle.md) tests the same spatial amplitude for $d>-2$ without integrating the physical wave near zero. The endpoint defect in the full transform remains a separate question.
+
 Now let $M\ge3$ be any integer and $d>-2$, $n=M+d$. Use [the wave notation](wave-branch.md#1-statement) with $M$ in place of its $N$, including $u,v,\mu,\sigma,\tau,h,B,g,\ell,V,f,q$. In particular $f(x)=\sigma V(X)$ at $X=\mu+\sigma x$. Set
 $$
 m=M-1,\quad \eta=(d+1)/2,\quad \varepsilon=(-1)^m,\quad

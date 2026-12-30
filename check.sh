@@ -44,6 +44,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_wave.py
 "$python_bin" -B check_exterior.py
 "$python_bin" -B check_branch.py
+"$python_bin" -B check_saddle.py
 "$python_bin" -B check_ordered.py
 "$python_bin" -B check_confluent.py
 "$python_bin" -B check_sign_profile.py

@@ -8,6 +8,8 @@ This note supplies the finite-rank step of the real Wishart argument. A scalar m
 
 **Independent check.** The [chi product proof](wave-branch.md) obtains the normalizations and the spatial expansion together. It gives a uniform description near zero tilt with a second branch. It also distinguishes the differential definition of the second transform from its integral at $n-N\le1$. The argument below uses exact integrated equations only with $n-N$ growing linearly. [Bornemann II (B.7)](https://arxiv.org/pdf/2503.12644#page=19) already implies the first constant-symbol identity by differentiating the primitive coefficients.
 
+The [circle calculation](wave-saddle.md#4-a-local-calculation-of-the-two-constants) independently recovers both constant symbols without exact zero-tilt integrals or matching different parities.
+
 ## 1. What must be proved
 
 Use [the wave notation and scaling](edge-wave.md#1-statement) for $n\ge N$ with comparable dimensions. In particular $f(x)=\sigma V(\mu+\sigma x)$, $q(x)=W(\mu+\sigma x) f(x)$ and the expansion variable is $h$. Set $a=\operatorname{Ai}$. Use formal series for $f,q$ throughout except where the exact profiles are specified.
