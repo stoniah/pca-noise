@@ -2,7 +2,7 @@
 
 **Research draft · 30 December 2026**
 
-[Main result](edge-signs.md) · [Small-interval estimates](edge-balls.md) · [Checks](check_edge_signs.py)
+[Main result](edge-signs.md) · [Small-interval estimates](edge-balls.md) · [Checks](check_edge_signs.py) · [Length dispersion at fixed trace](edge-margins.md)
 
 For a white Gaussian matrix the raw top eigenvalue changes with the total energy. To identify that contribution in the conditional sign distribution we need to show that all the individual row and column lengths together leave only a smaller correction. The following maximal correlation calculation supplies a useful intermediate bound.
 
@@ -56,7 +56,7 @@ $$
 O_{L^2}(n^{-1/2}\log n)
 \tag{2}
 $$
-in supremum norm, uniformly in $T>0$. For completeness, turn the scalar statistic into a uniform variable by the independent tie randomization in [the CDF proof](orbit-cdf.md). Average over the auxiliary uniform mark first. Adjacent dyadic increments of the centered CDF at level $j$ have squared second norm at most $C 2^{-j}/n$ by (1). The maximum increment has second norm at most $C/\sqrt n$ by summation of squares. Sum over $\lceil\log_2 n\rceil$ levels and use monotonicity between final grid points with error $1/n$. This proves (2). The bound need not be sharp.
+in supremum norm, uniformly in $T>0$. For completeness, turn the scalar statistic into a uniform variable by the independent tie randomization in [the CDF proof](orbit-cdf.md). Average over the auxiliary uniform mark first. Adjacent dyadic increments of the centered CDF at level $j$ have squared second norm at most $C 2^{-j}/n$ by (1). The maximum increment has second norm at most $C/\sqrt n$ by summation of squares. Sum over $\lceil\log_2 n\rceil$ levels and use monotonicity between final grid points with error $1/n$. This proves (2). The bound need not be sharp. The [diagonal projection theorem](edge-margins.md) and the [whole angular CDF comparison](orbit-cdf.md) improve (2) to $O_{L^2}(n^{-1/2})$ for arbitrary spectral statistics by decomposing at the column lengths.
 
 ## 3. Leading raw Gaussian fluctuation
 

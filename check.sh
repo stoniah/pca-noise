@@ -29,6 +29,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_orbit_sharp.py
 "$python_bin" -B check_edge_signs.py
 "$python_bin" -B check_edge_density.py
+"$python_bin" -B check_margins.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do
