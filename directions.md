@@ -2,9 +2,11 @@
 
 **Candidate hand proof under review · 31 December 2026**
 
-[One-vector sphericity application](half-leverage.md) · [Exact checks](check_directions.py) · [Channel quadrature](direction_test.py)
+[Sharper finite-channel proof](direction-audit.md) · [One-vector sphericity application](half-leverage.md) · [Exact checks](check_directions.py) · [Channel quadrature](direction_test.py)
 
 The statistical question was how to find a useful direction at each row of a dense projection without knowing the variances. A geometric lemma emerged that also bears on the conjecture immediately following [Briët, Dvir, Hu and Saraf, Theorem 1.3](https://arxiv.org/pdf/1402.6952#page=3). Section 3 gives the proposed implication for **general two-query approximate LDCs over the reals**, including pairs at arbitrarily different scales. This implication and its originality need independent review.
+
+**Audit update.** A [finite observation argument](direction-audit.md#2-a-finite-experiment-for-the-trace-bound) rederives (1) without Gaussian differentiation. Treating the four signed labels of a pair together improves (5) to $\log_2(2n)\ge2\delta\alpha^2d$. Representatives of antipodal cube vertices attain equality. The original, weaker argument is retained below for comparison.
 
 ## 1. The direction inequality
 
@@ -64,7 +66,7 @@ $$
  P_{u_i-u_j}+P_{u_i+u_j}\preceq 2(B_i+B_j).
 \tag{4}
 $$
-The factor two on the right is important. Dominating two perpendicular projections separately need not give dominance of their sum.
+The factor two on the right arises from adding separate bounds. Dominating two perpendicular projections separately need not give dominance of their sum.
 
 In [Definition 1.2 of the cited paper](https://arxiv.org/pdf/1402.6952#page=3), coordinate $k$ has a matching $M_k$ of disjoint index pairs. On each pair a unit vector in the span has absolute $k$th component at least $\alpha$. Equivalently $\|\Pi_{\operatorname{span}(v_i,v_j)}e_k\|\ge\alpha$. The total number of matched pairs, counted with their labels, is at least $\delta d n$. Test (4) on $e_k$ and sum,
 $$

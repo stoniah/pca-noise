@@ -2,7 +2,7 @@
 
 **Candidate hand proof under review · 31 December 2026**
 
-[Gaussian direction inequality](directions.md) · [Earlier leverage test](leverage-test.md) · [Sparse designs](sparse-audit.md) · [Rational tests](check_directions.py) · [Numerical diagnostics](direction_test.py)
+[Weight certificate](half-certificate.md) · [Test code](half_leverage.py) · [Gaussian direction inequality](directions.md) · [Earlier leverage test](leverage-test.md) · [Sparse designs](sparse-audit.md) · [Rational tests](check_directions.py) · [Numerical diagnostics](direction_test.py)
 
 The well-conditioned leverage argument requires a fixed margin above $1/2$. Exactly at $1/2$ the squared projection can have a large null space, even with no zero rows. Here a reflection converts the failure of inversion into a question about pair directions of a finite collection of vectors. A Gaussian channel bounds the cost of covering those directions.
 
@@ -164,4 +164,4 @@ For $U$ given by two stacked bases, $R$ has zero diagonal blocks and off-diagona
 
 [Exact checks](check_directions.py) use rational reflections, both identities in (3), the projected direction energy and direct univariate Gaussian moments for the mixed Wick term. The factor three between (7) and the score mean is required even for a pure fourth power. The [numerical experiment](direction_test.py) covers 200 mixtures across five shapes. The smallest ratio $\ell(M+M_-)\sum_i\rho_i/M^2$ was about 5.04. In all 80 trials with $n>2r$ the complementary energy exceeded the signal. These tests do not solve the outer weight optimization or certify statistical power at small ranks.
 
-Next check the uniform minimax exchange, the collective cap and the unknown-scale variance bound independently. A better argument for the unrestricted problem would need to control the complementary energy or replace (3). Neither the general rate in (1) nor the half-leverage case has been formalized.
+An [independent audit](half-certificate.md) replaces the minimax step by separation on a larger cone, proves an additive bound for clipping, computes the scale bias and gives a [finite power experiment](half_experiment.py). A better argument for the unrestricted problem would need to control the complementary energy or replace (3). Neither the general rate in (1) nor the half-leverage case has been formalized.

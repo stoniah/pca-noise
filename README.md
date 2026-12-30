@@ -74,7 +74,9 @@ With one prespecified exceptional column and a common Gaussian background scale,
 
 ## Testing spherical noise with one residual vector
 
-**At residual leverage one half**, a [candidate test for dense designs](half-leverage.md) needs mean squared eigenvalue deviation of order $r^{-2/5}\log r$. This covers the union of any two orthogonal bases. A [Gaussian channel inequality](directions.md) controls every pair direction with a logarithmic trace bound. It also gives a candidate proof of the [two-query approximate LDC conjecture after Theorem 1.3](https://arxiv.org/pdf/1402.6952#page=3) in the real-vector model. Both arguments need independent review. [Exact tests](check_directions.py) · [Numerical diagnostics](direction_test.py)
+**At residual leverage one half**, a [candidate test for dense designs](half-leverage.md) has sufficient separation $r^{-2/5}\log r$ in mean squared eigenvalue deviation. This covers the union of any two orthogonal bases. The [matrix certificate](half-certificate.md) checks the weights against all variance profiles. In a rank-24 experiment power was only 20.9% even at a strong variance change. [Implementation](half_leverage.py) · [Finite experiment](half_experiment.py)
+
+The [geometric argument behind the test](direction-audit.md) also gives a candidate proof of the [two-query approximate LDC conjecture after Theorem 1.3](https://arxiv.org/pdf/1402.6952#page=3) in the real-vector model. The proposed bound $\log_2(2n)\ge2\delta\alpha^2d$ is attained by choosing one representative from each antipodal pair of cube vertices. The [earlier Gaussian derivation](directions.md) lost a factor of two. Both the proof and its originality remain under review. [Exact tests](check_direction_audit.py) · [Numerical diagnostics](direction_test.py)
 
 For **any known projection**, the [leverage-weighted test](leverage-test.md) reaches the sharp worst-design order $r^{-1/2}$ when $n-r=O(r^{2/3})$. Here $n$ counts raw observations and $r$ counts residual dimensions. On a family of two-dimensional blocks the weighted test has power tending to one while its unweighted version stays at the nominal level. [Code](leverage_test.py) · [Checks](check_leverage.py)
 
@@ -220,6 +222,7 @@ Use Lean 4.19.0 and Lake from `lean-toolchain`. The cache command downloads the 
 | [check_edge_triangle.py](check_edge_triangle.py) | Exact three-cosine integration checks for the triangle variance and the competing fourth and mixed harmonics. |
 | [check_profile_edge.py](check_profile_edge.py) | Fifteen exact critical-point and gradient expansions, 100 sphere moment checks and 512 sign matrices. |
 | [check_edge_permutation.py](check_edge_permutation.py) | 108 one-column projections, 48 mixed velocity pairings and 17,280 relative randomizations for the exact fourth trace check. |
+| [check_direction_audit.py](check_direction_audit.py) | Rational channel divergence bounds, nested lists, antipodal matchings, reflection weights and Wick variance. |
 | [check_directions.py](check_directions.py) | Check the cube equality, signed span reduction, projection reflection and mixed fourth Wick term. |
 | [check_ladder.py](check_ladder.py) | Verify the physical shifts on polynomials, cancellation in the compact test through cubic order and the differentiated Airy moments. |
 | [check_pulled.py](check_pulled.py) | Solve the turning-point equation and test the transformed profiles, divisibility, border and weights through order seven at nine rational shapes. |
