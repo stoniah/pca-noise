@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+python_bin="${PYTHON:-python3}"
+"$python_bin" -B verify.py
+"$python_bin" -B spectral.py
+"$python_bin" -B extensions.py
+lean --version
+for proof in RankBound.lean Witness.lean
+do
+    report=$(lean -DwarningAsError=true "$proof") || {
+        printf '%s\n' "$report" >&2
+        exit 1
+    }
+    printf '%s\n' "$report"
+    case "$report" in
+        *sorryAx*) exit 1 ;;
+    esac
+done
+printf '%s\n' 'All checks passed'
