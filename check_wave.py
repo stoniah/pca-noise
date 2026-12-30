@@ -113,6 +113,13 @@ def direct(p, a, x, z, weights=None):
         for j in range(2*p+1):
             assert polynomial[j] == sum(mass[i]*mass[j-i] for i in range(p+1) if 0 <= j-i <= p)
         assert sum(mass)**2*p0 == normalizer
+        # Check the ordinary generating function and the shifted odd term.
+        for z0, u in ((Q(0), Q(1)), (Q(3, 5), Q(4, 5)), (Q(12, 13), Q(5, 13))):
+            def aux(t):
+                return sum(m*(1-t*t)**(j//2)*(1-t)**(j%2) for j, m in enumerate(mass))
+            plus, minus = aux(u), aux(-u)
+            direct_sum = sum(m*z0**j for j, m in enumerate(mass))
+            assert direct_sum == (plus+minus)/2+(z0-1)*(minus-plus)/(2*u)
         return tuple((sum(m*(1-u*u)**(j//2)*(1-u)**(j%2)
                           for j, m in enumerate(mass))/sum(mass))**2 for u in weights)
     # Derivative in formal count weight at zero is obtained by a symmetric

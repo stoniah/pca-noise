@@ -6,7 +6,7 @@
 
 The preceding proof transferred a Gaussian result between adjacent dimensions. Its relative estimate had a parity restriction. Here a direct calculation works at both parities, including square matrices. It also explains why the finite differences in the adjacent-size experiment were so small.
 
-The target has a clear precedent. [Bornemann, equation (4.9)](https://link.springer.com/article/10.1007/s00365-026-09741-y) formulated a self-consistent expansion hypothesis and suggested the Pfaffian route. This note gives a candidate proof of the **Laguerre case for the two combinations in his (4.6a)**, for comparable integer dimensions. The wave expansion used below is his theorem. The [counting note](edge-count.md) treats the free generating parameter, and [the variation proof](edge-linear.md) addresses the separate linear form hypothesis through order two. The Gaussian orthogonal ensemble and diverging aspect ratios are outside the claim.
+The target has a clear precedent. [Bornemann, equation (4.9)](https://link.springer.com/article/10.1007/s00365-026-09741-y) formulated a self-consistent expansion hypothesis and suggested the Pfaffian route. This note gives a candidate proof of the **Laguerre case for the two combinations in his (4.6a)**, for comparable integer dimensions. The wave expansion used below is his theorem. The [counting note](edge-count.md) treats the free generating parameter, and [the variation proof](edge-linear.md) addresses the separate linear form hypothesis through order two. See [the general reduction](edge-exterior.md) for a candidate proof at every order. The Gaussian orthogonal ensemble and diverging aspect ratios are outside the claim.
 
 ## 1. Statement
 

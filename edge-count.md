@@ -4,7 +4,7 @@
 
 [Finite identity](wave-gap.md) · [Wave expansion](edge-wave.md) · [First two coefficients](edge-linear.md) · [Exact count checks](check_wave.py)
 
-A useful check on the two signs in the gap calculation is to keep the count variable free. This gives a direct route to [Bornemann III, Hypothesis I and the orthogonal part of Theorem 3.4](https://arxiv.org/pdf/2506.18673#page=15) for comparable **integer** Laguerre dimensions. There are two qualifications. For the auxiliary functions we differentiate in the signed square root of the parameter. For the linear form of the corrections we cover only orders one and two.
+A useful check on the two signs in the gap calculation is to keep the count variable free. This gives a direct route to [Bornemann III, Hypothesis I and the orthogonal part of Theorem 3.4](https://arxiv.org/pdf/2506.18673#page=15) for comparable **integer** Laguerre dimensions. For the auxiliary functions we differentiate in the signed square root of the parameter. The [exterior algebra calculation](edge-exterior.md) treats the linear form of the corrections separately.
 
 ## 1. Statement
 
@@ -19,10 +19,12 @@ Let $H_s$ have kernel $\operatorname{Ai}(s+x+y)$ on $[0,\infty)$ and put
 $$
 F(s,w)=\det(I-wH_s),\quad
 C(s,z)=\tfrac12[F(s,w)+F(s,-w)]
-+\tfrac{z}{2w}[F(s,-w)-F(s,w)],\qquad w^2=1-z^2.
++\tfrac{z-1}{2w}[F(s,-w)-F(s,w)],\qquad w^2=1-z^2.
 \tag{1}
 $$
 The second expression has a removable singularity at $w=0$ and is independent of the choice of square root.
+
+**Correction, 30 December 2026.** The earlier numerator $z$ in (1) was wrong. The symmetric average already counts the odd part once, so the extra multiplier needs $z-1$. At $z=0,w=1$ the corrected expression gives $F(s,1)$ as required for zero exceedances. The old expression gave the second-root CDF there. The separate auxiliary determinants, their two correction operators and the second-root average are unchanged. See [the nonsquare finite test](exterior_test.py).
 
 **Claim.** For either $(R_n,R)=(G_n,F)$ with $-1\le w\le1$ or $(C_n,C)$ with $0\le z\le1$, any fixed $s_0$ and nonnegative integer $m$,
 $$
@@ -78,7 +80,7 @@ The [trace norm proof](edge-wave.md#3-fixed-lower-endpoint-including-derivatives
 
 The lower bound $F_1(s_0)$ and uniform bounds on the determinant and its $w$ derivative give a fixed complex neighborhood of $[-1,1]$ where $F$ stays bounded away from zero. On a slightly smaller connected neighborhood take the square root by expanding the ratio of (3) to $F^2$ about one, then multiplying by $F$. It equals the finite polynomial $G_n$ by agreement on the real interval. The expansion and all fixed $s$ derivatives follow by Taylor's rule with the same decay since $s\ge s_0$. Cauchy's formula gives uniform derivatives in $w$ on a smaller neighborhood.
 
-Finally (1) with $F$ replaced by $G_n$ is exactly $C_n$, by separation of the two parities. Near $w=0$ the difference divided by $w$ is bounded by the first derivative, including for the remainders. Both combinations are analytic in $w^2$, hence in $z$ near $z=1$. Elsewhere on $[0,1]$ the square root can be taken locally. Compactness gives a complex neighborhood with the same bounds, so all the asserted derivatives and fixed-count extractions follow. Any coefficient given by a differential operator in $s$ alone passes through the combination unchanged.
+Finally write $A=\sum_j p_{2j} z^{2j}$ and $B=\sum_j p_{2j+1} z^{2j}$. Then $G_n(s,\pm w)=A+(1\mp w)B$ and their average is $A+B$. Adding $(z-1)B$ gives $C_n=A+zB$, exactly (1) with $F$ replaced by $G_n$. Near $w=0$ the difference divided by $w$ is bounded by the first derivative, including for the remainders. Both combinations are analytic in $w^2$, hence in $z$ near $z=1$. Elsewhere on $[0,1]$ the square root can be taken locally. Compactness gives a complex neighborhood with the same bounds, so all the asserted derivatives and fixed-count extractions follow. Any coefficient given by a differential operator in $s$ alone passes through the combination unchanged.
 
 **Independent endpoint test.** At $w=0$ the lower left block of (3) is $\ell/2$ and the upper right block has zero derivative. The first derivative of the determinant is the sum of the two diagonal trace derivatives, namely $-Tf(s)$. Taking the square root gives the exact identity
 $$
