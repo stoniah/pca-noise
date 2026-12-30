@@ -99,4 +99,6 @@ Indeed the constant term given $F$ is $D^2 H_2(F)^2$. The linear part uses coeff
 
 ## 5. Relation to other approaches
 
+The [gamma likelihood comparison](folded-prior.md) gives a direct earlier route for pairs and clarifies the role of the real Gaussian factor assumption. A [nearly singular negative equicorrelation model](folded-negative.md) has a proposed additional contribution when that assumption fails.
+
 [Multivariate folded normal estimation](https://www.mdpi.com/2227-7390/11/23/4860) treats Gaussian absolute values, while [elementwise-transformed spiked matrices](https://arxiv.org/abs/2311.02040) and [critical sparse PCA](https://arxiv.org/abs/2412.21038) address related spectral or recovery problems. The score starts with the classical covariance of two Gaussian squares. The issue here is controlling the whole product experiment for growing, possibly very unequal loadings even when its ordinary second moment is infinite. The result is a hand proof, with selected [numerical and algebraic checks](check_orbits.py). It makes no claim of priority.

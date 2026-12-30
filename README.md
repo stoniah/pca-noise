@@ -42,7 +42,9 @@ For sign flips, subtracting the contribution of the overlaps of squared columns 
 
 The [magnitude calculation](folded.md) quantifies the information left after flipping a Gaussian factor. It leads to a [sign-flip calibration](hub-flips.md) of the adaptive correlation scan that retains its sharp Gaussian power and allows abstention under the null. In 500 noise matrices with a strong row variance profile, the sign-calibrated scan rejected **22** times at nominal 5%. An iid Gaussian calibration of the same scan rejected **500** times.
 
-For [any fixed number of Gaussian factors](folded-factors.md), the sum of fourth powers of pair correlations determines the limiting total variation distance from independent matched marginals. The [first correction sensitive to signs](folded-tv.md) distinguishes three-column models with identical pairwise magnitude laws. The leading formula can fail when the number of factors grows. This comparison allows knowledge of the alternative. [Score and calculation](folded_score.py) · [Checks](check_folded.py)
+For [any fixed number of Gaussian factors](folded-factors.md), the sum of fourth powers of pair correlations determines the limiting total variation distance from independent matched marginals. The [first correction sensitive to signs](folded-tv.md) distinguishes three-column models with identical pairwise magnitude laws. The [literature comparison](folded-prior.md) recovers the pair case from the classical bivariate gamma likelihood. The leading formula can fail when the number of factors grows. This comparison allows knowledge of the alternative. [Score and calculation](folded_score.py) · [Checks](check_folded.py)
+
+For [nearly singular negative equicorrelation](folded-negative.md), a candidate proof identifies when the fourth powers miss a second source of information. With $n=p$ and smallest eigenvalue $(p/2^{p-1})^2$, the proposed limiting TV is about **0.326** even though the pair score has no limiting shift. The fixed-row Poisson limit follows from earlier work. [Overlap calculation](folded_negative.py) · [Experiments](folded_negative_test.py)
 
 ## What if the dominant coordinate is unknown?
 

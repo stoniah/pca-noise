@@ -160,6 +160,8 @@ $$
 $$
 has probability tending to one under $P$ by using the original signs and the variance in direction $u$. Under $Q$ it is also the minimum over signings of the original Gaussian row. A union bound gives at most $C2^p e^{-2p}\to0$. Thus TV tends to one. The example uses an exponentially small eigenvalue, and leaves open the case of unrestricted factor count with a uniform lower spectral bound.
 
+A [separate comparison](folded-negative.md) proposes the complete transition on this particular family, including a regime where the pair score has no shift but testing still has power. The [gamma literature](folded-prior.md) allows a different definition of a factor and gives an exact precedent for the pair likelihood.
+
 **Unknown positions.** Consider $m$ disjoint candidate pairs with one active correlation $\rho$. Every specified alternative needs only one factor. For the uniform mixture the chi-square divergence against $Q$ equals
 $$
 \frac{(1-\rho^4)^{-n}-1}{m}.
