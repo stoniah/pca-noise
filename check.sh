@@ -19,6 +19,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_pair.py
 "$python_bin" -B check_sparse.py
 "$python_bin" -B check_fourth.py
+"$python_bin" -B check_dpa.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do

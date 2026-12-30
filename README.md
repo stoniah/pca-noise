@@ -4,6 +4,14 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/2026-12-30.md)
 
+## Can an approximation change which components survive?
+
+With 256 independent Gaussian columns and 256 observations, one column had variance three and all others variance one. In [2,000 trials](dpa.md), full deterministic parallel analysis retained at least one component **7 times**. The 100-quantile approximation in the [public MATLAB implementation](https://github.com/dobriban/DPA/tree/3d78c1be3493f620bafbb3cbc25c239cd351b639/Code) did so **1,983 times** in our Python reproduction. The quantiles missed the exceptional column. Neither uninflated rule targets a particular significance level.
+
+The [compression proof](dpa-compress.md) gives two examples where this approximation selects noise with probability tending to one. Keeping the largest variance and matching moments on intervals near it gives a uniform relative edge error bound. The [full threshold analysis](dpa.md) derives the probability of selection for one isolated variance and the shift at the spectral transition.
+
+With one prespecified exceptional column and a common Gaussian background scale, a [conditional eigenvalue test](dpa-conditional.md) gave 106 rejections in those trials at nominal 5%. When a real factor is concentrated on that coordinate, the [power comparison](dpa-local.md) quantifies the advantage of combining its correlations with all the other columns. The correlation test also permits arbitrary diagonal rescaling. [Code](dpa.py) · [Experiment](simulate_dpa.py)
+
 ## Testing spherical noise with one residual vector
 
 How much does a second independent measurement help after regression? With twice as many original rows as residual dimensions $r$, the worst-case detection threshold in mean squared eigenvalue deviation is of order $r^{-6/13}$ with one centered Gaussian observation and $r^{-1/2}$ with two. The [one-vector rate](sparse-frames.md) holds for every fixed upper bound of at least two on the number of nonzeros per row of the known projection basis. A [weighted Haar forest](haar-forest.md) describes the equality case of a sparsity bound when a dense nuisance direction is removed.
@@ -132,6 +140,7 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_pair.py](check_pair.py) | Polar graph parameters at three field sizes and both Gaussian likelihood contractions for a four-cycle. |
 | [check_sparse.py](check_sparse.py) | Sign assignments for 2,025 small ternary systems, 24 alternating pair systems and 45 weighted forests. |
 | [check_fourth.py](check_fourth.py) | Skew moment contractions, 125 joint mixture probabilities and the kurtosis example. |
+| [check_dpa.py](check_dpa.py) | 2,511 exact checks of the kernel approximation, plus Gaussian conditioning and mixture identities. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 
@@ -141,7 +150,7 @@ For the [Gaussian jitter check](check_jitter.py) and [independent calibration st
 
 The [tradeoff experiment](simulate_tradeoff.py) needs NumPy. Its numerical estimator checks can be run separately with `python3 -B -c "from check_shifted import fit_check; fit_check()"`.
 
-The replicate checks and experiments use NumPy. The fourth-moment numerical check also uses SciPy.
+The replicate checks and experiments use NumPy. The fourth-moment and deterministic parallel analysis numerical checks also use SciPy.
 
 ```sh
 python3 -B -c "from check_replicates import numerical; numerical()"
@@ -149,7 +158,9 @@ python3 -B one_gaussian.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_replicates.py
 python3 -B -c "from check_pair import numerical; numerical()"
 python3 -B -c "from check_fourth import numerical; numerical()"
+python3 -B -c "from check_dpa import numerical; numerical()"
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_dpa.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_pair.py
 ```
 
-**Research status.** Developed with OpenAI Codex. The results are drafts. The general theorems have hand proofs. Lean verification covers selected discrete results only. The literature search is provisional and the work has not received independent peer review. Topics include first-component decisions, shared factors and noise covariance. The results give no guarantee for arbitrary centering, later components, or deterministic parallel analysis.
+**Research status.** Developed with OpenAI Codex. The results are drafts. The general theorems have hand proofs. Lean verification covers selected discrete results only. The literature search is provisional and the work has not received independent peer review. Topics include first-component decisions, shared factors and noise covariance. The deterministic parallel analysis results concern the first decision under the stated models. Arbitrary centering and later deflation steps need separate analysis.
