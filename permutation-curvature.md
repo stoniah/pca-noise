@@ -40,7 +40,7 @@ K_*=\min_{c\in\mathbb R}\|f_1'+c f_1\|_\infty>0,\\
 \end{aligned}
 \tag{2}
 $$
-The corresponding constant for just $D$ is $\|f_1'\|_\infty$. Both give sharp orders in expectation too. This concerns the full conditional reference with equal column lengths. A finite Monte Carlo CDF or a Tracy–Widom replacement of $F$ has its own error. The [smaller residual of order $n^{-16/3}$](edge-sixth.md) requires removing the whole population fourth-pair coefficient.
+The corresponding constant for just $D$ is $\|f_1'\|_\infty$. Both give sharp orders in expectation too. This concerns the full conditional reference with equal column lengths. A finite Monte Carlo CDF or a Tracy–Widom replacement of $F$ has its own error. The [smaller residual of order $n^{-16/3}$](edge-sixth.md) requires removing the whole population fourth-pair coefficient. A [subsequent finite Gaussian comparison](edge-normalization.md#4-a-check-on-the-whole-permutation-cdf) recovers both orders with a single Wishart density evaluated halfway through the normalization shift.
 
 ## 2. Raising the precision of the spectral projection
 

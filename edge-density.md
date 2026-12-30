@@ -26,7 +26,7 @@ $$
 \|f_n-f_1\|_\infty\longrightarrow0,
 \tag{1}
 $$
-where $f_1$ denotes the real Tracy–Widom density. The rate in (1) compares the two **finite-dimensional** profiles. We do not obtain a rate of convergence to $f_1$.
+where $f_1$ denotes the real Tracy–Widom density. The rate in (1) compares the two **finite-dimensional** profiles. A [later comparison with the shifted Wishart density](edge-normalization.md) gives a rate for that comparison, and a compact-interval Tracy–Widom expansion under Ma's dimension assumptions.
 
 In particular, for every bounded interval $I$ of positive length,
 $$

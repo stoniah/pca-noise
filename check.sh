@@ -38,6 +38,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_reflection.py
 "$python_bin" -B check_sixth.py
 "$python_bin" -B check_curvature.py
+"$python_bin" -B check_normalization.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do

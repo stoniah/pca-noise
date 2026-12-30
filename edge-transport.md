@@ -24,7 +24,7 @@ $$
 $$
 The proof also works for a fixed inverse-polynomial bandwidth below $n^{-1}$. We only use the displayed case. This is a signed estimate. It does not assert convergence of derivatives of the unweighted correlation density.
 
-The argument first obtains an almost unit-speed direction in Gaussian eigenvalue coordinates. The logarithmic derivative of the Gaussian law along this direction is small because the order-$n$ terms cancel. We then compare two smoothing widths using integration by parts. Only the first derivative of the top correlation eigenvalue enters, including on the fourth integration.
+The argument first obtains an almost unit-speed direction in Gaussian eigenvalue coordinates. The logarithmic derivative of the Gaussian law along this direction is small because the order-$n$ terms cancel. We then compare two smoothing widths using integration by parts. Only the first derivative of the top correlation eigenvalue enters, including on the fourth integration. A [second proof](edge-averaging.md) checks smoothing by averaging finite changes of variables. It also gives a [quantitative comparison with a shifted Gaussian reference](edge-normalization.md).
 
 ## 2. Coupling and spectral counts
 
