@@ -4,6 +4,16 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/2026-12-30.md)
 
+## Center once or twice?
+
+[Centering and null calibration](centering.md) studies a fixed number of columns as the sample grows. With independent mean-zero entries, bounded fourth moments and positive pairwise variance overlap, centering once before sign flips gives asymptotically uniform exhaustive p-values. Centering **each flipped reference again** can inflate the false-positive rate even with independent Gaussian columns.
+
+At a variance ratio of ten between two Gaussian columns, a nominal 5% exhaustive test rejects about **17.54%** of the time in the limit under that extra step. Restoring the original column lengths after the second centering repairs calibration under the stated assumptions. The published sign-flip algorithm applies singular values directly to its input and flips. The extra centering step is a separate variant.
+
+## Overlapping cycles
+
+[Parallel paths](theta.md) gives sharp exhaustive and finite-draw bounds for independent conditional sign biases on paths that share two terminals. It covers every connected two-row support with cycles. At a full 2 × 8 grid, allowing each sign probability to range from 30% to 70% gives a worst-case exhaustive 5% rejection probability of **6.68%** over magnitudes. This conditional model differs from the centered noise model above.
+
 ## The locations matter
 
 Suppose the magnitudes are fixed. Outside a designated set the signs are independent fair coins, independent of the affected signs. Put a vertex at each row and column, then draw an edge for each affected cell.
@@ -51,13 +61,15 @@ python3 -B bounds.py
 sh check.sh
 ```
 
-The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib build is needed. To run just the Python checks, run `python3 -B` on each of the first three files below.
+The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib build is needed. The Python checks in the table use only the standard library. The separate optional simulation uses NumPy and runs with `python3 -B simulate_centering.py`.
 
 | File | What it checks |
 | --- | --- |
 | [verify.py](verify.py) | All 19,683 support and affected-site pairs on a 3 × 3 grid, all 4,096 signings of the example, and 1,260 direct binomial comparisons. |
 | [spectral.py](spectral.py) | The integer construction in Lemma 2 on 205 connected supports spanning all six vertices of a 3 × 3 grid, using one tree and chord order per support. |
 | [extensions.py](extensions.py) | Two disjoint squares, independent cycle bias, and a case with overlapping cycles. |
+| [check_theta.py](check_theta.py) | Rational checks of the [parallel-path calculator](theta.py), ordering of 32 classes and spectral separation on one weighted grid. |
+| [calibration.py](calibration.py) | Angular integration for the Gaussian centering example and a numerical check of the finite-draw limit. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 

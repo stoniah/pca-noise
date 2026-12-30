@@ -5,6 +5,8 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B verify.py
 "$python_bin" -B spectral.py
 "$python_bin" -B extensions.py
+"$python_bin" -B check_theta.py
+"$python_bin" -B calibration.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do
