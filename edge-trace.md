@@ -2,7 +2,7 @@
 
 **Research draft · 30 December 2026**
 
-[Main result](edge-signs.md) · [Small-interval estimates](edge-balls.md) · [Checks](check_edge_signs.py) · [Length dispersion at fixed trace](edge-margins.md)
+[Main result](edge-signs.md) · [Small-interval estimates](edge-balls.md) · [Checks](check_edge_signs.py) · [Length dispersion at fixed trace](edge-margins.md) · [Full fixed-trace sign reference](fixed-edge.md)
 
 For a white Gaussian matrix the raw top eigenvalue changes with the total energy. To identify that contribution in the conditional sign distribution we need to show that all the individual row and column lengths together leave only a smaller correction. The following maximal correlation calculation supplies a useful intermediate bound.
 

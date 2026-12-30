@@ -44,3 +44,24 @@ def leading_shifts(x):
     b, _ = edge(n, p)
     z, y = modifiers(x)
     return 2*sqrt(2)*b*z/(n*sqrt(p)), sqrt(2)*b*y/sqrt(n*p)
+
+
+def fixed_shift(x):
+    """Predicted conditional quantile displacement for the largest eigenvalue
+    of p X.T X / ||X||_F^2 in eigenvalue units. White real Gaussian reference.
+    """
+    x = np.asarray(x, dtype=float)
+    n, p = x.shape[-2:]
+    b, _ = edge(n, p)
+    scale = np.max(np.abs(x), axis=(-2, -1), keepdims=True)
+    if np.any(~np.isfinite(scale)) or np.any(scale == 0):
+        raise ValueError("use finite matrices with positive Frobenius norm")
+    cells = (x/scale)**2
+    cells /= cells.sum(axis=(-2, -1), keepdims=True)
+    purity = ((cells.sum(-1)**2).sum(-1) + (cells.sum(-2)**2).sum(-1)
+              - (cells**2).sum((-2, -1)))
+    size = n*p
+    mean = (n+p+1)/(size+2)
+    variance = (4*(n-1)*(p-1)*(n+2)*(p+2)
+                / ((size+2)**2*(size+4)*(size+6)))
+    return 4*b*sqrt(p/n)*(purity-mean)/(p*(size+2)*variance)
