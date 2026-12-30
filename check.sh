@@ -11,6 +11,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_profile.py
 "$python_bin" -B check_factor.py
 "$python_bin" -B check_adaptation.py
+"$python_bin" -B check_design.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do

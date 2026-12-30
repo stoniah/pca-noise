@@ -130,7 +130,7 @@ Taking a finite weighted sum of the shortfalls gives the claimed lower bound. It
 
 For each assertion one can take sequences approaching the worst-case shortfall and use these subsequence arguments. At $t=0$ the benchmark tends to $\alpha$ and at infinity it tends to one. The two-column case uses any single positive target as the optimal prior.
 
-**Without either restriction**, one very large loading paired with a vanishingly small one can create a genuine obstruction. In [the two-column construction](imbalance.md), $R_*=0$ yet every uniformly valid test incurs strictly positive loss with the supremum inside the limit. The benchmark in both cases is the **fixed-target** power curve. A [separate design condition](uniform.md) and a modified fit restore uniform adaptation on a class of projections that includes the identity.
+**Without either restriction**, one very large loading paired with a vanishingly small one can create a genuine obstruction. In [the two-column construction](imbalance.md), $R_*=0$ yet every uniformly valid test incurs strictly positive loss with the supremum inside the limit. The benchmark in both cases is the **fixed-target** power curve. A [spectral condition](uniform.md) and a modified fit restore uniform adaptation on a class of projections that includes the identity. The [general criterion](design.md) is necessary and sufficient in two columns and sufficient for any fixed column count.
 
 ## 5. Numerics for three columns
 

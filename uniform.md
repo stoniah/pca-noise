@@ -14,7 +14,7 @@ $$
 \lambda_{\min}^+(B)\ge r^{-1/8}.
 $$
 
-**Proposition.** For these designs the optimal asymptotic loss is $R_*$ even with the supremum over **all** $s,t$ inside the rank limit, without any restriction on loading imbalance. In particular with two columns the uniform loss can be zero. The exponent is sufficient. Its optimality is open.
+**Proposition.** For these designs the optimal asymptotic loss is $R_*$ even with the supremum over **all** $s,t$ inside the rank limit, without any restriction on loading imbalance. In particular with two columns the uniform loss can be zero. A [later construction](design.md) dispenses with the eigenvalue bound and gives an exact two-column criterion.
 
 Use the following modifications to the Gaussian mixture rule in the adaptation note. They are a theoretical construction. The standard [implementation](factor.py) does not apply these extra steps.
 
@@ -97,4 +97,4 @@ For targets tending to a positive finite strength the bounded product assumption
 
 This proves the upper bound on the loss by applying the subsequence argument to nearly worst alternatives. The fixed-target prior lower bound still applies. Under the null both estimates are consistent and the extra checks reject with vanishing probability, proving size. $\square$
 
-The rule assumes a known projection and inverse on its positive spectrum. Numerical rank selection, the best possible spectral condition, and finite-rank risk under this rule are open here. The proof does not identify a necessary design condition.
+The rule assumes a known projection and inverse on its positive spectrum. Numerical rank selection and finite-rank risk under this rule are open here. The [newer test](design.py) uses a projection onto a convex set and avoids numerical rank selection.
