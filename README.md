@@ -4,9 +4,11 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/2026-12-30.md)
 
-## Testing spherical noise with one Gaussian vector
+## Testing spherical noise with one residual vector
 
-How much does a second independent measurement help after regression? For a [known projection basis with at most two nonzeros per row](pair-sphericity.md), we derive matching worst-case detection rates. With twice as many original rows as residual dimensions $r$, the threshold in mean squared eigenvalue deviation is of order $r^{-6/13}$ with one centered observation and $r^{-1/2}$ with two.
+How much does a second independent measurement help after regression? With twice as many original rows as residual dimensions $r$, the worst-case detection threshold in mean squared eigenvalue deviation is of order $r^{-6/13}$ with one centered Gaussian observation and $r^{-1/2}$ with two. The [one-vector rate](sparse-frames.md) holds for every fixed upper bound of at least two on the number of nonzeros per row of the known projection basis. A [weighted Haar forest](haar-forest.md) describes the equality case of a sparsity bound when a dense nuisance direction is removed.
+
+The rate survives [controlled departures from Gaussian fourth moments](fourth-match.md) under a bounded eighth moment, using a conservative cutoff. Gaussian calibration can still be misleading. A symmetric distribution matching the first four Gaussian moments gives **16.30% limiting false positives at nominal 5%** for the [quartic test](pair-sphericity.md) with the identity projection.
 
 The [hard examples](polar-mixture.md) use a graph to make random changes in the diagonal variances partially cancel the evidence for random correlations. They also improve the lower bound for unrestricted designs. The [weighted test](pair_sphericity.py) can lose power in specific designs, as the [block simulations](simulate_pair.py) illustrate. The full unrestricted testing rate remains open.
 
@@ -128,6 +130,8 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_shifted.py](check_shifted.py) | Exact three-point mixture matching and the resulting separation of noise targets for 48 parameter choices. |
 | [check_replicates.py](check_replicates.py) | Gaussian block determinant moments and 288 exact probability comparisons with one, two or three observations. |
 | [check_pair.py](check_pair.py) | Polar graph parameters at three field sizes and both Gaussian likelihood contractions for a four-cycle. |
+| [check_sparse.py](check_sparse.py) | Sign assignments for 2,025 small ternary systems, 24 alternating pair systems and 45 weighted forests. |
+| [check_fourth.py](check_fourth.py) | Skew moment contractions, 125 joint mixture probabilities and the kurtosis example. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 
@@ -137,13 +141,14 @@ For the [Gaussian jitter check](check_jitter.py) and [independent calibration st
 
 The [tradeoff experiment](simulate_tradeoff.py) needs NumPy. Its numerical estimator checks can be run separately with `python3 -B -c "from check_shifted import fit_check; fit_check()"`.
 
-With NumPy, run the replicate checks and experiments using
+The replicate checks and experiments use NumPy. The fourth-moment numerical check also uses SciPy.
 
 ```sh
 python3 -B -c "from check_replicates import numerical; numerical()"
 python3 -B one_gaussian.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_replicates.py
 python3 -B -c "from check_pair import numerical; numerical()"
+python3 -B -c "from check_fourth import numerical; numerical()"
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_pair.py
 ```
 

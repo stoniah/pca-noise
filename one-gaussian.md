@@ -16,7 +16,7 @@ $$
 \boxed{\displaystyle \frac1r+\min\left\{1,\left(\frac{n-r}{r}\right)^2\right\}.}
 $$
 
-The estimator knows the projection. Thus uniform consistency for these functionals holds exactly when $n-r=o(r)$ as $r\to\infty$. This threshold concerns estimation over all designs. Even when $n-r$ is proportional to $r$, testing $H=0$ against $H\ge C r^{-1/4}$ is possible for any fixed positive error budgets with a suitable constant. A [later result](pair-sphericity.md) gives sharp testing rates for sparse projection bases with at most two entries per row. The unrestricted testing rate remains open.
+The estimator knows the projection. Thus uniform consistency for these functionals holds exactly when $n-r=o(r)$ as $r\to\infty$. This threshold concerns estimation over all designs. Even when $n-r$ is proportional to $r$, testing $H=0$ against $H\ge C r^{-1/4}$ is possible for any fixed positive error budgets with a suitable constant. A [later result](sparse-frames.md) gives sharp testing rates for sparse projection bases with any fixed bound on nonzeros per row. The unrestricted testing rate remains open.
 
 ### Upper bound
 

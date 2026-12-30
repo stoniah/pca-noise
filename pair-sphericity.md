@@ -4,6 +4,8 @@
 
 [Lower bound and likelihood proof](polar-mixture.md) · [Unrestricted designs](one-gaussian.md) · [Test code](pair_sphericity.py) · [Checks](check_pair.py) · [Simulation](simulate_pair.py)
 
+The [fixed-width extension](sparse-frames.md) proves the same rate for any fixed upper bound of at least two nonzeros per row. The [fourth-moment extension](fourth-match.md) gives conditions for retaining the rate beyond Gaussian noise and a counterexample to Gaussian calibration.
+
 How much can we learn about the covariance from just one Gaussian residual vector? We give a sharp worst-design detection rate for a class of known projections. It differs from the rate with two centered observations. The hard examples exploit the unequal positive and negative spectral energies of a graph.
 
 The test uses a weighted fourth-degree polynomial of the residuals. Choosing the weights is a deterministic convex problem that uses the design and a target distance. A weighted cube inequality from spectral graph theory controls the power. The [companion proof](polar-mixture.md) constructs alternatives whose random diagonal variances partially cancel the evidence left by random correlations.
