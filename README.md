@@ -6,6 +6,8 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Lean proofs for the soft-edge count](formalization.md) cover the alternating product, selected-rank signs, corrected finite count reconstruction and the pair interaction. The [stable representation proof](contour-stability.md) constructs one polynomial in power sums from separate symmetric polynomials satisfying a common degree bound and stability under inserting zero. For degree at most $2l$ Lean reduces cancellation and dilation to tests on at most $2l$ nodes, then carries the [odd-power reduction](contour-cancellation.md) to the derivative bound given the empty value. The [formal contour reduction](contour-descent.md) gives the derivative bound $2j$ and classifies the highest terms for arbitrary input words satisfying the stated weight conditions. Its application assumes the contour recurrence. The all-orders estimates remain under review.
 
+The [Lean proofs for the transformed Airy profiles](exterior-profile.md) construct the variation of the base kernel and prove the $2j$ weight bound for corrections satisfying the pulled kernel equation. At each order Lean gives a finite test for solvability. A counterexample shows that the degree and normalization conditions alone are insufficient. Proving those tests for the actual Wishart profiles at all orders remains open in Lean.
+
 ## What survives sign flips and permutations?
 
 **At the high-dimensional spectral edge**, the leading change in the sign-flip reference is a random translation. With independent uniform unit columns and comparable dimensions, its CDF fluctuates on the $n^{-5/6}$ scale. Translating the exact fresh-direction CDF by a [shift computed from squared entries](edge-translation.md) leaves a root mean square supremum error of exact order $n^{-4/3}$. A [second shift](edge-triangle.md) from triples of squared entries removes this term. The two standardized shifts have independent Gaussian limits after rescaling. At moderate dimensions this approximation can overstate the change substantially. For raw white Gaussian data, total energy drives a larger $n^{-1/3}$ fluctuation. [Theorem and experiments](edge-signs.md) · [Uniform density limit](edge-density.md) · [Small intervals](edge-balls.md) · [Total energy](edge-trace.md)
@@ -214,6 +216,10 @@ Use Lean 4.19.0 and Lake from `lean-toolchain`. The cache command downloads the 
 | [check_edge_triangle.py](check_edge_triangle.py) | Exact three-cosine integration checks for the triangle variance and the competing fourth and mixed harmonics. |
 | [check_profile_edge.py](check_profile_edge.py) | Fifteen exact critical-point and gradient expansions, 100 sphere moment checks and 512 sign matrices. |
 | [check_edge_permutation.py](check_edge_permutation.py) | 108 one-column projections, 48 mixed velocity pairings and 17,280 relative randomizations for the exact fourth trace check. |
+| [check_pulled.py](check_pulled.py) | Solve the turning-point equation and test the transformed profiles, divisibility, border and weights through order seven at nine rational shapes. |
+| [Profile.lean](Bornemann/Profile.lean) | Existence, uniqueness and extreme coefficients in the transformed scalar recurrence. |
+| [Base.lean](Bornemann/Base.lean) | Construct the base variation and identify its highest-weight coefficients. |
+| [Compatibility.lean](Bornemann/Compatibility.lean) | Exact divisibility criterion and conditional skew kernel theorem, including its border. |
 | [Bornemann/Ordered.lean](Bornemann/Ordered.lean) | Alternating product, signed-subset expansion and inversion sign for every finite subset. |
 | [Bornemann/Count.lean](Bornemann/Count.lean) | Exact reconstruction of the ordinary count polynomial and the error for any numerator. |
 | [Bornemann/Interaction.lean](Bornemann/Interaction.lean) | Pair interaction and diagonal cancellation for every positive odd exponent in the contour calculation. |

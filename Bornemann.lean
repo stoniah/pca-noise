@@ -9,3 +9,4 @@ import Bornemann.Cancellation
 import Bornemann.Insertion
 import Bornemann.Stability
 import Bornemann.PairGrid
+import Bornemann.Compatibility
