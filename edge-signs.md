@@ -2,7 +2,7 @@
 
 **Research draft · 30 December 2026**
 
-[Normalized columns](edge-pairs.md) · [Small intervals](edge-balls.md) · [Raw data](edge-trace.md) · [Magnitude scores](edge_signs.py) · [Checks](check_edge_signs.py) · [Simulation](simulate_edge_signs.py)
+[Normalized columns](edge-pairs.md) · [Small intervals](edge-balls.md) · [Density](edge-density.md) · [Quantitative translation](edge-translation.md) · [Raw data](edge-trace.md) · [Magnitude scores](edge_signs.py) · [Checks](check_edge_signs.py) · [Simulation](simulate_edge_signs.py)
 
 A sign-flip reference keeps all the observed magnitudes. When the number of columns is comparable to the sample size, how much does its largest-eigenvalue distribution vary from dataset to dataset, even before Monte Carlo sampling?
 
@@ -64,6 +64,13 @@ n(Q_W^*(u)-Q_W(u))&=\frac{\sqrt2\,b}{\sqrt\gamma} Y_n+o_{\mathbb P}(1).
 $$
 Neither expansion gives a finite-sample critical value without an unconditional reference. They quantify the part of its change attributable to the observed magnitudes. For the largest singular value the CDF comparison is identical after monotone reparametrization. The quantile formulas above are in eigenvalue units.
 
+**Quantitative refinement for unit columns.** Let $\delta_n=2\sqrt2\,b_n Z_n/(n\sqrt p)$, the first [calculator output](edge_signs.py). The [translation proof](edge-translation.md) gives
+$$
+\left\|\sup_x|F_C^*(x)-F_C(x-\delta_n/h_n)|\right\|_2=O(n^{-1}),\qquad
+\left\|\sup_{u\in K}|Q_C^*(u)-Q_C(u)-\delta_n|\right\|_2=O_K(n^{-5/3})
+$$
+for compact $K\subset(0,1)$. The use of $b_n$ and $p$ here matters if $p/n$ approaches its limit slowly. A [threshold experiment](edge-translation.md) finds substantial overprediction at moderate dimensions. The rates have no fitted finite-sample constants.
+
 ### How many randomizations would reveal the fluctuation?
 
 With $m$ independent flips, conditional empirical CDF error is $O_{\mathbb P}(m^{-1/2})$ in supremum norm. Hence $m\gg n^{5/3}$ for $C$ and $m\gg n^{2/3}$ for $W$ suffice for it to be negligible relative to (1). At $m/n^{2a}\to\tau\in(0,\infty)$ the scaled difference from $F_M$ instead has limit
@@ -75,7 +82,7 @@ with $Z$ standard normal and $\mathbb B$ an independent standard Brownian bridge
 ## 3. Proof map
 
 1. **The normalized experiment.** Column exchangeability reduces the leading pair projection to one scalar covariance with the standardized second spectral moment. [Spherical integration by parts](edge-pairs.md) identifies it exactly for smooth functions and as a weighted measure for indicators. Its order for a smooth edge statistic is $n^{-1/3}$. Sign projection contributes the additional factor $\sqrt{2/(n+2)}$. The [three-column bound](orbit-proof.md) and [CDF argument](orbit-cdf.md) make the residual negligible uniformly in the threshold.
-2. **The delicate step.** Weak convergence does not control a density on shrinking intervals. We [compare uniform spheres with uniform balls](edge-balls.md) to obtain a log-concave CDF nearby. A coarse Gaussian eigenvalue count, Haar concentration and a compression onto the upper spectral subspace control the perturbation. Matching left-tail bounds prevent an unseen spike in the derivative far to the left. The weighted identity then gives local probabilities down to arbitrary fixed inverse-polynomial interval lengths.
+2. **The delicate step.** Weak convergence does not control a density on shrinking intervals. We [compare uniform spheres with uniform balls](edge-balls.md) to obtain a log-concave CDF nearby. A coarse Gaussian eigenvalue count, Haar concentration and a compression onto the upper spectral subspace control the perturbation. Matching left-tail bounds prevent an unseen spike in the derivative far to the left. The weighted identity gives local probabilities down to arbitrary fixed inverse-polynomial interval lengths. A [separate localization argument](edge-density.md) gives a continuous density converging uniformly for unit columns, removing the restriction on interval length.
 3. **Raw data.** Conditional on total energy, the squared entries divided by their sum form a Dirichlet table. An [exact maximal correlation formula for its margins](edge-trace.md) lets us use the sphere estimate in both orientations. This bounds the residual after conditioning on total energy by $O_{L^2}(n^{-1/2}\log n)$ in supremum norm. Fluctuations of the total energy translate the CDF on the larger $n^{-1/3}$ scale.
 
 ## 4. Numerical evidence
@@ -117,4 +124,4 @@ print(leading_shifts(g))  # correlation and raw eigenvalue displacements
 
 [Klartag's random-basis averaging](https://arxiv.org/pdf/math/0312064#page=8) is an important precursor to the [sphere projection bound](orbit-proof.md). Related joint-limit work includes [linear statistics and the Wigner edge](https://arxiv.org/abs/2210.07878), [sample covariance outliers and linear statistics](https://arxiv.org/abs/2009.11010), and [extreme covariance entries and the Frobenius norm](https://arxiv.org/abs/2302.13914). Independence at leading order alone would not give the smaller covariance in (3) of [the pair calculation](edge-pairs.md).
 
-This is a hand-proof draft. Independent verification is especially desirable for the global density comparison and its use for quantiles. The results leave open the first correction for permutations, the residual scale after removing total energy in the raw experiment, and heterogeneous raw covariance profiles. No priority claim is made.
+This is a hand-proof draft. The [audit of the coupling](edge-balls.md) and [two derivations of the unit-column translation](edge-translation.md) address the whole CDF separately from the smooth probe. The results leave open the first correction for permutations, the sharp order after translation, the residual scale after removing total energy in the raw experiment and heterogeneous raw covariance profiles. No priority claim is made.

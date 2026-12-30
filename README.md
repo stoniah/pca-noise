@@ -6,7 +6,7 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 ## What survives sign flips and permutations?
 
-**At the high-dimensional spectral edge**, the leading change in the sign-flip reference is a random translation. With independent uniform unit columns and comparable dimensions, its CDF fluctuates on the $n^{-5/6}$ scale. For raw white Gaussian data, total energy drives a larger $n^{-1/3}$ fluctuation. The comparison uses the exact unconditional CDF in the same dimensions. [Theorem and experiments](edge-signs.md) · [Weighted density](edge-pairs.md) · [Small intervals](edge-balls.md) · [Total energy](edge-trace.md)
+**At the high-dimensional spectral edge**, the leading change in the sign-flip reference is a random translation. With independent uniform unit columns and comparable dimensions, its CDF fluctuates on the $n^{-5/6}$ scale. Translating the exact fresh-direction CDF by a [shift computed from squared entries](edge-translation.md) leaves a root mean square supremum error of order at most $1/n$. At moderate dimensions this approximation can overstate the change substantially. For raw white Gaussian data, total energy drives a larger $n^{-1/3}$ fluctuation. [Theorem and experiments](edge-signs.md) · [Uniform density limit](edge-density.md) · [Small intervals](edge-balls.md) · [Total energy](edge-trace.md)
 
 Under independent spherical noise, how close is the conditional distribution of the largest singular value to that obtained with fresh directions of the same lengths? The [comparison theorem](orbits.md) gives sharp worst-case orders in expected Kolmogorov distance, $n^{-1/2}$ for independent entrywise sign flips and $n^{-2}$ for permutations of centered columns. The bounds hold with any number of columns. [Projection proof](orbit-proof.md) · [Leading fluctuations](orbit-cdf.md) · [Enumeration](simulate_pa_orbits.py)
 
@@ -183,6 +183,8 @@ python3 -B -c "from check_hub_id import numerical; numerical()"
 python3 -B -c "from check_orbits import numerical; numerical()"
 python3 -B -c "from check_orbit_sharp import numerical; numerical()"
 python3 -B -c "from check_edge_signs import numerical; numerical()"
+python3 -B -c "from check_edge_density import numerical; numerical()"
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_edge_density.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_edge_signs.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_pa_orbits.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_hub_flips.py

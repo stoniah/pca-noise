@@ -2,7 +2,7 @@
 
 **Research draft · 30 December 2026**
 
-[Sign-flip theorem](edge-signs.md) · [Spherical integration by parts](edge-pairs.md) · [Raw matrices](edge-trace.md)
+[Sign-flip theorem](edge-signs.md) · [Spherical integration by parts](edge-pairs.md) · [Unweighted density](edge-density.md) · [Raw matrices](edge-trace.md)
 
 The [pair coefficient](edge-pairs.md) involves the derivative of an edge CDF. Weak convergence alone does not justify differentiating. Here we approximate the CDF by a log-concave one with a sufficiently small error, including when there are more columns than observations. This proof also supplies an auxiliary statement for the trace-normalized white Wishart matrix.
 
@@ -25,7 +25,7 @@ $$
 \operatorname*{ess\,sup}_x|H_M'(x)-f_1(x)|\longrightarrow0.
 \tag{1}
 $$
-In particular, on intervals of length $n^{-3/8}$ the probability divided by interval length converges uniformly to the limiting density evaluated at the left endpoint. The powers used here are sufficient for the argument and are not proposed as optimal. A [weighted identity](edge-pairs.md) will then treat even shorter intervals.
+In particular, on intervals of length $n^{-3/8}$ the probability divided by interval length converges uniformly to the limiting density evaluated at the left endpoint. The powers used here are sufficient for the argument and are not proposed as optimal. A [weighted identity](edge-pairs.md) treats even shorter intervals for $C$. A subsequent [localization argument](edge-density.md) removes the restriction on interval length entirely for $C$. The analogous density assertion for $J$ is not needed here.
 
 We use three inputs for real Gaussian Wishart. The [Laguerre edge limit of Ramírez, Rider and Virág, Theorem 1.4](https://arxiv.org/pdf/math/0607331#page=5) gives $X_W\Rightarrow F_1$ (using the nonzero spectrum and the usual top-eigenvalue sign convention). For $1\le t\le 4\log n$,
 $$
@@ -124,3 +124,21 @@ $$
 H_M'(x)\le H_M(x)|\log H_M(x-1)|\le C_0(1+|x|)^3 e^{-c |x|^3}
 $$
 almost everywhere. Further left use dilation toward zero in dimension $np$. At positive eigenvalue threshold $y=b_n+h_n x$, this gives $H_M'(x)\le np\, h_n H_M(x)/(2y)$ since the probability at $y'<y$ is at least $(y'/y)^{np/2}$ times that at $y$. For $y\ge1/4$ this is negligible by monotonicity and the bound at $-\log n+1$. For smaller positive $y$, the squared operator norm bound forces every squared column length to be at most $y$, hence also the total to be at most $py$. The volume ratio bounds $H_M(x)\le y^{np/2}$ for both ball models. This proves global convergence of the densities. Finally the couplings of Section 4, divided by $h_n$, cost $O(n^{-13/30})$ or less in threshold. The bounded ball densities give (1).
+
+## 6. Audit of the error scales
+
+The following checks make explicit where the order of exceptional probabilities matters. [Rational arithmetic](check_edge_density.py) verifies the exponent inequalities. It cannot certify the probability estimates themselves.
+
+* **Aspect ratios and tails.** In the [lower estimate, Theorem 2](https://arxiv.org/pdf/1909.01333#page=4) take $m=\max(n,p)$, $k=\min(n,p)$ as the Laguerre dimensions. The relative shift $\varepsilon=t h_n/b_n$ is eventually below a fixed small multiple of $\sqrt{k/m}$ for $t\le4\log n$. The second branch has exponent of order $\varepsilon^3 m^{3/2} k^{1/2}\asymp t^3$. The [two deviation upper estimates](https://arxiv.org/pdf/0912.5040#page=4) cover the same range. Equality $p=n$ is permitted. Shifts of $o(1)$ in the standardized threshold change the cubic bounds only by constants in the exponents for $t\ge2$. For the bounded transition region one can instead use weak convergence and positivity of the limit.
+* **Gaussian comparison.** On $SO(p)$ an off-diagonal mean vanishes by flipping one named column and a third column, available for large $p$. The Lipschitz extension in (5) has scale $O(n^{-0.499})$. At deviation of order $n^{-0.996}$ the Haar concentration exponent is at least $c n^{0.006}$, before accounting for the exceptional set of the extension itself. In the upper spectral block, the count at the smallest scale is $O(n^{0.28})$. Division by $\Delta$ gives $O(n^{0.97})$ and the remaining shells give $O(n^{0.90})$. Multiplication by $n^{-0.996}$ leaves a vanishing $O(n^{-0.026})$. The eliminated lower block costs $O(n^{-0.798})$ before division by $\Delta$, also sufficient. These are simultaneous inequalities, allowing thresholds depending on the eigenvalues.
+* **Compression.** The squared leakage in Section 4 is $O(n^{-0.598})$, below the $O(n^{-0.30})$ bound from the padded projection. In matrix Bernstein the two exponents at displacement $n^{-1.10}$ are at least constants times $n^{0.10}$ and $n^{0.19}$. Both absorb the dimension factor. The cross-block error is $O(n^{-1.78})$. All these failures are bounded by $C e^{-n^c}$, which is negligible even relative to $e^{-C(\log n)^3}$.
+* **Left-tail direction.** More explicitly, on the good event for the count, projections and independent radii, for $s=b_n-h_n u$, $1\le u\le\log n$, one has
+$$
+\{\lambda_{\max}(C)\le s-C_1 n^{-11/10}\}
+\subseteq \{\lambda_{\rm ball}\le s\}
+\subseteq \{\lambda_{\max}(C)\le s+C_1 n^{-11/10}\}.
+$$
+If the top is above $b_n-n^{-1/5}/2$, the two-sided perturbation estimate gives both inclusions. Otherwise both top eigenvalues are below even $s-C_1 n^{-11/10}$ by the crude norm estimate. Thus we do **not** subtract the probability of failing the top cutoff from the lower bound. That weaker control is used only for the absolute CDF error in (1). The argument for $J$ uses a single radial multiplier.
+* **Differentiation.** The ball density is used only through the essential supremum in (1). The coupling loses $n^{2/3}$ when standardizing, leaving error $O(n^{-13/30})$. The stated $O(n^{-2/5})$ allows extra room. At $w=n^{-3/8}$ the error divided by $w$ tends to zero and $n^{1/3}w^{31/32}=o(1)$ in the [weighted step](edge-pairs.md). To see directly why the limiting density is positive on compact sets, $\log F_1$ is concave as the limit of the ball log CDFs. Its derivative dominates each right secant and some such secant is positive at every finite point since $0<F_1<1$ and $F_1(+\infty)=1$.
+
+There is also a [second proof of the CDF translation](edge-translation.md) using the Gaussian comparison through Section 3 and the upper tail estimates alone. It does not justify unweighted density convergence or inversion on its own.

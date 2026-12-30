@@ -2,7 +2,7 @@
 
 **Research draft · 30 December 2026**
 
-[Main result](edge-signs.md) · [Small-interval estimates](edge-balls.md) · [Pair expansion](orbit-cdf.md) · [Numerical checks](check_edge_signs.py)
+[Main result](edge-signs.md) · [Small-interval estimates](edge-balls.md) · [Unweighted density](edge-density.md) · [Quantitative translation](edge-translation.md) · [Pair expansion](orbit-cdf.md) · [Numerical checks](check_edge_signs.py)
 
 This proves the normalized-column part of the [conditional edge result](edge-signs.md). All columns $u_j$ are iid uniform on $S^{n-1}$, with $p/n=\gamma_n\to\gamma\in(0,\infty)$. Put
 $$
@@ -93,7 +93,7 @@ $$
 \frac{\Pr(X\in I)-\int_I f_1(x)\,dx}{|I|}\longrightarrow0 .
 \tag{6}
 $$
-Indeed (4)–(5) imply $\mathbb E[M1_{\{X\in I\}}]=m_n\int_I f_1+o(|I|)$. Outside superpolynomial exceptions (2) bounds $M$ below by a positive constant. First deduce $\Pr(X\in I)=O(|I|)$, then replace $M$ by $m_n$ at cost $o(|I|)$. This upgrades interval control well beyond the scale of the ball comparison. We have not proved pointwise convergence of the unweighted density at every point.
+Indeed (4)–(5) imply $\mathbb E[M1_{\{X\in I\}}]=m_n\int_I f_1+o(|I|)$. Outside superpolynomial exceptions (2) bounds $M$ below by a positive constant. First deduce $\Pr(X\in I)=O(|I|)$, then replace $M$ by $m_n$ at cost $o(|I|)$. This upgrades interval control well beyond the scale of the ball comparison. To remove the lower bound on $|I|$ and obtain a continuous density one needs additional control of the exceptional sets per unit length. The [unweighted proof](edge-density.md) uses (4)–(5) above and a separate one-column identity to do this.
 
 ## 3. The sign reference
 
