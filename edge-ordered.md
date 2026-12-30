@@ -2,7 +2,7 @@
 
 **Candidate hand proof · 30 December 2026**
 
-[Earlier determinant](edge-count.md) · [Uniform wave estimate](wave-branch.md) · [Consequence for the full count law](edge-entire.md) · [Exact tests](check_ordered.py) · [Numerical tests](ordered_test.py)
+[Earlier determinant](edge-count.md) · [Uniform wave estimate](wave-branch.md) · [Consequence for the full count law](edge-entire.md) · [Attribution and second proof](edge-alternating.md) · [Exact tests](check_ordered.py) · [Numerical tests](ordered_test.py)
 
 The earlier calculation squared an auxiliary generating function. That is inconvenient for complex parameters where the limiting function can vanish. Here the coefficients of the unsquared function are signed integrals. We derive the finite identity in a different basis and check its signs before any asymptotic approximation.
 
@@ -127,7 +127,7 @@ The second equality follows by decay on simultaneous translation. This checks di
 
 * Even and odd de Bruijn integrals, Pfaffian minors and classical skew kernels are established tools. See [Okada](https://arxiv.org/abs/1706.01029), [Adler, Forrester, Nagao and van Moerbeke](https://arxiv.org/abs/solv-int/9907001) and [Forrester and Mays](https://arxiv.org/abs/0809.5116). In particular [Bornemann II, Theorem 2.1 and Section 3](https://arxiv.org/pdf/2503.12644#page=7) already uses the adjacent-index differentiation rule and a tridiagonal skew matrix.
 * The sign at a selected rank records the parity of the number of preceding levels. Compare the [spin observables in the real Ginibre literature](https://arxiv.org/pdf/2308.06841#page=3). Moving selected levels through a Vandermonde also relates these integrals to smaller ensembles with products of characteristic polynomials. [Borodin and Strahov, Theorem 1.2.1](https://arxiv.org/pdf/math-ph/0407065#page=2) give Pfaffian identities for such products. These are close precedents for the mechanism.
-* The auxiliary combination itself is [Bornemann III (3.4)](https://arxiv.org/pdf/2506.18673#page=12). The points to compare further are the unsquared scalar series with this precise rank weighting and the two-wave representation (7) at both parities. No priority claim.
+* The auxiliary combination itself is [Bornemann III (3.4)](https://arxiv.org/pdf/2506.18673#page=12). The [attribution audit](edge-alternating.md) derives the unsquared scalar series (3) directly from [Forrester and Rains (3.10)](https://arxiv.org/pdf/math-ph/0211041#page=11), de Bruijn integration and [Okada (3.5)](https://arxiv.org/pdf/1706.01029#page=9). Treat (3) as a corollary. The audit also identifies the adjacent basis via partial skew orthogonality. Compare the precise two-wave representation (7) at both parities separately. No priority claim.
 
 ## 5. Checks
 

@@ -10,12 +10,14 @@ Track effort over the latest ten sessions from the [first Lean session](research
 | --- | ---: | ---: |
 | Independent proof audits and attempts to break claims | 40% | 1 |
 | Lean formalization | 30% | 1 |
-| Literature and originality checks | 20% | 0 |
+| Literature and originality checks | 20% | 1 |
 | Mathematical extensions | 10% | 0 |
 
 **Bornemann III is the first formalization priority.** The [proof map and reproducible build](formalization.md) cover the finite subset signs, corrected count reconstruction and the pair interaction in (9). Next formalize the weight descent in [the contour recurrence](edge-contour.md#5-integration-by-parts-closes-the-calculation) or [the derivative-order reduction](edge-exterior.md#5-cutting-the-order-from-five-times-the-index-to-twice-the-index). Tie each theorem to a precise manuscript step and state all hypotheses. Audit the shared wave bounds, parity and endpoints, Pfaffian identities, derivative-order bounds and uniform remainders independently. Keep the classical white and normalized PCA estimates separate. Neither finite-order agreement nor formal count algebra settles [Hypotheses I and II and conditional Theorem 3.4](https://sigma-journal.com/2026/047/sigma26-047.pdf#page=15).
 
-**Latest audit.** A [displaced circle](wave-saddle.md) checks the shared Laguerre input by a route independent of the chi product and the propagation of the amplitude. A local change of variables fixes both Airy constants. The [exact expansion](check_saddle.py) agrees through order ten in $h$, and [finite comparisons](saddle_test.py) include near-singular powers and extreme dimension ratios. This is a candidate hand proof. Check the formal Gaussian change of variables and the contour bounds separately. The next independent proof audit should target the Pfaffian contraction and border signs in [the ordered formula](edge-ordered.md#1-selecting-ordered-levels). The literature allocation should include a search for the full uniform polynomial statement and for earlier generating-function derivations.
+**Latest audit.** A [displaced circle](wave-saddle.md) checks the shared Laguerre input by a route independent of the chi product and the propagation of the amplitude. A local change of variables fixes both Airy constants. The [exact expansion](check_saddle.py) agrees through order ten in $h$, and [finite comparisons](saddle_test.py) include near-singular powers and extreme dimension ratios. This is a candidate hand proof. Check the formal Gaussian change of variables and the contour bounds separately. The full uniform polynomial statement still merits a literature search.
+
+**Latest literature check.** The [finite alternating series](edge-alternating.md) follows from Forrester–Rains, de Bruijn and Okada. The second derivation recovers the contraction and both border signs. Partial skew orthogonality explains the adjacent basis. [Exact tests](check_alternating.py) now compare three signed formulas. An external Lean implementation of ordered de Bruijn integration uses a different toolchain. Our Pfaffian steps remain hand proofs. Next audit the two-wave derivative identity and its endpoint at the integrability boundary, or the uniform passage from ordered integrals to [all count probabilities](edge-entire.md).
 
 ## Current priorities, in order
 
