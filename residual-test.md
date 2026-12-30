@@ -2,7 +2,7 @@
 
 **Research draft · 30 December 2026**
 
-[Variance estimator and minimax proof](overlap.md) · [Code](overlap.py) · [Simulation](simulate_overlap.py)
+[Variance estimator and minimax proof](overlap.md) · [Several columns](multi.md) · [Variance ratio](profile.md) · [Code](overlap.py) · [Simulation](simulate_overlap.py)
 
 Demean two independent Gaussian noise columns **within pairs of rows**, then apply ordinary entrywise sign flips to the residuals. The nominal 5% exhaustive test keeps a component about **16.58%** of the time in the large-sample limit. Centering happens just once. The cause here is the number of fitted means growing with the sample size. The [fixed-column centering result](centering.md) with one global mean per column is consistent with this example.
 

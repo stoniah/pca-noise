@@ -8,6 +8,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_theta.py
 "$python_bin" -B calibration.py
 "$python_bin" -B check_overlap.py
+"$python_bin" -B check_profile.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do

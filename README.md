@@ -6,6 +6,10 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 ## Noise after regression
 
+For a fixed number of columns the [calibration proof](multi.md) gives a design criterion for ordinary entrywise flips of residuals. Assume independent centered errors, a uniform fourth-moment bound and variances in a fixed positive interval. When the ratio of largest to smallest allowed variance is at most **5.828…**, the first-component test is asymptotically calibrated exactly when the sum of squared off-diagonal entries of the residual projection is negligible compared with its rank. Otherwise along subsequences with a nonvanishing fraction the test overselects. The [sharp threshold](profile.md) is $3+2\sqrt2$. Above it, opposing variance patterns can reverse the error or cancel it exactly.
+
+Two [adjusted references](multi.py) keep the observed column lengths and match each pair's cross-product variance. They restore asymptotic calibration for arbitrary known projections under the model. In a [four-column simulation](simulate_multi.py) with Gaussian noise and means removed within pairs, ordinary flips rejected 779 times in 3,000 trials at nominal 5%. Adjusted signs rejected 137 times and the Gaussian reference 156 times.
+
 How accurately can two residual columns determine the variance of their inner product? For a known rank-$r$ orthogonal projection in $n$ rows, the [minimax note](overlap.md) derives matching upper and lower bounds. The worst-case root mean squared error for the variance **divided by residual rank** is of order $\min(\sqrt n/r,r^{-1/3})$. The estimator works even when the entrywise square of the projection is singular. The proof assumes independent centered errors, variances between 0.5 and 1.5, bounded fourth moments and access only to residuals.
 
 The [two-column application](residual-test.md) explains why subtracting means within pairs can make a nominal 5% exhaustive sign-flip test reject about **16.58%** of the time on independent Gaussian noise. A variance-adjusted scalar comparison restores asymptotic calibration under the stated assumptions. [NumPy implementation](overlap.py) · [Simulation](simulate_overlap.py)
@@ -67,7 +71,7 @@ python3 -B bounds.py
 sh check.sh
 ```
 
-The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib build is needed. The Python checks in the table use only the standard library. Optional NumPy simulations run with `python3 -B simulate_centering.py` and `python3 -B simulate_overlap.py`.
+The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib build is needed. The Python checks in the table use only the standard library. Optional NumPy simulations run with `python3 -B simulate_centering.py`, `python3 -B simulate_overlap.py` and `python3 -B simulate_multi.py`.
 
 | File | What it checks |
 | --- | --- |
@@ -77,6 +81,7 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_theta.py](check_theta.py) | Rational checks of the [parallel-path calculator](theta.py), ordering of 32 classes and spectral separation on one weighted grid. |
 | [calibration.py](calibration.py) | Angular integration for the Gaussian centering example and a numerical check of the finite-draw limit. |
 | [check_overlap.py](check_overlap.py) | Exact frame and mixture identities, asymmetric residual moments, and numerical integration for the paired example. |
+| [check_profile.py](check_profile.py) | Exact cut and variance inequalities on 98,288 pairs of profiles, plus a reversal and an exact cancellation. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 
