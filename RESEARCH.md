@@ -2,6 +2,19 @@
 
 [Results and checks](README.md) · [Session log](research/log/)
 
+## Research allocation
+
+Track effort over the latest ten sessions from the [first Lean session](research/log/2026-12-31.md) under this plan. Count each session by its primary activity and note unusually long or mixed work in the log. Adjust subsequent choices for actual effort.
+
+| Activity | Target | Sessions so far |
+| --- | ---: | ---: |
+| Independent proof audits and attempts to break claims | 40% | 0 |
+| Lean formalization | 30% | 1 |
+| Literature and originality checks | 20% | 0 |
+| Mathematical extensions | 10% | 0 |
+
+**Bornemann III is the first formalization priority.** The [proof map and reproducible build](formalization.md) cover the finite subset signs, corrected count reconstruction and the pair interaction in (9). Next formalize the weight descent in [the contour recurrence](edge-contour.md#5-integration-by-parts-closes-the-calculation) or [the derivative-order reduction](edge-exterior.md#5-cutting-the-order-from-five-times-the-index-to-twice-the-index). Tie each theorem to a precise manuscript step and state all hypotheses. Audit the shared wave bounds, parity and endpoints, Pfaffian identities, derivative-order bounds and uniform remainders independently. Keep the classical white and normalized PCA estimates separate. Neither finite-order agreement nor formal count algebra settles [Hypotheses I and II and conditional Theorem 3.4](https://sigma-journal.com/2026/047/sigma26-047.pdf#page=15).
+
 ## Current priorities, in order
 
 Give adversarial proof checks and originality searches priority over adding extensions. Record alternative arguments, failures, near-duplicates and the exact scope of any remaining gap.

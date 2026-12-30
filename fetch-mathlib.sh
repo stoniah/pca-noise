@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+# Interpret the pinned cache helper. This also works on macOS systems that
+# reject the native binary linked by the Lean 4.19 toolchain.
+lake build Cache.Main
+lake env lean --run .lake/packages/mathlib/Cache/Main.lean get \
+    Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Field.Basic \
+    Mathlib.Algebra.BigOperators.Group.Finset.Sigma Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp

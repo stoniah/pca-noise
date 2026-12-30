@@ -8,6 +8,8 @@ A useful check on the two signs in the gap calculation is to keep the count vari
 
 **Subsequent audit.** [Selecting ordered ranks](edge-ordered.md) recovers the finite identity before squaring. A [separate count estimate](edge-entire.md) uses that series at complex weights and gives absolute bounds across all coefficients. The local square-root proof below retains its original parameter range.
 
+[Lean verification](formalization.md#count-reconstruction-and-the-earlier-error) covers the finite count algebra corresponding to (1), including the exact error of an arbitrary numerator and the regular form at zero. The limiting determinant and the uniform expansion require separate arguments.
+
 ## 1. Statement
 
 Use the [half-unit parameters](edge-wave.md#1-statement) $\mu,\sigma,h,\tau$ for a standard real $n\times N$ Gaussian matrix, $N/n$ in a compact subinterval of $(0,1]$. Let $K$ count eigenvalues of its unscaled Gram matrix above $\mu+\sigma s$ and let $p_j=\Pr(K=j)$. Write

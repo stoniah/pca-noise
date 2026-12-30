@@ -127,7 +127,49 @@ def translation(i, d):
         assert i*w(u, dy)-a*w(v, dz) == 2*i*a*(w(dy, z)+w(y, dz))
 
 
+def count_branches():
+    # Point masses span every law on this support. Accumulate the two
+    # products one rank at a time, independently of the paired formula.
+    count = 0
+    for a, b, d in ((0, 1, 1), (1, 0, 1), (3, 4, 5), (5, 12, 13)):
+        for z in {Q(a, d), -Q(a, d)}:
+            for w in {Q(b, d), -Q(b, d)}:
+                plus = minus = Q(1)
+                for k in range(65):
+                    odd = z**(k-1) if k % 2 else Q(0)
+                    assert minus - plus == 2*w*odd
+                    assert (plus + minus)/2 + (z-1)*odd == z**k
+                    if w:
+                        # The discarded numerator z has exactly this error.
+                        assert (plus + minus)/2 + z*(minus - plus)/(2*w) - z**k == odd
+                    sign = (-1)**(k+1)
+                    plus *= 1 + sign*w
+                    minus *= 1 - sign*w
+                    count += 1
+    return count
+
+
+def unordered_pairs():
+    # The manuscript uses unordered pairs. Lean uses ordered distinct pairs.
+    count = 0
+    for m in range(13):
+        x = [Q((-1)**i*(i+1), i+2) for i in range(m)]
+
+        def power(j):
+            return sum(a**j for a in x)
+
+        for k in range(1, 26, 2):
+            pairs = 2*sum((a**k-b**k)/(a-b) - (a**k+b**k)/(a+b)
+                          for a, b in combinations(x, 2))
+            assert pairs + (k-1)*power(k-1) == 2*sum(
+                power(j)*power(k-1-j) for j in range(1, k-1, 2))
+            count += 1
+    return count
+
+
 def run():
+    print(unordered_pairs(), "unordered pair cancellations passed")
+    print(count_branches(), "count reconstructions and endpoint checks passed")
     print(sum(signed_pins(n) for n in range(2, 8)), "signed subset checks passed")
     for n in range(2, 13):
         for d in (0, 1, 2, 3, 10, 31):

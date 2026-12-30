@@ -1,0 +1,37 @@
+import Lean
+import Bornemann
+import RankBound
+import Witness
+
+/-! Inspect the transitive dependencies of every safe declaration in the proof
+modules, including private helpers. Run on the Lake build on every check. -/
+
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if mod == `RankBound || mod == `Witness || (`Bornemann).isPrefixOf mod then
+      -- The native compiler also emits unsafe specializations as axiomInfo.
+      -- Start at every safe declaration. Do not filter the dependency graph.
+      let roots := (data.constants.filter fun c => !c.isUnsafe).map (·.name)
+      let (_, audit) := ((roots.forM CollectAxioms.collect).run env).run {}
+      for dep in audit.axioms do
+        unless allowed.contains dep do
+          throwError "Unexpected axiom {dep} in {mod}"
+      logInfo m!"{mod} ({roots.size} safe declarations) uses {audit.axioms}"
+
+#print axioms Bornemann.weight_parity
+#print axioms Bornemann.weight_subsets
+#print axioms Bornemann.rank_balance
+#print axioms Bornemann.selection_sign
+#print axioms Bornemann.reconstruct_regular
+#print axioms Bornemann.numerator_error
+#print axioms Bornemann.reconstruct
+#print axioms RankBound.sharp
+#print axioms RankBound.exact_count
+#print axioms Witness.all_signs
+#print axioms Bornemann.pair_interaction
+#print axioms Bornemann.interaction_balance
+#print axioms Bornemann.contour_pairs

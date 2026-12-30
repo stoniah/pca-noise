@@ -6,6 +6,8 @@
 
 The earlier calculation squared an auxiliary generating function. That is inconvenient for complex parameters where the limiting function can vanish. Here the coefficients of the unsquared function are signed integrals. We derive the finite identity in a different basis and check its signs before any asymptotic approximation.
 
+[Lean verification](formalization.md#signs) covers the finite product in (1), its subset expansion and the crossing signs in the proof of (3). The determinant and Pfaffian steps remain hand arguments.
+
 ## 1. Selecting ordered levels
 
 Suppose $X_1>\ldots>X_N$ have density proportional to $\det[b(X_1),\ldots,b(X_N)]$ on this chamber. Take integrable real entries with a nonzero normalizing integral and constant determinant sign. At a cut $s$, write $K=\#\{X_i>s\}$. Define [Bornemann's auxiliary combination](https://arxiv.org/pdf/2506.18673#page=12) with signed variable $w$ by

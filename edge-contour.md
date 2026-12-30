@@ -156,6 +156,8 @@ For fixed $j$, stability under appending zero gives one polynomial in the power 
 
 ## 5. Integration by parts closes the calculation
 
+[Lean verification](formalization.md#pair-interaction-in-the-contour-recurrence) covers the rational pair identity and diagonal cancellation below (9) for every positive odd exponent. The analytic integration step and the derivative-order induction remain hand arguments.
+
 For any positive odd $k$ and polynomial $A$ in the odd power sums, let
 $$
 \delta_k A=\sum_{l\ {\rm odd}>0} l P_{l+k-1}\partial_{P_l}A .

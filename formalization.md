@@ -1,0 +1,61 @@
+# Lean proofs for the soft-edge count
+
+[Research record](RESEARCH.md) · [Ordered series](edge-ordered.md) · [Count formula](edge-count.md) · [Lean imports](Bornemann.lean)
+
+## What is checked
+
+These are general finite identities. The count weights can be arbitrary, even signed, and the support can be any finite subset of the natural numbers. The proofs use neither an eigenvalue distribution nor an asymptotic approximation.
+
+| Manuscript step | Lean result | Scope |
+| --- | --- | --- |
+| [Ordered series §1, (1)](edge-ordered.md#1-selecting-ordered-levels) | [`weight_parity` and `weight_subsets`](Bornemann/Ordered.lean) | For every count, factor the alternating product into pairs and expand it over all subsets. |
+| [Signs before and after (4)](edge-ordered.md#1-selecting-ordered-levels) | [`rank_balance`, `triangular_sign` and `selection_sign`](Bornemann/Ordered.lean) | For any finite set of selected ranks, count crossings of earlier unselected positions. The resulting sign cancels the proposed inverse-pair sign, including the odd border. |
+| [Finite auxiliary functions](edge-count.md#1-statement) | [`auxiliary_split`, `ordinary_split` and `branch_difference`](Bornemann/Count.lean) | Decompose the two signed products and extract their exact difference over a commutative ring. |
+| [Finite counterpart of (1)](edge-count.md#1-statement) | [`reconstruct_regular`, `numerator_error` and `reconstruct`](Bornemann/Count.lean) | Prove the regular identity, calculate the error of any numerator, then recover the quotient formula for either nonzero root over a field with $2\ne0$. |
+| [Pair interaction below (9)](edge-contour.md#5-integration-by-parts-closes-the-calculation) | [`oddPair_telescopes`, `pair_interaction`, `interaction_balance` and `contour_pairs`](Bornemann/Interaction.lean) | Prove the polynomial cancellation for every positive odd exponent and its rational version away from both diagonals. |
+
+### Signs
+
+Positions $j$ in Lean start at zero. A selected position has rank $j+1$. For a subset $S$ of size $m$, let $A=\sum_{j\in S}(j+1)$ and $B=\sum_{j\in S}|\{i<j:i\notin S\}|$. The second count is the number of selected–unselected inversions when all selected columns move to the front in order. The formal calculation proves
+$$
+2A=2B+m(m+1),\qquad
+(-1)^A(-1)^B=(-1)^{(m+(m\bmod 2))/2}.
+$$
+The induction adds the largest selected position. This handles the empty subset, gaps and arbitrarily many columns. The equality counts inversions explicitly. Connecting them to a column permutation of a determinant and proving the Pfaffian contraction in (4) are separate steps.
+
+### Count reconstruction and the earlier error
+
+Write $P(z)=\sum p_k z^k$ and $G(w)=\sum p_k\prod_{j=1}^k(1+(-1)^jw)$. Set $O(t)=\sum_{k\ \mathrm{odd}}p_k t^{\lfloor k/2\rfloor}$. For $w^2=1-z^2$ the signed difference is $2wO(z^2)$. With $2w\ne0$, Lean proves
+$$
+\frac{G(w)+G(-w)}2+\frac{c}{2w}\bigl(G(-w)-G(w)\bigr)-P(z)
+=\bigl(c-(z-1)\bigr)O(z^2).
+$$
+Hence $c=z-1$ works, whereas $c=z$ adds the whole odd polynomial. For a single exceedance with probability one and $z=0,w=1$, the old formula gives one and the correct answer is zero. At $w=0$, the regular identity uses $O(z^2)$ directly. In particular at $z=-1$ the coincident values $G(0)$ alone cannot distinguish even and odd counts.
+
+The corrected finite formula is [Bornemann III, Lemma 3.1, equations (3.4) and (3.5a)](https://sigma-journal.com/2026/047/sigma26-047.pdf#page=12) with $z=1-\xi$ and $w^2=\bar\xi$. The error was in an earlier version of this project's note. The finite proof does not identify a limiting Fredholm determinant. The [780 exact branch tests](check_ordered.py) use point masses through count 64, both signs and the zero parameter. Those tests are separate from the proofs for arbitrary support.
+
+### Pair interaction in the contour recurrence
+
+Let $S$ be any finite index set, $P_a=\sum_{i\in S}x_i^a$ and $k=2r+1$. The Lean statement `contour_pairs` is the algebraic part of [the calculation under (9)](edge-contour.md#5-integration-by-parts-closes-the-calculation). Over a field assume $x_i\ne x_j$ and $x_i\ne -x_j$ whenever $i\ne j$. Then
+$$
+\sum_{i\ne j}\left(\frac{x_i^k-x_j^k}{x_i-x_j}-\frac{x_i^k+x_j^k}{x_i+x_j}\right)
++(k-1)P_{k-1}
+=2\sum_{a=0}^{r-1} P_{2a+1}P_{2(r-1-a)+1}.
+$$
+Each unordered pair occurs twice. Cross multiplication reduces the difference to twice an odd-power sum by telescoping. Completing each off-diagonal sum to a product of power sums adds exactly $P_{k-1}$ for each of the $r$ exponents. The formal polynomial version works even on coincident and opposite arguments, where the original quotients need not be defined. For $r=0$ the sum on the right is empty. This calculation checks the sign and the absence of an extra dimension term. It does not justify differentiation, boundary conditions or integration by parts on the contour.
+
+## Reproduction
+
+Use Lean and Lake from [the pinned toolchain](lean-toolchain). [Lake](lakefile.toml) requests Mathlib `v4.19.0`. [The manifest](lake-manifest.json) pins its exact revision and all indirect dependencies. In a fresh checkout with the toolchain on `PATH`, run
+
+```sh
+sh fetch-mathlib.sh
+lake --wfail build
+lake env lean -DwarningAsError=true CheckAxioms.lean
+```
+
+The [first command](fetch-mathlib.sh) runs the pinned cache helper through Lean’s interpreter to download precompiled dependencies. This avoids a native linker incompatibility on some macOS systems. Keep the committed manifest. The ordinary [check script](check.sh) runs the last two commands alongside the Python checks. [The axiom audit](CheckAxioms.lean) inspects the transitive dependencies of all safe declarations in the imported Bornemann, RankBound and Witness modules, including private helpers. Unsafe compiler specializations are excluded as starting points. The dependency traversal itself is unfiltered. It allows only `propext`, `Classical.choice` and `Quot.sound`. A placeholder or an added axiom fails this check. The two older proofs still import only Std.
+
+## Remaining proof obligations
+
+The all-orders argument for the classical white ensembles remains a candidate hand proof. Formalization has yet to reach the skew inverse, Pfaffian identities, derivative-order recurrence, shared wave estimates, endpoint regularity or uniform remainders. Agreement of [the contour](edge-contour.md) and [exterior](edge-exterior.md) algorithms at finite orders gives no bound at arbitrary order. [Hypotheses I and II and conditional Theorem 3.4](https://sigma-journal.com/2026/047/sigma26-047.pdf#page=15) remain outside this Lean result. The normalized PCA and conditional randomization estimates require additional arguments.

@@ -48,16 +48,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_confluent.py
 "$python_bin" -B check_sign_profile.py
 "$python_bin" -B -c "from check_contour import run; run(4)"
-lean --version
-for proof in RankBound.lean Witness.lean
-do
-    report=$(lean -DwarningAsError=true "$proof") || {
-        printf '%s\n' "$report" >&2
-        exit 1
-    }
-    printf '%s\n' "$report"
-    case "$report" in
-        *sorryAx*) exit 1 ;;
-    esac
-done
+lake env lean --version
+lake --wfail build
+lake env lean -DwarningAsError=true CheckAxioms.lean
 printf '%s\n' 'All checks passed'

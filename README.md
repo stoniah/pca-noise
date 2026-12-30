@@ -2,7 +2,9 @@
 
 Research notes on random matrices, component selection and parallel analysis. The first question comes from the discussion in [Hong, Sheng and Dobriban’s paper on random sign flips](https://arxiv.org/pdf/2012.02985#page=16). How sensitive is the decision to keep the first component when a few noise entries violate sign symmetry?
 
-[Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/2026-12-30.md)
+[Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/)
+
+[Lean proofs for the soft-edge count](formalization.md) cover the alternating product, selected-rank signs, corrected finite count reconstruction and the pair interaction in the contour recurrence. The all-orders estimates remain under review.
 
 ## What survives sign flips and permutations?
 
@@ -162,10 +164,11 @@ Use `adaptive=True` in `dimensions` for the second model. The same functions app
 
 ```sh
 python3 -B bounds.py
+sh fetch-mathlib.sh
 sh check.sh
 ```
 
-The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib build is needed. The Python checks in the table use only the standard library. Optional NumPy simulations run with `python3 -B simulate_centering.py`, `python3 -B simulate_overlap.py`, `python3 -B simulate_multi.py` and `python3 -B simulate_factor.py`.
+Use Lean 4.19.0 and Lake from `lean-toolchain`. The cache command downloads the required Mathlib dependencies on first setup. The [build instructions](formalization.md#reproduction) describe the pinned versions and axiom checks. The Python checks in the table use only the standard library. Optional NumPy simulations run with `python3 -B simulate_centering.py`, `python3 -B simulate_overlap.py`, `python3 -B simulate_multi.py` and `python3 -B simulate_factor.py`.
 
 | File | What it checks |
 | --- | --- |
@@ -194,6 +197,10 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_calibration.py](check_calibration.py) | Exact cubic projection constants by polynomial interpolation and covariance variance by enumeration. |
 | [check_edge_triangle.py](check_edge_triangle.py) | Exact three-cosine integration checks for the triangle variance and the competing fourth and mixed harmonics. |
 | [check_edge_permutation.py](check_edge_permutation.py) | 108 one-column projections, 48 mixed velocity pairings and 17,280 relative randomizations for the exact fourth trace check. |
+| [Bornemann/Ordered.lean](Bornemann/Ordered.lean) | Alternating product, signed-subset expansion and inversion sign for every finite subset. |
+| [Bornemann/Count.lean](Bornemann/Count.lean) | Exact reconstruction of the ordinary count polynomial and the error for any numerator. |
+| [Bornemann/Interaction.lean](Bornemann/Interaction.lean) | Pair interaction and diagonal cancellation for every positive odd exponent in the contour calculation. |
+| [CheckAxioms.lean](CheckAxioms.lean) | Transitive axiom audit of all imported project proof modules. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 
@@ -231,4 +238,4 @@ OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_dpa.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_pair.py
 ```
 
-**Research status.** Developed with OpenAI Codex. The results are drafts. The general theorems have hand proofs. Lean verification covers selected discrete results only. The literature search is provisional and the work has not received independent peer review. Topics include first-component decisions, shared factors and noise covariance. The deterministic parallel analysis results concern the first decision under the stated models. Arbitrary centering and later deflation steps need separate analysis.
+**Research status.** Developed with OpenAI Codex. The results are drafts. Lean verification covers selected general finite identities and discrete results. The analytic arguments are hand proofs under review. The literature search is provisional and the work has not received independent peer review. Topics include first-component decisions, shared factors and noise covariance. The deterministic parallel analysis results concern the first decision under the stated models. Arbitrary centering and later deflation steps need separate analysis.
