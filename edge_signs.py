@@ -81,6 +81,12 @@ def fixed_shift(x):
     return _fixed_quartic(_fixed_cells(x))[-1]
 
 
+def _fixed_cubic(cells, rows, cols):
+    paths = cells*(rows[..., :, None]-cells)*(cols[..., None, :]-cells)
+    return ((rows**3).sum(-1) + (cols**3).sum(-1)
+            - (cells**3).sum((-2, -1)) + 3*paths.sum((-2, -1)))
+
+
 def _fixed_terms(x):
     cells = _fixed_cells(x)
     n, p = cells.shape[-2:]
@@ -88,9 +94,7 @@ def _fixed_terms(x):
     b, h = edge(n, p)
     size = n*p
     gamma = p/n
-    paths = cells*(rows[..., :, None]-cells)*(cols[..., None, :]-cells)
-    cubic = ((rows**3).sum(-1) + (cols**3).sum(-1)
-             - (cells**3).sum((-2, -1)) + 3*paths.sum((-2, -1)))
+    cubic = _fixed_cubic(cells, rows, cols)
     alpha = 3*(n+p+2)/(size+8)
     beta = (4*alpha*(n+p+1)-6)/(6*(size+4))
     signed_v = p**3*(cubic-alpha*purity+beta)

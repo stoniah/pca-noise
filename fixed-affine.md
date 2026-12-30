@@ -96,6 +96,8 @@ Each entry is estimated loss reduction times $10^6$ with one standard error acro
 
 At $16\times8$ the affine correction substantially worsened the reference. At $32\times16$ and its transpose, the first shift alone performed best among the four choices. At the larger sizes the estimated incremental gains from the cubic shift were within two standard errors of zero. These data give no reliable dimension cutoff for using the correction.
 
+A [finite-sample audit](fixed-calibration.md#4-numerical-audit) finds large errors in the cubic shift coefficient and tests an alternative estimator of the whole conditional CDF.
+
 Run `python fixed_minimax.py` for the two contacts and `python simulate_fixed_affine.py` for the table. The first needs NumPy and SciPy, the second needs only NumPy. For reproducible CPU use set `OPENBLAS_NUM_THREADS=1` and `VECLIB_MAXIMUM_THREADS=1`.
 
 ## 2. A second route to short intervals

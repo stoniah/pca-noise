@@ -32,6 +32,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_margins.py
 "$python_bin" -B check_fixed.py
 "$python_bin" -B check_fixed_audit.py
+"$python_bin" -B check_calibration.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do
