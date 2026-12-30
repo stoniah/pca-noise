@@ -34,6 +34,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_fixed_audit.py
 "$python_bin" -B check_calibration.py
 "$python_bin" -B check_edge_triangle.py
+"$python_bin" -B check_edge_permutation.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do

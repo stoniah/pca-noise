@@ -2,7 +2,7 @@
 
 **Research draft · 30 December 2026**
 
-[High-dimensional refinement for the largest eigenvalue](edge-signs.md)
+[High-dimensional refinement for the largest eigenvalue](edge-signs.md) · [Sharp permutation law for unit columns](edge-permutation.md)
 
 [Projection bounds](orbit-proof.md) · [CDF fluctuations](orbit-cdf.md) · [Gaussian factors](folded.md) · [A calibrated scan](hub-flips.md) · [Calculations](pa_orbits.py)
 

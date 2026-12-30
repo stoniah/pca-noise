@@ -12,7 +12,9 @@ For white Gaussian data with total energy fixed, [row and column energy dispersi
 
 A [reusable spectral table](fixed-calibration.md) estimates the two trace coefficients at every threshold. For white Gaussian queries, conservative shrinkage strictly improves expected integrated squared CDF error over the empirical unconditional reference. At $16\times8$ the unshrunk fit reduced that error by $0.0524$ (SE $0.0015$) in a held-out experiment with 64 tables. [How table size affects the gain](fixed-calibration.md#3-two-budgets-and-the-risk-of-reusing-a-table) · [Estimator](fixed_reference.py) · [Experiment](simulate_fixed_reference.py)
 
-Under independent spherical noise, how close is the conditional distribution of the largest singular value to that obtained with fresh directions of the same lengths? The [comparison theorem](orbits.md) gives sharp worst-case orders in expected Kolmogorov distance, $n^{-1/2}$ for independent entrywise sign flips and $n^{-2}$ for permutations of centered columns. The bounds hold with any number of columns. For centered unit columns at the spectral edge with comparable dimensions, [the permutation error is smaller](edge-triangle.md#4-the-fourth-harmonic-and-the-mixed-block), $o(n^{-8/3})$. [Projection proof](orbit-proof.md) · [Leading fluctuations](orbit-cdf.md) · [Enumeration](simulate_pa_orbits.py)
+Under independent spherical noise, how close is the conditional distribution of the largest singular value to that obtained with fresh directions of the same lengths? The [comparison theorem](orbits.md) gives sharp worst-case orders in expected Kolmogorov distance, $n^{-1/2}$ for independent entrywise sign flips and $n^{-2}$ for permutations of centered columns. The bounds hold with any number of columns. [Projection proof](orbit-proof.md) · [Leading fluctuations](orbit-cdf.md) · [Enumeration](simulate_pa_orbits.py)
+
+**For centered unit columns at comparable dimensions**, the sharp worst permutation order over spectral statistics is $n^{-3}$. At the largest eigenvalue it is $n^{-10/3}$. The leading displacement has a centered chi-square limit after rescaling and can be computed from the column fourth moments. Its sign can be misleading in small samples. [Permutation edge proof](edge-permutation.md) · [Three-column rotation](orbit-flow.md) · [Calculator](edge_permutation.py) · [Stress test](simulate_edge_permutation.py)
 
 For sign flips, subtracting the contribution of the overlaps of squared columns reduces the worst-case error for the whole CDF to order $1/n$. A [sharp variance calculation](orbit-sharp.md) separates the remaining two-column effect from interactions of three or more quadratic factors. The [uniform proof](orbit-cdf.md) also gives sharp residual orders for both permutation procedures.
 
@@ -177,6 +179,7 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_hub.py](check_hub.py) | 240 signed determinant identities and 4,050 overlaps of candidate stars. |
 | [check_calibration.py](check_calibration.py) | Exact cubic projection constants by polynomial interpolation and covariance variance by enumeration. |
 | [check_edge_triangle.py](check_edge_triangle.py) | Exact three-cosine integration checks for the triangle variance and the competing fourth and mixed harmonics. |
+| [check_edge_permutation.py](check_edge_permutation.py) | 108 one-column projections, 48 mixed velocity pairings and 17,280 relative randomizations for the exact fourth trace check. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 
