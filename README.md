@@ -4,6 +4,14 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/2026-12-30.md)
 
+## How many independent measurements do we need?
+
+Suppose repeated measurements share an arbitrary mean vector and a noise variance profile. Under bounded fourth moments, [four replicates suffice and three can fail](small-samples.md) even for deciding whether the noise variances are equal. The proof gives matching rates when the mean has bounded energy. With three **Gaussian** replicates, two independent contrasts suffice.
+
+After a known projection, the [sphericity test](replicates.md) has a detection threshold depending on the original row count, residual rank and replicate count. With unequal Gaussian column scales, conditioning on the contrast lengths gave **4.95%** false positives at nominal 5% in 2,000 trials. Assuming equal scales gave **13.15%**. The conditional test requires uniform directions under the null. [Code](replicates.py) · [Experiments](simulate_replicates.py)
+
+With just [one centered Gaussian residual vector](one-gaussian.md), departures from sphericity can be detected consistently even where their magnitude cannot be estimated consistently. An explicit three-row construction gives identical observation laws with different expected noise targets.
+
 ## Calibration under asymmetric noise
 
 For two independent raw columns with centered entries, the worst excess rejection probability of exhaustive sign flips is of order $1/\sqrt n$ under the stated moment bounds. [Three asymmetric rows](smoothing.md) suffice. Adding a small independent Gaussian to each inner product before ranking absolute values reduces the absolute error to $O(1/n)$. The proof gives a sharp threshold for the noise scale.
@@ -112,6 +120,7 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_lattice.py](check_lattice.py) | Exact sign-flip tail counts for three asymmetric rows, with independent enumeration for sizes 5 through 10. |
 | [check_screen.py](check_screen.py) | Rational checks of the spike-mixture derivative identity underlying the power lower bound. |
 | [check_shifted.py](check_shifted.py) | Exact three-point mixture matching and the resulting separation of noise targets for 48 parameter choices. |
+| [check_replicates.py](check_replicates.py) | Gaussian block determinant moments and 288 exact probability comparisons with one, two or three observations. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 
@@ -121,4 +130,12 @@ For the [Gaussian jitter check](check_jitter.py) and [independent calibration st
 
 The [tradeoff experiment](simulate_tradeoff.py) needs NumPy. Its numerical estimator checks can be run separately with `python3 -B -c "from check_shifted import fit_check; fit_check()"`.
 
-**Research status.** Developed with OpenAI Codex. The results are drafts. The general theorems have hand proofs. Lean verification covers selected discrete results only. The literature search is provisional and the work has not received independent peer review. These results concern first-component decisions and detection of a shared factor. They give no guarantee for arbitrary centering, later components, or deterministic parallel analysis.
+With NumPy, run the replicate checks and experiments using
+
+```sh
+python3 -B -c "from check_replicates import numerical; numerical()"
+python3 -B one_gaussian.py
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_replicates.py
+```
+
+**Research status.** Developed with OpenAI Codex. The results are drafts. The general theorems have hand proofs. Lean verification covers selected discrete results only. The literature search is provisional and the work has not received independent peer review. Topics include first-component decisions, shared factors and noise covariance. The results give no guarantee for arbitrary centering, later components, or deterministic parallel analysis.
