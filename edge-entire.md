@@ -8,6 +8,8 @@ The question is whether the count calculation survives zeros of the limiting gen
 
 There are two distinct claims. The **analytic estimate** uses the [Laguerre wave proof](wave-branch.md) and [signed ordered formula](edge-ordered.md). It is independent of the two proposed linear reductions. The **polynomial representation** additionally uses one of those reductions. All statements here concern classical reference ensembles before column normalization.
 
+**Independent audit.** A [Gram representation and a common polynomial approximation](edge-count-tail.md) recover the summation bound without counting pairings. Under the same wave input they give a stronger error summable against $e^{\delta k^2}$ for some $\delta>0$. An independent interpolation obstruction at the last possible count prevents a higher power of $k$ uniformly, even among classical Laguerre laws of integral shape.
+
 ## 1. Models, centering and claims
 
 Use the conventions of [Bornemann III, Appendix A](https://arxiv.org/pdf/2506.18673#page=17). Let $N$ be the number of levels, $\beta=1$ or $4$ the power of the absolute Vandermonde and $c_1=1/2$, $c_4=1$. The Gaussian weight on the line is $e^{-c_\beta X^2}$. The Laguerre weight on the positive half-line is $X^\alpha e^{-c_\beta X}$ for any real $\alpha>-1$. In particular the real white Wishart matrix with $n$ rows and $N$ columns has $\beta=1$ and $\alpha=(n-N-1)/2$ for the **unscaled** Gram matrix.

@@ -47,6 +47,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_saddle.py
 "$python_bin" -B check_ordered.py
 "$python_bin" -B check_alternating.py
+"$python_bin" -B check_count_tail.py
 "$python_bin" -B check_confluent.py
 "$python_bin" -B check_sign_profile.py
 "$python_bin" -B -c "from check_contour import run; run(4)"
