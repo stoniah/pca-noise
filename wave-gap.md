@@ -6,6 +6,8 @@
 
 The purpose is to check parity and the square case without transferring a small absolute error into a small tail probability. We start again from the finite ordered density. A derivative in a pair of Laguerre functions cancels exactly, before taking a limit. The calculation also keeps the probability of **one** root above the threshold, which is needed for comparison with [Bornemann's expansion hypothesis (4.9)](https://arxiv.org/pdf/2403.07628#page=29).
 
+**Independent calculation.** [The ordered proof](edge-ordered.md) uses a tridiagonal inverse and integrates by parts on $x b_i$ in a shifted basis, which covers square shape directly. Its telescoping translation identity gives the same skew kernel.
+
 ## 1. Statement
 
 Let $n\ge N\ge2$ be the dimensions of a standard real Gaussian matrix, $\alpha=n-N-1$ and $t>0$. Count eigenvalues of its unscaled $N\times N$ Gram matrix above $t$ and denote this number by $K$. With sign $\delta=1$ or $-1$ define

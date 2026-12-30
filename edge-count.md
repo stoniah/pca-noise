@@ -6,6 +6,8 @@
 
 A useful check on the two signs in the gap calculation is to keep the count variable free. This gives a direct route to [Bornemann III, Hypothesis I and the orthogonal part of Theorem 3.4](https://arxiv.org/pdf/2506.18673#page=15) for comparable **integer** Laguerre dimensions. For the auxiliary functions we differentiate in the signed square root of the parameter. The [exterior algebra calculation](edge-exterior.md) treats the linear form of the corrections separately.
 
+**Subsequent audit.** [Selecting ordered ranks](edge-ordered.md) recovers the finite identity before squaring. A [separate count estimate](edge-entire.md) uses that series at complex weights and gives absolute bounds across all coefficients. The local square-root proof below retains its original parameter range.
+
 ## 1. Statement
 
 Use the [half-unit parameters](edge-wave.md#1-statement) $\mu,\sigma,h,\tau$ for a standard real $n\times N$ Gaussian matrix, $N/n$ in a compact subinterval of $(0,1]$. Let $K$ count eigenvalues of its unscaled Gram matrix above $\mu+\sigma s$ and let $p_j=\Pr(K=j)$. Write
