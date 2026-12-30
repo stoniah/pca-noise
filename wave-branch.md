@@ -2,7 +2,7 @@
 
 **Candidate hand proof · 30 December 2026**
 
-[Original normalization](wave-symbol.md) · [Real Wishart reference](edge-wave.md) · [Exact tests](check_branch.py) · [Numerical tests](branch_test.py) · [Weighted alternative through the singular endpoint](edge-confluent.md#2-determine-the-amplitude-using-one-extra-power-of-the-variable)
+[Real indices by recurrence](wave-ladder.md) · [Original normalization](wave-symbol.md) · [Real Wishart reference](edge-wave.md) · [Exact tests](check_branch.py) · [Numerical tests](branch_test.py) · [Weighted alternative through the singular endpoint](edge-confluent.md#2-determine-the-amplitude-using-one-extra-power-of-the-variable)
 
 The [two reductions](edge-contour.md) of real Wishart corrections share a normalization at zero Laplace parameter. Taking the full transform at zero gives the wrong answer for either parity. We separate out the second solution explicitly. Its relative exponential factor changes on the scale $t\asymp h$. The first solution has a positive integral representation even at **negative** $t$. This permits a stable scalar comparison through zero.
 

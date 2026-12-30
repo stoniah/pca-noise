@@ -2,7 +2,7 @@
 
 **Candidate hand proof · 31 December 2026**
 
-[Chi product method](wave-branch.md) · [Skew kernel](wave-symbol.md) · [Singular endpoint](edge-confluent.md) · [Exact arithmetic](check_saddle.py) · [Numerical test](saddle_test.py)
+[Real indices by recurrence](wave-ladder.md) · [Chi product method](wave-branch.md) · [Skew kernel](wave-symbol.md) · [Singular endpoint](edge-confluent.md) · [Exact arithmetic](check_saddle.py) · [Numerical test](saddle_test.py)
 
 Both proposed reductions of the classical edge corrections require the same two normalized waves. A scalar amplitude error can survive the later calculations. In particular removing a scalar factor that tends to one introduces a spurious term of order $h^{3/2}$ at nonsquare shape. We test the shared input by deriving it from the Laguerre coefficient integral, without tilting a finite wave, using its initial data, or matching either parity.
 

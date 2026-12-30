@@ -2,7 +2,7 @@
 
 **Hand proof under review · 30 December 2026**
 
-[Finite identity](wave-gap.md) · [Wave inputs](edge-wave.md) · [Linear form argument](edge-exterior.md) · [Exact reduction](check_exterior.py)
+[Compact test for both constants](wave-ladder.md) · [Finite identity](wave-gap.md) · [Wave inputs](edge-wave.md) · [Linear form argument](edge-exterior.md) · [Exact reduction](check_exterior.py)
 
 This note supplies the finite-rank step of the real Wishart argument. A scalar multiple of the entire Airy kernel at a positive order could spoil the reduction to derivatives of the limiting law. A separate issue is matching the last column of the skew matrix. We check both by comparing the two parities at zero Laplace parameter.
 
