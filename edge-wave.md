@@ -8,6 +8,8 @@ The preceding proof transferred a Gaussian result between adjacent dimensions. I
 
 The target has a clear precedent. [Bornemann, equation (4.9)](https://link.springer.com/article/10.1007/s00365-026-09741-y) formulated a self-consistent expansion hypothesis and suggested the Pfaffian route. This note gives a candidate proof of the **Laguerre case for the two combinations in his (4.6a)**, for comparable integer dimensions. The wave expansion used below is his theorem. The [counting note](edge-count.md) treats the free generating parameter, and [the variation proof](edge-linear.md) addresses the separate linear form hypothesis through order two. See [the general reduction](edge-exterior.md) for a candidate proof at every order. The Gaussian orthogonal ensemble and diverging aspect ratios are outside the claim.
 
+**Wave audit.** An [independent derivation](wave-branch.md) obtains (4) and the multiplier expansion for polynomial degrees even at unbounded ratios. This note retains the comparable-dimension assumption for its probability estimates.
+
 ## 1. Statement
 
 Let $n\ge N\ge2$ and $N/n$ stay in a compact subinterval of $(0,1]$. With the unscaled Gram matrix of an $n\times N$ array of independent standard real normals, let $E_\delta(t)$ denote the probability of zero roots above $t$ plus $1-\delta$ times the probability of exactly one, for $\delta=\pm1$. Use
