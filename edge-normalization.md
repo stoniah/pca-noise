@@ -69,7 +69,7 @@ $$
 (\log R)'(s)=\frac{|n-p|-1}{2(y_2+s)}-\frac n2+
 \sum_{j=3}^k\frac1{y_2+s-y_j}\ge -C_0 n\sqrt\eta,\qquad k=\min(n,p).
 $$
-To justify the bound, discard all positive terms from roots above $b-4\eta$ and use [the far sum (3)](edge-averaging.md#2-spectral-inputs-and-a-check-of-the-weighted-inverse) for the other positive roots. Moving the denominator from $b$ costs $O(\eta n\eta^{-1/2})$ by shells. The leading potential cancels. These conditions on $y_2$ and the far roots can be imposed on the conditioned variables alone. They hold whenever the close pair and the original good event occur. Since $\ell n\sqrt\eta=O(1)$, $R(t)\ge c R(s)$ for $0<s<d$ and $\ell\le t\le2\ell$. Compare integrals of $s R(s)$ on these two intervals and add the negligible bad probability. This proves (4), without integrating an inverse squared gap.
+To justify the bound, discard all positive terms from roots above $b-4\eta$ and use [the far sum (3)](edge-averaging.md#2-spectral-inputs-and-a-check-of-the-weighted-inverse) for the other positive roots. Moving the denominator from $b$ costs $O(\eta n\eta^{-1/2})$ by shells. The leading potential cancels. These conditions on $y_2$ and the far roots can be imposed on the conditioned variables alone. They hold whenever the close pair and the original good event occur. Since $\ell n\sqrt\eta=O(1)$, $R(t)\ge c R(s)$ for $0<s<d$ and $\ell\le t\le2\ell$. Compare integrals of $s R(s)$ on these two intervals and add the negligible bad probability. This proves (4), without integrating an inverse squared gap. A [negative-moment check](edge-minor.md#3-checking-the-close-gap-estimate-at-all-small-scales) treats smaller scales and the exceptional set separately.
 
 ### Schur complement with an explicit error budget
 
@@ -239,7 +239,7 @@ F^*(x)-F_C(x)&=-S f_1(x+3a/2)+O_{L^2(\mathrm{sup})}(n^{-37/10}).
 $$
 The last error means second norm of the supremum on that interval. Ma's real Wishart centering, divided by $n$, is $(\sqrt{n-1/2}+\sqrt{p-1/2})^2/n=b-ha/2+O(n^{-2})$, and the scale relative to $h$ is $1+O(n^{-1})$. Thus $F_W(x)=F_1(x+a/2)+O(n^{-2/3})$ on any slightly enlarged compact. Convolve the CDF difference with $K_\delta'$ at cost $O(n^{-2/3}\delta^{-1})$. The smooth limiting density incurs $O(\delta^{16})$ by moment cancellation and bounded derivatives on that compact, using the [Tracy–Widom formula](https://arxiv.org/abs/solv-int/9509007). Remove the Gaussian convolution by (2) of the averaging lemma. This gives $f_W(x)=f_1(x+a/2)+O(n^{-2/5})$. Apply (1)–(2).
 
-To this precision the normalized center is $(\sqrt{n-5/2}+\sqrt{p-5/2})^2/n$. This is an asymptotic identity. The effective dimension here already accounts for any sample centering. We do not extrapolate Ma's rate to a moving far left tail, equal dimensions or odd smaller dimension. Neither (1) nor (2) has those restrictions.
+To this precision the normalized center is $(\sqrt{n-5/2}+\sqrt{p-5/2})^2/n$. This is an asymptotic identity. The effective dimension here already accounts for any sample centering. We do not extrapolate Ma's rate to a moving far left tail, equal dimensions or odd smaller dimension. Neither (1) nor (2) has those restrictions. A [separate comparison of adjacent Wishart laws](edge-parity.md) now extends (10) to all comparable shapes, uniformly for thresholds above any fixed lower bound.
 
 ## 6. Literature and scope
 
