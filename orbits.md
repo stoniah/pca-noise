@@ -2,6 +2,8 @@
 
 **Research draft · 30 December 2026**
 
+[High-dimensional refinement for the largest eigenvalue](edge-signs.md)
+
 [Projection bounds](orbit-proof.md) · [CDF fluctuations](orbit-cdf.md) · [Gaussian factors](folded.md) · [A calibrated scan](hub-flips.md) · [Calculations](pa_orbits.py)
 
 A sign flip fixes every magnitude. A permutation fixes the entire list of entries of each column. Generating new directions on spheres keeps much less of the data. How much does that change the conditional distribution used in parallel analysis?

@@ -2,6 +2,18 @@
 
 [Results and checks](README.md) · [Session log](research/log/)
 
+## Current priorities, in order
+
+Give adversarial proof checks and originality searches priority over adding extensions. Record alternative arguments, failures, near-duplicates and the exact scope of any remaining gap.
+
+1. **Conditional universality of randomized parallel analysis.** Recheck the [projection and three-column estimate](orbit-proof.md), [uniform pair expansion](orbit-cdf.md) and [high-dimensional spectral edge](edge-signs.md). Audit the weighted density and the sphere-to-ball comparison independently of the smooth-test result. Compare with Klartag, Hu, Wang, Zhang and Zhou, and work on harmonic analysis and joint spectral limits.
+2. **Testing sphericity from one projected observation.** Audit [the test](pair-sphericity.md), [graph mixture](polar-mixture.md) and [sparse designs](sparse-frames.md), including the determinant expansion, conditioning of the prior, parameter admissibility, graph inequality attribution and every dimension regime. Then try to close the unrestricted gap between $r^{-3/10}$ and $r^{-1/4}$.
+3. **Information after sign flips.** Recheck [the folded likelihood](folded.md), especially truncation, unequal and nearly singular loadings, the Hermite remainder and contiguity. Search folded normals, Gaussian chaos, magnitude-only data and transformed spiked models. Then investigate several factors and unknown directions, separating simple-alternative total variation from minimax detectability.
+
+Keep the localized-factor scan as an application and the DPA approximation result as a shorter separate project. Other directions below are lower priority.
+
+## Project map
+
 The starting points are [Dobriban and Owen on deterministic parallel analysis](https://arxiv.org/abs/1711.04155), [Dobriban on permutations](https://arxiv.org/abs/1710.00479), and [Hong, Sheng and Dobriban on sign flips](https://arxiv.org/abs/2012.02985). The project also covers related questions in random matrices, heterogeneous noise and PCA. The following questions are open within this project. Their status in the literature needs checking separately.
 
 | Direction | Established here | Next test |
@@ -27,7 +39,7 @@ The starting points are [Dobriban and Owen on deterministic parallel analysis](h
 | [Deterministic parallel analysis](dpa.md) | Joint comparison with the fitted edge for one isolated variance and for critically spiked Gaussian covariance. A [conditional reference](dpa-conditional.md) handles an exceptional column in a spherical Gaussian background. | Find the joint law for nearly tied isolated variances. Can conditional sign flips recover it? Treat heterogeneity in the rest of the spectrum and deflation. |
 | [Approximating the noise edge](dpa-compress.md) | Reducing to interior quantiles can produce asymptotically certain selection in pure noise. Local Gaussian quadrature controls relative error uniformly. | Bound the cost of compressing several edges at once. Find an efficient certified bracketing method in finite precision. |
 | [Nearly localized factors](dpa-local.md) | Sharp worst-case power with a prespecified dominant coordinate and arbitrary unknown diagonal rescaling. The calibrated eigenvalue comparison can lose power near the transition. | Study robustness to non-Gaussian observations and correlation within the remaining columns. |
-| [Conditional reference distributions](orbits.md) | Sharp CDF comparison with fresh spherical noise for independent signs, centered permutations and signed permutations. The [pair expansion](orbit-cdf.md) is uniform in the column count. | For the largest eigenvalue at comparable dimensions, does delocalization force a smaller leading coefficient? Try exchangeability and covariance with the second spectral moment first. |
+| [Conditional reference distributions](orbits.md) | Sharp comparisons with spherical noise. At comparable dimensions the [sign-flip edge draft](edge-signs.md) gives CDF fluctuations of order $n^{-5/6}$ for unit columns and $n^{-1/3}$ for raw white Gaussian noise. | After independent proof review, determine the first nonzero term for permutations and the residual in the raw experiment after removing total energy. |
 | [What absolute entries reveal](folded.md) | Sharp total variation comparison for a Gaussian factor with arbitrary loadings against independent matched marginals. | Does the sum of fourth powers of correlations still suffice for multiple factors? Check large groups of almost orthogonal loadings and strong isolated columns. |
 | [Unknown dominant coordinate](hub.md) | Sharp minimax power for fixed, [slowly growing](hub-window.md) and dense supports, a first-order sparse boundary and [exact sign-flip calibration](hub-flips.md) with the same Gaussian power. | How far can one reduce the loss from truncating all subsets when the support grows faster? Study power with heterogeneous row noise. |
 | [Identifying the dominant variable](hub-id.md) | Limiting minimax success for one guess and fixed lists in the regimes with sharp power, including [abstention under the null](hub-flips.md). A two-leaf exception depends on two distinct extreme-value thresholds. | What if there is a lower bound on the second largest off-center loading? Can the probability of a wrong answer under the alternative also be controlled? |
