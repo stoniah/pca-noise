@@ -185,6 +185,8 @@ Inserting (9) into (7) proves (1), since $V_{(d)}=2d g^d$ and $n^{-1/2}=o(\alpha
 
 For the **mean** one can use $\mathbb E[\lambda L W_\rho]=\mathbb E[\partial W_\rho]/(2n)$ directly. Center $\lambda$ on the left. The edge inputs give $\operatorname{sd}(\lambda)=O(h\log n)$, so the error from (5) is $o(1/n)$. Only the single part has nonvanishing leading derivative expectation by (5) and (8). In (7) the pairing error is $O(n^{-(d-k+1)/2}h\log n)=o(n^{-1-(d-k)/2})$. Therefore $\mathbb E[H\lambda]=b\langle H,t_d\rangle/(n g^{(d+1)/2})+o(n^{-1-(d-k)/2})$. This avoids integrating a uniform CDF remainder over an expanding interval.
 
+The [log-determinant comparison](determinant-edge.md#check-against-the-polynomial-formula) tests (9) independently by varying the degrees of freedom. At $p=n$, the predicted first-order coefficients of the partial sums alternate. The coupling recovers the limit from below in aspect ratio without extending (9) to growing degrees.
+
 ## 5. Checks and precedents
 
 [Exact tests](check_sixth.py) use Narayana moments to check the linearization, energy and edge constants at five aspect ratios through degree six, and enumerate relative vertex permutations for the four cycle types of size six. A separate numerical calculation differentiates each trace by Fourier interpolation along individual coordinate rotations. Summing rotation squares checks (2) on tall, wide and square matrices. These checks cover no asymptotic remainder by themselves.
