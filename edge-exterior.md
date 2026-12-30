@@ -2,7 +2,7 @@
 
 **Candidate hand proof · 30 December 2026**
 
-[Finite count law](edge-count.md) · [Normalization proof](wave-symbol.md) · [First two orders by hand](edge-linear.md) · [Exact algorithm](check_exterior.py) · [Finite experiment](exterior_test.py)
+[Finite count law](edge-count.md) · [Normalization proof](wave-symbol.md) · [First two orders by hand](edge-linear.md) · [Exact algorithm](check_exterior.py) · [Finite experiment](exterior_test.py) · [Contour audit and sharpness](edge-contour.md)
 
 The [linear form hypothesis in Bornemann III, Section 3.4](https://arxiv.org/pdf/2506.18673#page=15) predicts that a correction computed from a matrix kernel can be obtained by differentiating a single limiting function. The earlier argument through order two used a cancellation that fails for general terms in the sixth derivative. The approach here keeps all the mixed derivatives. Its key step is that infinitesimal changes of the integration variable generate a basis of the relevant exterior algebra.
 
@@ -18,7 +18,7 @@ R_n=R+\sum_{j=1}^m h^j\sum_{k=1}^{2j} P_{jk}(s,\tau)\,\partial_s^k R
 $$
 This holds for every fixed $m$ and lower bound $s_0$, including any fixed number of $s$ and parameter derivatives in the indicated variables. Consequently the same operators work for each fixed count and the CDF of each fixed largest eigenvalue in rank order. For the special choices $w=\pm1$ the undifferentiated [whole-line remainder](edge-wave.md#1-statement) also applies.
 
-This would establish the linear form to all orders for the indicated Laguerre model. It uses [Bornemann's scalar wave expansion](https://arxiv.org/pdf/2503.12644#page=19), the [finite skew inverse](wave-gap.md), the [trace norm expansion and Airy factorization](edge-count.md), and [the two profile normalizations](wave-symbol.md). The argument concerns the Gaussian reference before column normalization. It does not cover diverging aspect ratios, arbitrary real Laguerre exponents, the Gaussian orthogonal ensemble, a growing eigenvalue index or uniform ordinary $\xi$ derivatives of the separate branches $w=\pm\sqrt{\xi}$ at zero.
+This would establish the linear form to all orders for the indicated Laguerre model. It uses [Bornemann's scalar wave expansion](https://arxiv.org/pdf/2503.12644#page=19), the [finite skew inverse](wave-gap.md), the [trace norm expansion and Airy factorization](edge-count.md), and [the two profile normalizations](wave-symbol.md). The argument concerns the Gaussian reference before column normalization. It does not cover diverging aspect ratios, arbitrary real Laguerre exponents, the Gaussian orthogonal ensemble, a growing eigenvalue index or uniform ordinary $\xi$ derivatives of the separate branches $w=\pm\sqrt{\xi}$ at zero. A [second argument](edge-contour.md) checks the linear reduction by contour integration and gives $P_{j,2j}=((\tau-3)/5)^j/j!$ for the common parameter family.
 
 ## 2. An alternating functional
 
