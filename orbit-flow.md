@@ -2,7 +2,7 @@
 
 **Hand proof · 30 December 2026**
 
-[Permutation edge consequence](edge-permutation.md) · [Earlier projection bound](orbit-proof.md) · [Four-slot Gram matrices](orbit-sharp.md) · [Checks](check_edge_permutation.py)
+[Permutation edge consequence](edge-permutation.md) · [Earlier projection bound](orbit-proof.md) · [Four-slot Gram matrices](orbit-sharp.md) · [Checks](check_edge_permutation.py) · [Independent reflection and polarization proof](orbit-reflection.md)
 
 For a pair of unit columns, the fourth harmonic is the first nonconstant one that can survive centered permutations of a column-even statistic. For a **spectral** statistic of many equally weighted columns its coefficient loses a further factor of order $1/n$. This note determines the whole leading projection. The proof uses rotations of three columns that fix the sum of their outer products. It needs no eigenvector estimates.
 

@@ -67,6 +67,8 @@ P f=\frac{V}{n\sqrt{d_4}}\mathbb E[Wf]+\mathcal R(f),\qquad
 $$
 Consequently the norm of $P$ from centered spectral functions to $L^2$ is asymptotic to $12\sqrt2/(\gamma n^3)$.
 
+A [separate proof](permutation-residual.md) keeps the exact coefficient $\mathbb E[Q f]$ in place of $\mathbb E[W f]/n$. Its sharp worst spectral CDF residual is $n^{-5}$. The coefficient approximation in (4) still needs its own error bound.
+
 **Proof.** Work in product spherical harmonics. The spectral hypothesis implies invariance under column relabeling, column signs and common rotations. By [invariant counting](orbit-proof.md) the lowest positive degree per active slot surviving the orbit average is four and the invariant line there is the normalized fourth moment $Z_j$. Its mean and variance in (1) follow by writing the column as a normalized Gaussian with covariance projector $\Pi$. The diagonal of $\Pi$ is $n/m$. For two Gaussian coordinates of variance $a$ and covariance $c$, the moment of their fourth powers multiplied together is $9a^4+72a^2c^2+24c^4$. Sum over the coordinates, taking off-diagonal covariance $-1/m$ in the centered case and zero otherwise, and divide by $n(n+2)(n+4)(n+6)$. This also verifies $\mathbb E V^2=1$ by independence and centering. The addition formula gives $P Q=V/\sqrt{d_4}$.
 
 Through total degree twelve the only nonconstant surviving blocks are the symmetric sums on $(4,4)$, $(6,6)$ and $(4,4,4)$. A two-slot invariant must have equal degrees by harmonic irreducibility. The common rotation invariant spaces on each fixed set of slots have bounded dimension, by pairing indices. For the latter two types:
