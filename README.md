@@ -4,6 +4,12 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/2026-12-30.md)
 
+## What survives sign flips and permutations?
+
+Under independent spherical noise, how close is the conditional distribution of the largest singular value to that obtained with fresh directions of the same lengths? The [comparison theorem](orbits.md) gives sharp worst-case orders in expected Kolmogorov distance, $n^{-1/2}$ for independent entrywise sign flips and $n^{-2}$ for permutations of centered columns. The bounds hold with any number of columns. [Projection proof](orbit-proof.md) · [Leading fluctuations](orbit-cdf.md) · [Enumeration](simulate_pa_orbits.py)
+
+The [magnitude calculation](folded.md) quantifies the information left after flipping a Gaussian factor. It leads to a [sign-flip calibration](hub-flips.md) of the adaptive correlation scan that retains its sharp Gaussian power and allows abstention under the null. In 500 noise matrices with a strong row variance profile, the sign-calibrated scan rejected **22** times at nominal 5%. An iid Gaussian calibration of the same scan rejected **500** times.
+
 ## What if the dominant coordinate is unknown?
 
 Can we name the variable carrying most of a Gaussian factor? With arbitrary unknown scales, a single correlated pair can have either orientation. Even so, a list of two can cover the dominant variable reliably above the detection threshold. When at most two other variables load on the factor, at the center of the transition the best worst-case chance of naming the right variable tends to **45.44%**. Allowing two guesses raises it to **50%**. [Identification theorem](hub-id.md) · [Selector](hub_id.py) · [Sharp window for slowly growing supports](hub-window.md)
@@ -170,6 +176,9 @@ python3 -B -c "from check_fourth import numerical; numerical()"
 python3 -B -c "from check_dpa import numerical; numerical()"
 python3 -B -c "from check_hub import numerical; numerical()"
 python3 -B -c "from check_hub_id import numerical; numerical()"
+python3 -B -c "from check_orbits import numerical; numerical()"
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_pa_orbits.py
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_hub_flips.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_hub_id.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_hub.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_dpa.py

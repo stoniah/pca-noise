@@ -2,6 +2,8 @@
 
 **Research draft · 30 December 2026**
 
+[Allowing abstention under the null](hub-flips.md)
+
 [Detection model](hub.md) · [Selector and proof](hub-id-scan.md) · [Fixed supports](hub-id-small.md) · [Growing supports](hub-window.md) · [Code](hub_id.py) · [Checks](check_hub_id.py)
 
 A factor can be detectable even when the data give exactly the same evidence for either of two variables being its dominant coordinate. Does this symmetry fully explain the gap between detecting a factor and identifying that coordinate?

@@ -2,6 +2,8 @@
 
 **Research draft · 30 December 2026**
 
+[Sign-flip calibration and identification with abstention](hub-flips.md)
+
 [Test and power proof](hub-test.md) · [Lower bound for many loadings](hub-dense.md) · [Sparse lower bounds](hub-sparse.md) · [Code](hub.py) · [Checks](check_hub.py)
 
 A factor loading almost entirely on one variable can look like an increase in that variable's noise variance. If the variable is specified, its correlations with all other variables allow a [sharp power comparison](dpa-local.md). Here even the identity of that variable is unknown. Marginal variances may be completely uninformative.

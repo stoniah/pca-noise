@@ -22,6 +22,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_dpa.py
 "$python_bin" -B check_hub.py
 "$python_bin" -B check_hub_id.py
+"$python_bin" -B check_orbits.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do

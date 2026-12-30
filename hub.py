@@ -71,3 +71,19 @@ def pvalue(x, *, rng, draws=999):
     observed = scores(x)[0]
     ref = reference(*np.shape(x), rng=rng, draws=draws)
     return (1+np.count_nonzero(ref[:, 0] >= observed))/(1+draws)
+
+
+def signflip_pvalue(x, *, rng, draws=999):
+    """Conditional plus-one rank under arbitrary entrywise sign invariance.
+
+    The statistic uses uncentered correlations. Use nonzero columns only.
+    """
+    if not isinstance(draws, (int, np.integer)) or draws < 1:
+        raise ValueError("draws must be a positive integer")
+    x = np.asarray(x, dtype=float)
+    observed = scores(x)[0]
+    hits = 0
+    for _ in range(draws):
+        signs = 2*rng.integers(0, 2, size=x.shape, dtype=np.int8)-1
+        hits += int(scores(x*signs)[0] >= observed)
+    return (1+hits)/(1+draws)
