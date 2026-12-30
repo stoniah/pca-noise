@@ -32,7 +32,11 @@ With one prespecified exceptional column and a common Gaussian background scale,
 
 ## Testing spherical noise with one residual vector
 
-How much does a second independent measurement help after regression? With twice as many original rows as residual dimensions $r$, the worst-case detection threshold in mean squared eigenvalue deviation is of order $r^{-6/13}$ with one centered Gaussian observation and $r^{-1/2}$ with two. The [one-vector rate](sparse-frames.md) holds for every fixed upper bound of at least two on the number of nonzeros per row of the known projection basis. A [weighted Haar forest](haar-forest.md) describes the equality case of a sparsity bound when a dense nuisance direction is removed.
+For **any known projection**, the [leverage-weighted test](leverage-test.md) reaches the sharp worst-design order $r^{-1/2}$ when $n-r=O(r^{2/3})$. Here $n$ counts raw observations and $r$ counts residual dimensions. On a family of two-dimensional blocks the weighted test has power tending to one while its unweighted version stays at the nominal level. [Code](leverage_test.py) · [Checks](check_leverage.py)
+
+The [upper bound audit](sparse-audit.md) gives a polynomial dependence on the number of nonzeros per basis row. It uses a second test and a stronger constraint on possible covariance entries. The unrestricted rate at large row counts remains open.
+
+How much does a second independent measurement help after regression? Fix a bound of at least two on the number of nonzeros per row of the known projection basis. With twice as many original rows as residual dimensions $r$, the worst-case detection threshold in mean squared eigenvalue deviation has order $r^{-6/13}$ with [one centered Gaussian observation](sparse-frames.md) and $r^{-1/2}$ with [two](replicates.md). A [weighted Haar forest](haar-forest.md) describes the equality case of a sparsity bound when a dense nuisance direction is removed.
 
 The rate survives [controlled departures from Gaussian fourth moments](fourth-match.md) under a bounded eighth moment, using a conservative cutoff. Gaussian calibration can still be misleading. A symmetric distribution matching the first four Gaussian moments gives **16.30% limiting false positives at nominal 5%** for the [quartic test](pair-sphericity.md) with the identity projection.
 
@@ -160,6 +164,7 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_pair.py](check_pair.py) | Polar graph parameters at three field sizes and both Gaussian likelihood contractions for a four-cycle. |
 | [check_polar.py](check_polar.py) | Exact determinant and Hermite coefficients through order twelve with and without conditioning, plus 100 rational checks of the power calculation. |
 | [check_sparse.py](check_sparse.py) | Sign assignments for 2,025 small ternary systems, 24 alternating pair systems and 45 weighted forests. |
+| [check_leverage.py](check_leverage.py) | Exact partial inversion and low-rank diagonal tail checks on 2,952 profiles across 57 rational projections. |
 | [check_fourth.py](check_fourth.py) | Skew moment contractions, 125 joint mixture probabilities and the kurtosis example. |
 | [check_dpa.py](check_dpa.py) | 2,511 exact checks of the kernel approximation, plus Gaussian conditioning and mixture identities. |
 | [check_hub.py](check_hub.py) | 240 signed determinant identities and 4,050 overlaps of candidate stars. |
@@ -180,6 +185,7 @@ python3 -B one_gaussian.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_replicates.py
 python3 -B -c "from check_pair import numerical; numerical()"
 python3 -B -c "from check_polar import numerical; numerical()"
+python3 -B -c "from check_leverage import numerical; numerical()"
 python3 -B -c "from check_fourth import numerical; numerical()"
 python3 -B -c "from check_dpa import numerical; numerical()"
 python3 -B -c "from check_hub import numerical; numerical()"

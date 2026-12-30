@@ -4,6 +4,8 @@
 
 [Gaussian test and cube bound](pair-sphericity.md) · [Lower bound](polar-mixture.md) · [Beyond Gaussian errors](fourth-match.md) · [Exact checks](check_sparse.py)
 
+The [independent upper bound audit](sparse-audit.md) checks this sign proof and gives a polynomial dependence on growing width by using a different convex constraint. The [leverage test](leverage-test.md) applies even to dense designs.
+
 ## Result
 
 Let $U$ be a known real $n\times r$ matrix with orthonormal columns and at most $s$ nonzero entries in each row. Observe one $x=U^\top z$ with independent $z_i\sim N(0,v_i)$, $0<a\le v_i\le b$, $a<b$. Write

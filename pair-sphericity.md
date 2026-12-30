@@ -6,6 +6,8 @@
 
 See also the [independent likelihood audit](polar-audit.md) and the [limiting minimax power for a fixed family of designs](polar-power.md).
 
+The [upper bound audit](sparse-audit.md) independently checks the variance, scale correction and width dependence. The [leverage test](leverage-test.md) sharpens the low-codimension bound without any sparsity assumption.
+
 The [fixed-width extension](sparse-frames.md) proves the same rate for any fixed upper bound of at least two nonzeros per row. The [fourth-moment extension](fourth-match.md) gives conditions for retaining the rate beyond Gaussian noise and a counterexample to Gaussian calibration.
 
 How much can we learn about the covariance from just one Gaussian residual vector? We give a sharp worst-design detection rate for a class of known projections. It differs from the rate with two centered observations. The hard examples exploit the unequal positive and negative spectral energies of a graph.
