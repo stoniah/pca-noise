@@ -4,7 +4,7 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/)
 
-[Lean proofs for the soft-edge count](formalization.md) cover the alternating product, selected-rank signs, corrected finite count reconstruction and the pair interaction. The [formal contour reduction](contour-descent.md) now gives the derivative bound $2j$ and classifies the highest terms for arbitrary input words satisfying the stated weight conditions. Its application assumes the contour recurrence. The all-orders estimates remain under review.
+[Lean proofs for the soft-edge count](formalization.md) cover the alternating product, selected-rank signs, corrected finite count reconstruction and the pair interaction. A [finite cancellation criterion](contour-cancellation.md) proves when a stable polynomial in power sums uses only odd powers. Lean carries its monomials through to the derivative bound under explicit dilation and empty-list assumptions. The [formal contour reduction](contour-descent.md) gives the derivative bound $2j$ and classifies the highest terms for arbitrary input words satisfying the stated weight conditions. Its application assumes the contour recurrence. The all-orders estimates remain under review.
 
 ## What survives sign flips and permutations?
 

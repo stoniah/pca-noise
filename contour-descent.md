@@ -6,7 +6,7 @@
 
 For any product of odd power sums the reduction in [equation (9)](edge-contour.md#5-integration-by-parts-closes-the-calculation) produces a finite differential operator. Its coefficients depend only on the list of exponents. **Lean proves the reduction and its degree bounds for arbitrary lists.** Its interpretation as an identity of contour integrals is conditional on the three equations below.
 
-This addresses the algebra behind the order $2j$ in [Bornemann III, Hypothesis II (3.12)](https://sigma-journal.com/2026/047/sigma26-047.pdf#page=15). Establishing the needed insertion polynomials, integral identities and asymptotic remainder remains outside the formal proof.
+This addresses the algebra behind the order $2j$ in [Bornemann III, Hypothesis II (3.12)](https://sigma-journal.com/2026/047/sigma26-047.pdf#page=15). The [formal argument for insertions](contour-cancellation.md#2-passing-to-the-recurrence) now derives the word hypotheses from pair cancellation and scaling of one stable polynomial. Establishing these inputs for the actual Pfaffian ratio, the integral identities and the asymptotic remainder remains outside the formal proof.
 
 ## 1. The input and the conditional theorem
 

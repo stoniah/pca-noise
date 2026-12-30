@@ -5,3 +5,5 @@ import Bornemann.Descent
 import Bornemann.Leading
 import Bornemann.Coefficient
 import Bornemann.Single
+import Bornemann.Cancellation
+import Bornemann.Insertion
