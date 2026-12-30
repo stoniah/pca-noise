@@ -2,7 +2,7 @@
 
 **Hand proof · 30 December 2026**
 
-[Sign projections](fixed-signs.md) · [Margin formulas and weighted edge identity](edge-margins.md) · [Raw experiment](edge-trace.md) · [Calculator](edge_signs.py) · [Checks](check_fixed.py)
+[Sign projections](fixed-signs.md) · [Margin formulas and weighted edge identity](edge-margins.md) · [Raw experiment](edge-trace.md) · [Calculator](edge_signs.py) · [Checks](check_fixed.py) · [Best translation and affine fit](fixed-affine.md)
 
 Fixing the total energy of a white Gaussian matrix removes the largest random shift of the sign reference. The remaining shift is the sum of two contributions from row and column energies. The next order is detectable even by a smooth probe.
 
@@ -124,4 +124,4 @@ Consider $P\psi(Y)-\mathbb E\psi(Y)-D_0\mathbb E\psi'(Y)$. Its degree-six compon
 
 ## 5. Scope
 
-This concerns the first edge under uncentered white real Gaussian noise. Randomizing signs after sample centering, fitting an unknown variance profile, deflating factors and drawing only a finite number of randomizations require separate analysis. [Hong, Sheng and Dobriban](https://arxiv.org/abs/2012.02985) motivate the sign experiment. [Hu, Wang, Zhang and Zhou](https://arxiv.org/abs/2301.11718) treat sampling without replacement. [Heterogeneous Gram matrix edge laws](https://arxiv.org/abs/2008.04166), [joint laws of extreme eigenvalues and trace](https://arxiv.org/abs/1906.09639) and [Nadler's ratio correction](https://doi.org/10.1016/j.jmva.2010.10.005) address related distributional questions. The difference here is measured relative to the exact fixed-trace law and includes a sharp error for a specified translation. The lower bound does not establish optimality over arbitrary data-dependent translations. Originality remains under review.
+This concerns the first edge under uncentered white real Gaussian noise. Randomizing signs after sample centering, fitting an unknown variance profile, deflating factors and drawing only a finite number of randomizations require separate analysis. [Hong, Sheng and Dobriban](https://arxiv.org/abs/2012.02985) motivate the sign experiment. [Hu, Wang, Zhang and Zhou](https://arxiv.org/abs/2301.11718) treat sampling without replacement. [Heterogeneous Gram matrix edge laws](https://arxiv.org/abs/2008.04166), [joint laws of extreme eigenvalues and trace](https://arxiv.org/abs/1906.09639) and [Nadler's ratio correction](https://doi.org/10.1016/j.jmva.2010.10.005) address related distributional questions. The difference here is measured relative to the exact fixed-trace law and includes a sharp error for a specified translation. The lower bound concerns two specific shifts. A [separate analysis](fixed-affine.md) optimizes over all translations and finds a strictly smaller order. Originality remains under review.

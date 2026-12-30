@@ -2,7 +2,7 @@
 
 **Hand proof · 30 December 2026**
 
-[Edge consequence](fixed-edge.md) · [Diagonal comparison](edge-margins.md) · [Angular estimates](orbit-proof.md) · [Exact checks](check_fixed.py)
+[Edge consequence](fixed-edge.md) · [Diagonal comparison](edge-margins.md) · [Angular estimates](orbit-proof.md) · [Exact checks](check_fixed.py) · [Rotation proof and stronger cutoff](fixed-audit.md)
 
 A Gaussian matrix divided by its Frobenius norm is a uniform point $X$ on the unit sphere of $\mathbb R^{n\times p}$. Suppose we know every entry magnitude. How well can we predict a statistic of the singular values? At comparable dimensions the two largest nonconstant squared correlations come from the second and third spectral moments, after removing lower degrees. In particular we can control the term left open by the separate row and column estimates.
 

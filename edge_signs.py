@@ -46,22 +46,75 @@ def leading_shifts(x):
     return 2*sqrt(2)*b*z/(n*sqrt(p)), sqrt(2)*b*y/sqrt(n*p)
 
 
-def fixed_shift(x):
-    """Predicted conditional quantile displacement for the largest eigenvalue
-    of p X.T X / ||X||_F^2 in eigenvalue units. White real Gaussian reference.
-    """
+def _fixed_cells(x):
     x = np.asarray(x, dtype=float)
+    if x.ndim < 2:
+        raise ValueError("use a matrix or a batch of matrices")
     n, p = x.shape[-2:]
-    b, _ = edge(n, p)
+    if n < 2 or p < 2:
+        raise ValueError("use at least two rows and two columns")
     scale = np.max(np.abs(x), axis=(-2, -1), keepdims=True)
     if np.any(~np.isfinite(scale)) or np.any(scale == 0):
         raise ValueError("use finite matrices with positive Frobenius norm")
     cells = (x/scale)**2
     cells /= cells.sum(axis=(-2, -1), keepdims=True)
-    purity = ((cells.sum(-1)**2).sum(-1) + (cells.sum(-2)**2).sum(-1)
+    return cells
+
+
+def _fixed_quartic(cells):
+    n, p = cells.shape[-2:]
+    b, _ = edge(n, p)
+    rows = cells.sum(-1)
+    cols = cells.sum(-2)
+    purity = ((rows**2).sum(-1) + (cols**2).sum(-1)
               - (cells**2).sum((-2, -1)))
     size = n*p
     mean = (n+p+1)/(size+2)
     variance = (4*(n-1)*(p-1)*(n+2)*(p+2)
                 / ((size+2)**2*(size+4)*(size+6)))
-    return 4*b*sqrt(p/n)*(purity-mean)/(p*(size+2)*variance)
+    shift = 4*b*sqrt(p/n)*(purity-mean)/(p*(size+2)*variance)
+    return rows, cols, purity, shift
+
+
+def fixed_shift(x):
+    """First shift for the top of p X.T X / ||X||_F^2 in eigenvalue units."""
+    return _fixed_quartic(_fixed_cells(x))[-1]
+
+
+def _fixed_terms(x):
+    cells = _fixed_cells(x)
+    n, p = cells.shape[-2:]
+    rows, cols, purity, shift = _fixed_quartic(cells)
+    b, h = edge(n, p)
+    size = n*p
+    gamma = p/n
+    paths = cells*(rows[..., :, None]-cells)*(cols[..., None, :]-cells)
+    cubic = ((rows**3).sum(-1) + (cols**3).sum(-1)
+             - (cells**3).sum((-2, -1)) + 3*paths.sum((-2, -1)))
+    alpha = 3*(n+p+2)/(size+8)
+    beta = (4*alpha*(n+p+1)-6)/(6*(size+4))
+    signed_v = p**3*(cubic-alpha*purity+beta)
+    extra = p*b*signed_v/((size+4)*h*gamma**2)
+    change = shift*(2*b-1-gamma)/(2*sqrt(gamma)*b)
+    return change, shift/h + extra
+
+
+def fixed_translation(x, center=-1.3298635238):
+    """Translation on the standardized fixed-trace scale. Use F(y - result).
+
+    The default center approximates the minimizer in fixed-affine.md.
+    The small-sample behavior can be poor. See fixed_minimax.py.
+    """
+    change, displacement = _fixed_terms(x)
+    return displacement + center*change
+
+
+def fixed_affine(x):
+    """Return slope and displacement on the standardized fixed-trace scale.
+
+    For a threshold y use F(slope*y - displacement), where F is the exact
+    unconditioned fixed-trace CDF. An equivalent reference draw is
+    (y0 + displacement) / slope for y0 drawn from F. See fixed-affine.md.
+    """
+    change, displacement = _fixed_terms(x)
+    return np.maximum(0.5, 1-change), displacement

@@ -31,6 +31,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_edge_density.py
 "$python_bin" -B check_margins.py
 "$python_bin" -B check_fixed.py
+"$python_bin" -B check_fixed_audit.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do
