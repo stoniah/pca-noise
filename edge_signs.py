@@ -46,6 +46,37 @@ def leading_shifts(x):
     return 2*sqrt(2)*b*z/(n*sqrt(p)), sqrt(2)*b*y/sqrt(n*p)
 
 
+def correlation_terms(x):
+    """First and second shifts on the standardized unit-column edge scale.
+
+    Apply their sum via F(t - first - second). Both are asymptotic. See
+    edge-triangle.md for the accuracy statement and small-sample warning.
+    """
+    x = np.asarray(x, dtype=float)
+    if x.ndim < 2 or not np.isfinite(x).all():
+        raise ValueError("use finite matrices")
+    n, p = x.shape[-2:]
+    if min(n, p) < 3:
+        raise ValueError("triangle shifts need at least three rows and columns")
+    scale = np.max(np.abs(x), axis=-2, keepdims=True)
+    if np.any(scale == 0):
+        raise ValueError("zero column")
+    squares = (x/scale)**2
+    a = squares/squares.sum(axis=-2, keepdims=True)-1/n
+    sums = a.sum(-1)
+    square_sums = (a*a).sum(-1)
+    pair_sum = (sums**2-square_sums).sum(-1)/2
+    tri = (sums**3-3*sums*square_sums+2*(a**3).sum(-1)).sum(-1)
+    pairs = p*(p-1)//2
+    triples = pairs*(p-2)//3
+    var = (36*triples*(2/(n*(n+2)))**3
+           * (n-1)*(n+2)*(n-2)*(n+4)/(8*n))
+    b, h = edge(n, p)
+    first = b*sqrt(p/n)*n*(n+2)*pair_sum/(h*(n-1)*pairs)
+    second = 6*b*(p/n)*tri/(n*h*var)
+    return first, second
+
+
 def _fixed_cells(x):
     x = np.asarray(x, dtype=float)
     if x.ndim < 2:

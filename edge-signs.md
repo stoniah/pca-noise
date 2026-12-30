@@ -6,7 +6,7 @@
 
 A sign-flip reference keeps all the observed magnitudes. When the number of columns is comparable to the sample size, how much does its largest-eigenvalue distribution vary from dataset to dataset, even before Monte Carlo sampling?
 
-For raw white Gaussian data, total energy explains the leading change. For unit columns, a smaller change comes from the overlap of their squared entries. In both cases the first-order effect on the entire CDF is a **random translation**. With unit columns its size on the Tracy–Widom scale is $n^{-5/6}$, smaller than the $n^{-1/2}$ [worst-case comparison](orbits.md) attained with two columns. The proof of the CDF statement requires a small-interval argument beyond the smooth-test calculation.
+For raw white Gaussian data, total energy explains the leading change. For unit columns, a smaller change comes from the overlap of their squared entries. In both cases the first-order effect on the entire CDF is a **random translation**. With unit columns its size on the Tracy–Widom scale is $n^{-5/6}$, smaller than the $n^{-1/2}$ [worst-case comparison](orbits.md) attained with two columns. The proof of the CDF statement requires a small-interval argument beyond the smooth-test calculation. A [second-order calculation](edge-triangle.md) isolates the next effect for unit columns.
 
 ## 1. Two experiments
 

@@ -35,7 +35,7 @@ $$
 $$
 The shift $\Delta_n$ has order $n^{-3/2}$ in second norm. One may use the [calculator's](edge_signs.py) expression $2\sqrt2\,b_n Z_n/(n\sqrt p)$ in its place. The ratio of the two deterministic coefficients is $\sqrt{np/((n-1)(p-1))}=1+O(n^{-1})$. For (1) divide the eigenvalue shift by $h_n$ and use the bounded density below.
 
-These are upper bounds for the residual at comparable dimensions. Sharpness with two columns for [general Gram statistics](orbit-cdf.md) does not give a lower bound here. Monte Carlo error, non-spherical noise, deflation and raw Gaussian data are outside (1)–(2).
+These are upper bounds for the residual at comparable dimensions. The [triangle calculation](edge-triangle.md) subsequently sharpens the CDF residual to exact order $n^{-4/3}$ and identifies its leading fluctuation. Its [central quantile corollary](edge-triangle.md#central-quantiles) also sharpens (2). Sharpness with two columns for [general Gram statistics](orbit-cdf.md) does not give a lower bound here. Monte Carlo error, non-spherical noise, deflation and raw Gaussian data are outside (1)–(2).
 
 ## 2. First proof using the density
 
