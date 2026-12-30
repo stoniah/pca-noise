@@ -77,7 +77,7 @@ $$
 \end{cases}
 $$
 
-The limiting minimax power is $\alpha$ if $\limsup R^2/(2k\log p)<\rho(\beta)$ and one if $\liminf R^2/(2k\log p)>\rho(\beta)$. These are first-order statements. The critical window here is open in this project. The curve is the classical [Ingster–Donoho–Jin sparse normal means boundary](https://arxiv.org/abs/math/0410072). In this range one can absorb the cost of searching over $p$ centers by using stringent thresholds on counts of large correlations. For $\beta=1$ use sums of the largest squared correlations instead.
+The limiting minimax power is $\alpha$ if $\limsup R^2/(2k\log p)<\rho(\beta)$ and one if $\liminf R^2/(2k\log p)>\rho(\beta)$. These are first-order statements. A [sharp critical window](hub-window.md) is available when $\log k=o(L^{1/7})$. The curve is the classical [Ingster–Donoho–Jin sparse normal means boundary](https://arxiv.org/abs/math/0410072). In this range one can absorb the cost of searching over $p$ centers by using stringent thresholds on counts of large correlations. For $\beta=1$ use sums of the largest squared correlations instead.
 
 ## 3. Proof map
 
@@ -85,7 +85,7 @@ The limiting minimax power is $\alpha$ if $\limsup R^2/(2k\log p)<\rho(\beta)$ a
 * [The dense lower bound](hub-dense.md) mixes signed supports and the unknown hub. A direct second moment loses the sharp constant. Truncating a different statistic for each possible center restores it. Cross terms involve two different candidate centers with a shared pool of variables. Their tilted Gaussian laws yield asymptotically independent scores. The calculation retains the covariance perturbation among the remaining coordinates.
 * [The sparse lower bounds](hub-sparse.md) use truncation on shared subsets for fixed $k$ and a reduction to a sparse normal vector for growing $k$. The latter reduction alone cannot recover the price of an unknown center.
 
-Detection does not require recovering the hub. A [bound on identification](hub-dense.md) shows that the center can be unidentifiable even with a detectable factor. These results concern a sequence of increasingly localized Gaussian factors and do not give a general rule for determining the number of factors.
+Detection does not require recovering the hub. The [identification theorem](hub-id.md) quantifies the difference for one guess and for lists. These results concern a sequence of increasingly localized Gaussian factors and do not give a general rule for determining the number of factors.
 
 ## 4. Numerical comparison
 

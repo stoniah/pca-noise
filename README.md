@@ -6,6 +6,8 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 ## What if the dominant coordinate is unknown?
 
+Can we name the variable carrying most of a Gaussian factor? With arbitrary unknown scales, a single correlated pair can have either orientation. Even so, a list of two can cover the dominant variable reliably above the detection threshold. When at most two other variables load on the factor, at the center of the transition the best worst-case chance of naming the right variable tends to **45.44%**. Allowing two guesses raises it to **50%**. [Identification theorem](hub-id.md) · [Selector](hub_id.py) · [Sharp window for slowly growing supports](hub-window.md)
+
 Suppose a Gaussian factor loads almost entirely on one variable and the noise variances are unknown. When $p$ and $n$ are comparable, searching for that variable increases the required norm of the remaining loadings from order $n^{-1/4}$ to $(\log p/n)^{1/4}$ in the unrestricted case. With only a fixed number of other loadings, the norm need only be of order $\sqrt{\log p/n}$. These norms refer to the factor model before arbitrary diagonal rescaling.
 
 The [detection theorem](hub.md) gives sharp limiting power in the fixed and dense regimes and a first-order boundary for growing sparse supports. [One test](hub-test.md) scans rows of the correlation matrix without knowing the number of loadings. In [simulations](simulate_hub.py) it led the comparisons with three other loadings and lost substantial power to the quadratic scan with 127. [Python implementation](hub.py)
@@ -167,6 +169,8 @@ python3 -B -c "from check_pair import numerical; numerical()"
 python3 -B -c "from check_fourth import numerical; numerical()"
 python3 -B -c "from check_dpa import numerical; numerical()"
 python3 -B -c "from check_hub import numerical; numerical()"
+python3 -B -c "from check_hub_id import numerical; numerical()"
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_hub_id.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_hub.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_dpa.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_pair.py
