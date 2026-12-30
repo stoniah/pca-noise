@@ -14,6 +14,8 @@ For sign flips, subtracting the contribution of the overlaps of squared columns 
 
 The [magnitude calculation](folded.md) quantifies the information left after flipping a Gaussian factor. It leads to a [sign-flip calibration](hub-flips.md) of the adaptive correlation scan that retains its sharp Gaussian power and allows abstention under the null. In 500 noise matrices with a strong row variance profile, the sign-calibrated scan rejected **22** times at nominal 5%. An iid Gaussian calibration of the same scan rejected **500** times.
 
+For [any fixed number of Gaussian factors](folded-factors.md), the sum of fourth powers of pair correlations determines the limiting total variation distance from independent matched marginals. The [first correction sensitive to signs](folded-tv.md) distinguishes three-column models with identical pairwise magnitude laws. The leading formula can fail when the number of factors grows. This comparison allows knowledge of the alternative. [Score and calculation](folded_score.py) · [Checks](check_folded.py)
+
 ## What if the dominant coordinate is unknown?
 
 Can we name the variable carrying most of a Gaussian factor? With arbitrary unknown scales, a single correlated pair can have either orientation. Even so, a list of two can cover the dominant variable reliably above the detection threshold. When at most two other variables load on the factor, at the center of the transition the best worst-case chance of naming the right variable tends to **45.44%**. Allowing two guesses raises it to **50%**. [Identification theorem](hub-id.md) · [Selector](hub_id.py) · [Sharp window for slowly growing supports](hub-window.md)
@@ -165,6 +167,7 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_polar.py](check_polar.py) | Exact determinant and Hermite coefficients through order twelve with and without conditioning, plus 100 rational checks of the power calculation. |
 | [check_sparse.py](check_sparse.py) | Sign assignments for 2,025 small ternary systems, 24 alternating pair systems and 45 weighted forests. |
 | [check_leverage.py](check_leverage.py) | Exact partial inversion and low-rank diagonal tail checks on 2,952 profiles across 57 rational projections. |
+| [check_folded.py](check_folded.py) | Exact signed Gaussian determinant expansions through order seven for 13 likelihood moments. |
 | [check_fourth.py](check_fourth.py) | Skew moment contractions, 125 joint mixture probabilities and the kurtosis example. |
 | [check_dpa.py](check_dpa.py) | 2,511 exact checks of the kernel approximation, plus Gaussian conditioning and mixture identities. |
 | [check_hub.py](check_hub.py) | 240 signed determinant identities and 4,050 overlaps of candidate stars. |
@@ -191,6 +194,7 @@ python3 -B -c "from check_dpa import numerical; numerical()"
 python3 -B -c "from check_hub import numerical; numerical()"
 python3 -B -c "from check_hub_id import numerical; numerical()"
 python3 -B -c "from check_orbits import numerical; numerical()"
+python3 -B -c "from check_folded import numerical; numerical()"
 python3 -B -c "from check_orbit_sharp import numerical; numerical()"
 python3 -B -c "from check_edge_signs import numerical; numerical()"
 python3 -B -c "from check_edge_density import numerical; numerical()"
