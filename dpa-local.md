@@ -27,7 +27,7 @@ $$
 
 The result also holds if one restricts the alternatives to $D=I$ and the null to $\operatorname{diag}(s,1,\ldots,1)$ for unknown $s>0$. The same test works for all $c,\theta$. When $\sqrt n\,\delta\to\infty$ it is consistent uniformly over $u,D$. Thus the critical norm of the loading **outside** the designated coordinate has order $n^{-1/4}$ for fixed $\theta$.
 
-For the smaller model one may identify the coordinate by its sample variance under the alternatives, since it has a fixed gap. The theorem uses a prespecified coordinate. Searching over coordinates under unrestricted diagonal nulls would need separate calibration.
+For the smaller model one may identify the coordinate by its sample variance under the alternatives, since it has a fixed gap. The theorem uses a prespecified coordinate. The [unknown-coordinate result](hub.md) gives a separate calibration and power comparison under unrestricted diagonal rescaling.
 
 ## 2. A scale-invariant test
 

@@ -4,6 +4,12 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/2026-12-30.md)
 
+## What if the dominant coordinate is unknown?
+
+Suppose a Gaussian factor loads almost entirely on one variable and the noise variances are unknown. When $p$ and $n$ are comparable, searching for that variable increases the required norm of the remaining loadings from order $n^{-1/4}$ to $(\log p/n)^{1/4}$ in the unrestricted case. With only a fixed number of other loadings, the norm need only be of order $\sqrt{\log p/n}$. These norms refer to the factor model before arbitrary diagonal rescaling.
+
+The [detection theorem](hub.md) gives sharp limiting power in the fixed and dense regimes and a first-order boundary for growing sparse supports. [One test](hub-test.md) scans rows of the correlation matrix without knowing the number of loadings. In [simulations](simulate_hub.py) it led the comparisons with three other loadings and lost substantial power to the quadratic scan with 127. [Python implementation](hub.py)
+
 ## Can an approximation change which components survive?
 
 With 256 independent Gaussian columns and 256 observations, one column had variance three and all others variance one. In [2,000 trials](dpa.md), full deterministic parallel analysis retained at least one component **7 times**. The 100-quantile approximation in the [public MATLAB implementation](https://github.com/dobriban/DPA/tree/3d78c1be3493f620bafbb3cbc25c239cd351b639/Code) did so **1,983 times** in our Python reproduction. The quantiles missed the exceptional column. Neither uninflated rule targets a particular significance level.
@@ -141,6 +147,7 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_sparse.py](check_sparse.py) | Sign assignments for 2,025 small ternary systems, 24 alternating pair systems and 45 weighted forests. |
 | [check_fourth.py](check_fourth.py) | Skew moment contractions, 125 joint mixture probabilities and the kurtosis example. |
 | [check_dpa.py](check_dpa.py) | 2,511 exact checks of the kernel approximation, plus Gaussian conditioning and mixture identities. |
+| [check_hub.py](check_hub.py) | 240 signed determinant identities and 4,050 overlaps of candidate stars. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 
@@ -150,7 +157,7 @@ For the [Gaussian jitter check](check_jitter.py) and [independent calibration st
 
 The [tradeoff experiment](simulate_tradeoff.py) needs NumPy. Its numerical estimator checks can be run separately with `python3 -B -c "from check_shifted import fit_check; fit_check()"`.
 
-The replicate checks and experiments use NumPy. The fourth-moment and deterministic parallel analysis numerical checks also use SciPy.
+The replicate checks and experiments use NumPy. The fourth-moment, deterministic parallel analysis and unknown-coordinate numerical checks also use SciPy.
 
 ```sh
 python3 -B -c "from check_replicates import numerical; numerical()"
@@ -159,6 +166,8 @@ OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_replicates.p
 python3 -B -c "from check_pair import numerical; numerical()"
 python3 -B -c "from check_fourth import numerical; numerical()"
 python3 -B -c "from check_dpa import numerical; numerical()"
+python3 -B -c "from check_hub import numerical; numerical()"
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_hub.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_dpa.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_pair.py
 ```
