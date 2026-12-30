@@ -242,6 +242,8 @@ By (5) the limiting upper power is at most $\alpha-c_1\epsilon c_0+C'\epsilon^{5
 
 ## 6. Use and comparison
 
+For two raw independent columns, a [subsequent rule](screening.md) improves the skew-noise example below in fresh trials and gives an explicit asymptotic order of absolute size error. Other projections are outside that result.
+
 [design.py](design.py) implements the projection, a single independent Gaussian pilot and the comparisons. Supply residuals in the original row coordinates. For two columns any one positive mixture strength gives the same ordering.
 
 ```python

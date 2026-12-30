@@ -4,13 +4,19 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/2026-12-30.md)
 
+## Calibration under asymmetric noise
+
+For two independent raw columns with centered entries, the worst excess rejection probability of exhaustive sign flips is of order $1/\sqrt n$ under the stated moment bounds. [Three asymmetric rows](smoothing.md) suffice. Adding a small independent Gaussian to each inner product before ranking absolute values reduces the absolute error to $O(1/n)$. The proof gives a sharp threshold for the noise scale.
+
+There is a [cost to detecting highly localized factors](screening.md). Under fourth-moment constraints, no test with absolute calibration error $O(1/n)$ at every null can attain all the fixed-strength power benchmarks. An extra check for large entries and products recovers the power guarantee with an arbitrarily slowly diverging multiple of $1/n$ in size error. [Two-column code](smooth.py)
+
 ## Detecting a shared factor
 
 When both the strength and number of active columns are unknown, how much power must one give up? The [adaptation proof](adaptation.md) gives an optimal finite mixture for the limiting power curves. With three columns and 5% size the [numerical search](adapt_three.py) estimates the largest loss at **2.80 percentage points** for a two-target mixture, **5.13** for the leading eigenvalue of the standardized off-diagonals and **6.99** for their sum of squares. These are numerical estimates. The finite-support theorem holds for any fixed number of columns above two.
 
 Allowing the weakest loading to vanish as rank grows changes the question. A [two-column counterexample](imbalance.md) shows how a nearly absent loading can push rejection below the nominal level. The [design theorem](design.md) characterizes exactly when a two-column test can attain every fixed-target power benchmark uniformly. With $n$ rows and residual rank $r$, **every design works if $n=o(r^2)$**. At any positive multiple of $r^2$, some designs force a loss. [Random projections and explicit examples](frames.md) show how the covariance geometry controls this difference. A [related regression interval result](https://doi.org/10.5281/zenodo.25630135) has the same critical dimension. [Test implementation](design.py)
 
-**Finite-sample caution.** With centered exponential noise and the identity projection at rank 64, the uniform test's theoretical tuning gave 9.285% false positives at nominal 5% in [20,000 simulations](simulate_design.py). The guarantee is asymptotic.
+**Finite-sample caution.** With centered exponential noise and the identity projection at rank 64, the general projection test gave 9.285% false positives at nominal 5% in [20,000 simulations](simulate_design.py). In [fresh trials](screening.md) the two-column rule with smoothing and a large-entry check brought 9.16% down to 5.61% at rank 64 and 6.77% down to 5.11% at rank 1,024. The new rule assumes independent raw rows. Both guarantees are asymptotic.
 
 How strong must a factor be after fitting nuisance effects? For a fixed number of columns and unknown, possibly unequal noise variances, the [power theorem](power.md) derives the best limiting worst-case detection probability. With at least two active columns, the critical loading scale is the **fourth root of residual rank** for a unit-length factor direction. A single active column can be indistinguishable from a change of noise variance.
 
@@ -99,9 +105,13 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_factor.py](check_factor.py) | Signed subset moments, shift averaging, boundary comparison and derivative identities on 21 choices of column count and subset size. |
 | [check_adaptation.py](check_adaptation.py) | Exact sign-frame algebra, numerical integration of a posterior likelihood, and the two-column uniform loss bound. |
 | [check_design.py](check_design.py) | 494 rational pair-frame witnesses, Gaussian trace identities by exact quadrature and the median constant by integration. |
+| [check_lattice.py](check_lattice.py) | Exact sign-flip tail counts for three asymmetric rows, with independent enumeration for sizes 5 through 10. |
+| [check_screen.py](check_screen.py) | Rational checks of the spike-mixture derivative identity underlying the power lower bound. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 
 With NumPy and SciPy run `python3 -B adapt_three.py` for the adaptation search and its independent simulation, or `python3 -B simulate_design.py` for the projection checks, random frames and unbalanced factor experiment.
+
+For the [Gaussian jitter check](check_jitter.py) and [independent calibration study](simulate_smooth.py), run the corresponding Python scripts with NumPy and SciPy.
 
 **Research status.** Developed with OpenAI Codex. The results are drafts. The general theorems have hand proofs. Lean verification covers selected discrete results only. The literature search is provisional and the work has not received independent peer review. These results concern first-component decisions and detection of a shared factor. They give no guarantee for arbitrary centering, later components, or deterministic parallel analysis.
