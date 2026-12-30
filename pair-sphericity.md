@@ -4,6 +4,8 @@
 
 [Lower bound and likelihood proof](polar-mixture.md) · [Unrestricted designs](one-gaussian.md) · [Test code](pair_sphericity.py) · [Checks](check_pair.py) · [Simulation](simulate_pair.py)
 
+See also the [independent likelihood audit](polar-audit.md) and the [limiting minimax power for a fixed family of designs](polar-power.md).
+
 The [fixed-width extension](sparse-frames.md) proves the same rate for any fixed upper bound of at least two nonzeros per row. The [fourth-moment extension](fourth-match.md) gives conditions for retaining the rate beyond Gaussian noise and a counterexample to Gaussian calibration.
 
 How much can we learn about the covariance from just one Gaussian residual vector? We give a sharp worst-design detection rate for a class of known projections. It differs from the rate with two centered observations. The hard examples exploit the unequal positive and negative spectral energies of a graph.
@@ -67,6 +69,8 @@ The first bound also holds when each basis row has at most a fixed number $s$ of
 ### A cubic inequality
 
 We adapt the weighted entrywise cube in [Correia, Lemma 2.1](https://zenodo.org/records/25261405) to a nonnegative symmetric matrix with possible diagonal entries. The graph exponent motivating that argument is [Zhang's Conjecture 7.5](https://arxiv.org/abs/2409.15504). We use the weighted inequality for a statistical problem, with a separate constraint on the matrix of entrywise square roots.
+
+In the cited proof for simple graphs the weighted cubic sum uses absolute entries of the **positive spectral part**. The Schur cube of the negative part bounds deficits on graph edges. We reuse this argument directly, adding an elementary cubic bound to control entries of $W$ itself. We claim no new graph inequality.
 
 When $p_i=0$, both spectral parts have zero row there by $W_{ii}\ge0$ and positive semidefiniteness. Omit those rows. The entrywise cube of $P_-$ is positive semidefinite by the Schur product theorem. Evaluate it at the vector with entries $1/\sqrt{p_i}$. The weighted absolute cubes of its negative-base entries sum to at most the corresponding positive-base sum. Every positive entry of $P_-$ is at most the corresponding entry of $P_+$. Also $|(P_+)_{ij}|\le\sqrt{p_i p_j}$. Thus, using $W_{ij}\le |(P_+)_{ij}|+\max(0,-(P_-)_{ij})$,
 

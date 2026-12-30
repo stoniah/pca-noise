@@ -4,6 +4,8 @@
 
 [Testing theorem and upper bound](pair-sphericity.md) · [Earlier Gaussian result](one-gaussian.md) · [Checks](check_pair.py)
 
+The [independent audit](polar-audit.md) computes the leading constant and controls the entire likelihood without a norm restriction. A [sharp power calculation](polar-power.md) matches this type of lower bound with a test for the repeated graph design.
+
 We prove the lower bound for sphericity testing with **one** centered Gaussian residual vector. The construction also works for two independent Gaussian replicates with arbitrary common mean. The graph in the construction is classical. Its unusual spectral asymmetry lets a random diagonal perturbation cancel much of the evidence of random correlations.
 
 Let $P=UU^\top$ have rank $r$ in $n$ rows with $U^\top U=I_r$. The data in basis coordinates are $N(0,\Sigma)$ where $\Sigma=U^\top\operatorname{diag}(v)U$ with $v_i\in[a,b]$, $0<a<b$. Test $\Sigma=\lambda I$ for some $\lambda$ against large

@@ -38,6 +38,8 @@ The rate survives [controlled departures from Gaussian fourth moments](fourth-ma
 
 The [hard examples](polar-mixture.md) use a graph to make random changes in the diagonal variances partially cancel the evidence for random correlations. They also improve the lower bound for unrestricted designs. The [weighted test](pair_sphericity.py) can lose power in specific designs, as the [block simulations](simulate_pair.py) illustrate. The full unrestricted testing rate remains open.
 
+On [repeated polar graph blocks](polar-power.md) we derive the limiting minimax power over all allowed variance profiles for that design. An [independent likelihood calculation](polar-audit.md) bounds every higher Hermite degree together. A [quartic test](polar_power.py) matches the resulting power bound and uses one empirical scale across the blocks.
+
 ## How many independent measurements do we need?
 
 Suppose repeated measurements share an arbitrary mean vector and a noise variance profile. Under bounded fourth moments, [four replicates suffice and three can fail](small-samples.md) even for deciding whether the noise variances are equal. The proof gives matching rates when the mean has bounded energy. With three **Gaussian** replicates, two independent contrasts suffice.
@@ -156,6 +158,7 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_shifted.py](check_shifted.py) | Exact three-point mixture matching and the resulting separation of noise targets for 48 parameter choices. |
 | [check_replicates.py](check_replicates.py) | Gaussian block determinant moments and 288 exact probability comparisons with one, two or three observations. |
 | [check_pair.py](check_pair.py) | Polar graph parameters at three field sizes and both Gaussian likelihood contractions for a four-cycle. |
+| [check_polar.py](check_polar.py) | Exact determinant and Hermite coefficients through order twelve with and without conditioning, plus 100 rational checks of the power calculation. |
 | [check_sparse.py](check_sparse.py) | Sign assignments for 2,025 small ternary systems, 24 alternating pair systems and 45 weighted forests. |
 | [check_fourth.py](check_fourth.py) | Skew moment contractions, 125 joint mixture probabilities and the kurtosis example. |
 | [check_dpa.py](check_dpa.py) | 2,511 exact checks of the kernel approximation, plus Gaussian conditioning and mixture identities. |
@@ -176,6 +179,7 @@ python3 -B -c "from check_replicates import numerical; numerical()"
 python3 -B one_gaussian.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_replicates.py
 python3 -B -c "from check_pair import numerical; numerical()"
+python3 -B -c "from check_polar import numerical; numerical()"
 python3 -B -c "from check_fourth import numerical; numerical()"
 python3 -B -c "from check_dpa import numerical; numerical()"
 python3 -B -c "from check_hub import numerical; numerical()"
