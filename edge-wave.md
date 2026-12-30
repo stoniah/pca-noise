@@ -6,7 +6,7 @@
 
 The preceding proof transferred a Gaussian result between adjacent dimensions. Its relative estimate had a parity restriction. Here a direct calculation works at both parities, including square matrices. It also explains why the finite differences in the adjacent-size experiment were so small.
 
-The target has a clear precedent. [Bornemann, equation (4.9)](https://link.springer.com/article/10.1007/s00365-026-09741-y) formulated a self-consistent expansion hypothesis and suggested the Pfaffian route. This note gives a candidate proof of the **Laguerre case for the two combinations in his (4.6a)**, for comparable integer dimensions. The wave expansion used below is his theorem. The separate linear form hypothesis, the Gaussian orthogonal ensemble, arbitrary count generating functions and diverging aspect ratios are outside the claim.
+The target has a clear precedent. [Bornemann, equation (4.9)](https://link.springer.com/article/10.1007/s00365-026-09741-y) formulated a self-consistent expansion hypothesis and suggested the Pfaffian route. This note gives a candidate proof of the **Laguerre case for the two combinations in his (4.6a)**, for comparable integer dimensions. The wave expansion used below is his theorem. The [counting note](edge-count.md) treats the free generating parameter, and [the variation proof](edge-linear.md) addresses the separate linear form hypothesis through order two. The Gaussian orthogonal ensemble and diverging aspect ratios are outside the claim.
 
 ## 1. Statement
 
@@ -191,7 +191,7 @@ This is the Vandermonde square integral divided by its full value, the latter ob
 $$
 \frac{(1-2\tau)s^2 F_\delta'(s)+(\tau-3)F_\delta''(s)}5
 $$
-suggested by [Bornemann (6.2a)](https://arxiv.org/pdf/2403.07628#page=35) and the relations in his Section 4. The independent computation differentiates the determinants of $I-\delta H_s$, where $H_s(x,y)=\operatorname{Ai}(s+x+y)$ on the positive half-line, using [Ferrari and Spohn (16), (33)](https://arxiv.org/pdf/math-ph/0505012#page=4). The agreement at selected points is numerical. We have no proof here of that closed coefficient formula. The nonvanishing argument in Section 5 uses only the large-positive-$s$ trace.
+suggested by [Bornemann (6.2a)](https://arxiv.org/pdf/2403.07628#page=35) and the relations in his Section 4. The independent computation differentiates the determinants of $I-\delta H_s$, where $H_s(x,y)=\operatorname{Ai}(s+x+y)$ on the positive half-line, using [Ferrari and Spohn (16), (33)](https://arxiv.org/pdf/math-ph/0505012#page=4). The agreement at selected points is numerical. A [separate algebraic argument](edge-linear.md) gives this formula and the following coefficient. The nonvanishing argument in Section 5 uses only the large-positive-$s$ trace.
 
 ```text
 36 superpositions, maximum difference 4.5e-14

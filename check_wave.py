@@ -71,8 +71,8 @@ def derivative(p, alpha):
         assert lhs == rhs
 
 
-def direct(p, a, x, z):
-    # Square the zero-count and one-count combinations using ordered monomials.
+def direct(p, a, x, z, weights=None):
+    # Square count combinations using ordered monomials.
     # Work in the monomial basis independently of the Laguerre matrix A.
     d = p+a
     full = moments(d, 0, 1)
@@ -96,6 +96,25 @@ def direct(p, a, x, z):
         return det(matrix)
     normalizer = square(0, 0)
     p0 = square(1, 1)
+    if weights is not None:
+        # Recover *all* signed mass coefficients relative to the constant,
+        # independently of the reduction to even and odd counts.
+        values = [square(1-j*j, 1-j)/p0 for j in range(2*p+1)]
+        polynomial = [Q(0)]*(2*p+1)
+        basis = [Q(1)]
+        for i in range(2*p+1):
+            for j, b in enumerate(basis):
+                polynomial[j] += values[0]*b
+            values = [y-x for x, y in zip(values, values[1:])]
+            basis = [(u-i*v)/(i+1) for u, v in zip([Q(0)]+basis, basis+[Q(0)])]
+        mass = [Q(1)]
+        for i in range(1, p+1):
+            mass.append((polynomial[i]-sum(mass[j]*mass[i-j] for j in range(1, i)))/2)
+        for j in range(2*p+1):
+            assert polynomial[j] == sum(mass[i]*mass[j-i] for i in range(p+1) if 0 <= j-i <= p)
+        assert sum(mass)**2*p0 == normalizer
+        return tuple((sum(m*(1-u*u)**(j//2)*(1-u)**(j%2)
+                          for j, m in enumerate(mass))/sum(mass))**2 for u in weights)
     # Derivative in formal count weight at zero is obtained by a symmetric
     # difference in v since u has zero derivative and the determinant is quadratic.
     diff = (square(1, 0)-square(1, 2))/2
@@ -103,7 +122,7 @@ def direct(p, a, x, z):
     return p0/normalizer, (p0+diff)**2/(p0*normalizer)
 
 
-def reduced(p, a, x, z):
+def reduced(p, a, x, z, weights=(1, -1)):
     d = p+a
     psi = [laguerre(i, 2*a, a, d) for i in range(p)]
     t = [primitive(v) for v in psi]
@@ -117,10 +136,10 @@ def reduced(p, a, x, z):
     am = [multiply(row, m) for row in A]
     ch = matmul([c], h)[0]
     out = []
-    for sign in (1, -1):
-        block = total(total(eye(p), scale(matmul(A, h), -1)), scale(outer(c, m), -sign))
-        matrix = [row+[-val] for row, val in zip(block, am)]
-        matrix.append([v/2-sign*u for u, v in zip(ch, m)]+[1-sign*multiply(c, m)])
+    for wgt in weights:
+        block = total(total(eye(p), scale(matmul(A, h), -wgt**2)), scale(outer(c, m), -wgt))
+        matrix = [row+[-wgt**2*val] for row, val in zip(block, am)]
+        matrix.append([v/2-wgt*u for u, v in zip(ch, m)]+[1-wgt*multiply(c, m)])
         out.append(det(matrix))
     return tuple(out)
 
@@ -142,6 +161,13 @@ def exact():
             assert direct(p, a, x, z) == reduced(p, a, x, z)
             count += 2
     print(count, "exact determinant comparisons passed across both parities and signs")
+    weights = (Q(-1), Q(-2, 3), Q(0), Q(1, 4), Q(1))
+    count = 0
+    for p, a in product(range(2, 10), range(4)):
+        args = p, a, 3, Q(2, 9), weights
+        assert direct(*args) == reduced(*args)
+        count += len(weights)
+    print(count, "exact count comparisons from full polynomial recovery passed")
 
 
 if __name__ == "__main__":
