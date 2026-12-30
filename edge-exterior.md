@@ -131,7 +131,9 @@ $$
 $$
 also have weights at most $2j$, since the extra factors are series in $hx$ and nonnegative powers of $h$ by the explicit multiplier for $q$.
 
-**Kernel.** Pull the augmented skew data back by $\psi$, obtaining interior $\tilde D=\psi'(x)\psi'(y)D(\psi(x),\psi(y))$ before the factor $w^2$. All its positive-order corrections are still finite bivectors with the correct borders. To see this explicitly, for any formal polynomial-coefficient coordinate series starting at the identity, the $h$ derivative of its pullback of fixed data equals the density Lie derivative of the pulled data with velocity $\partial_h\psi/\psi'$. This follows from the chain rule. Each velocity coefficient is polynomial in $x$, so (2) and the vector rule for $\delta_r$ prove preservation inductively, also on each individual original coefficient.
+**Kernel.** The [Lean proof for the density flow](exterior-pullback.md) derives (7) and its divisibility from [the original mixed identity](wave-symbol.md#1-what-must-be-proved). The analytic chain rule and the profile identification in this argument remain hand steps.
+
+Pull the augmented skew data back by $\psi$, obtaining interior $\tilde D=\psi'(x)\psi'(y)D(\psi(x),\psi(y))$ before the factor $w^2$. All its positive-order corrections are still finite bivectors with the correct borders. To see this explicitly, for any formal polynomial-coefficient coordinate series starting at the identity, the $h$ derivative of its pullback of fixed data equals the density Lie derivative of the pulled data with velocity $\partial_h\psi/\psi'$. This follows from the chain rule. Each velocity coefficient is polynomial in $x$, so (2) and the vector rule for $\delta_r$ prove preservation inductively, also on each individual original coefficient.
 
 To bound their weights use the simultaneous derivative in the original coordinates, pulled back to the new ones. Write $\mathcal L_X$ for the two-variable density derivative with velocity $X$. Then
 $$

@@ -6,7 +6,7 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Lean proofs for the soft-edge count](formalization.md) cover the alternating product, selected-rank signs, corrected finite count reconstruction and the pair interaction. The [stable representation proof](contour-stability.md) constructs one polynomial in power sums from separate symmetric polynomials satisfying a common degree bound and stability under inserting zero. For degree at most $2l$ Lean reduces cancellation and dilation to tests on at most $2l$ nodes, then carries the [odd-power reduction](contour-cancellation.md) to the derivative bound given the empty value. The [formal contour reduction](contour-descent.md) gives the derivative bound $2j$ and classifies the highest terms for arbitrary input words satisfying the stated weight conditions. Its application assumes the contour recurrence. The all-orders estimates remain under review.
 
-The [Lean proofs for the transformed Airy profiles](exterior-profile.md) construct the variation of the base kernel and prove the $2j$ weight bound for corrections satisfying the pulled kernel equation. At each order Lean gives a finite test for solvability. A counterexample shows that the degree and normalization conditions alone are insufficient. Proving those tests for the actual Wishart profiles at all orders remains open in Lean.
+The [Lean proofs for the transformed Airy profiles](exterior-profile.md) construct the variation of the base kernel and prove the $2j$ weight bound for corrections satisfying the pulled kernel equation. At each order Lean gives a finite test for solvability. A counterexample shows that the degree and normalization conditions alone are insufficient. The [formal density pullback](exterior-pullback.md) now proves every test from the original mixed identity for every coordinate $x\varphi(hx)$ with $\varphi(0)=1$. Applying this result to Wishart still requires the wave identity and the link from the formal flow to the transformed profiles.
 
 ## What survives sign flips and permutations?
 
@@ -228,6 +228,8 @@ Use Lean 4.19.0 and Lake from `lean-toolchain`. The cache command downloads the 
 | [check_pulled.py](check_pulled.py) | Solve the turning-point equation and test the transformed profiles, divisibility, border and weights through order seven at nine rational shapes. |
 | [Profile.lean](Bornemann/Profile.lean) | Existence, uniqueness and extreme coefficients in the transformed scalar recurrence. |
 | [Base.lean](Bornemann/Base.lean) | Construct the base variation and identify its highest-weight coefficients. |
+| [check_transport.py](check_transport.py) | Compare density flow with Taylor substitution and independent division through order six, including three controls. |
+| [Mixed.lean](Bornemann/Mixed.lean) | Prove all transformed division tests from the original mixed identity, with separate bounds for the weight and normalization for the border. |
 | [Compatibility.lean](Bornemann/Compatibility.lean) | Exact divisibility criterion and conditional skew kernel theorem, including its border. |
 | [Bornemann/Ordered.lean](Bornemann/Ordered.lean) | Alternating product, signed-subset expansion and inversion sign for every finite subset. |
 | [Bornemann/Count.lean](Bornemann/Count.lean) | Exact reconstruction of the ordinary count polynomial and the error for any numerator. |
