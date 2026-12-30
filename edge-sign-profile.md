@@ -2,6 +2,8 @@
 
 **Candidate hand proof · 30 December 2026**
 
+**Later audit.** The [best translation and affine fit](edge-sign-affine.md) use the exact finite correlation CDF. They retain the order $hX$ term in (17) below and give a separate proof for the high-degree sign projections. Sharpness for the limiting density substitution in (2) remains open.
+
 [Sign-flip shifts](edge-triangle.md) · [Normalization](edge-normalization.md) · [Independent Gaussian bound](edge-contraction.md) · [Exact tests](check_sign_profile.py) · [Numerical audit](sign_profile_test.py)
 
 The [earlier Gaussian substitution](edge-global.md#1-statements) had an error larger than the second random shift. This audit asks whether a **single, explicit density** can describe both shifts to an error smaller than the second one. The key step is to eliminate the distant eigenvalues first and retain the whole cluster at the edge. For the remaining eigenvalue perturbation only a first inverse gap is needed.

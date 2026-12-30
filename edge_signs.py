@@ -153,3 +153,17 @@ def fixed_affine(x):
     """
     change, displacement = _fixed_terms(x)
     return np.maximum(0.5, 1-change), displacement
+
+
+def correlation_affine(x):
+    """Slope and displacement for unit columns, in standardized edge units.
+
+    Use F(slope*y - displacement) with the exact fresh correlation CDF.
+    Reuses the two correlation_terms, with no optimization of either parameter.
+    See edge-sign-affine.md for assumptions and finite-size limitations.
+    """
+    first, second = correlation_terms(x)
+    n, p = np.shape(x)[-2:]
+    b, h = edge(n, p)
+    change = first * (h*(2*b-1-p/n)/(2*b*sqrt(p/n)))
+    return np.maximum(0.5, 1-change), first+second
