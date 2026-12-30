@@ -52,7 +52,7 @@ $$
 \mathbb E(\widehat\theta-\theta)^2=O(r^{-1/3}).
 $$
 
-The implied constant can depend on $a,b,M,C_0$. This bound suffices for the [power theorem](power.md). The minimax rate in this shifted experiment is open here. The faster result for the [unshifted experiment](overlap.md) uses a different fit.
+The implied constant can depend on $a,b,M,C_0$. This bound suffices for the [power theorem](power.md). The [identity projection problem](shifted.md) now has matching minimax bounds with an energy-adaptive estimator. The minimax rate under shifts for general projections remains open. The faster result for the [unshifted experiment](overlap.md) uses a different fit.
 
 ### Proof of the bias bound
 

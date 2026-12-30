@@ -38,7 +38,7 @@ $$
 
 Otherwise use [the Gaussian-smoothed sign comparison](smoothing.md) on the observed products with standard deviation $\sigma=(b/4)\log(n+1)$ in raw sum units, at level $\alpha$. The constants 3 and $1/4$ are choices for the example. Any fixed positive replacements work in the proof. A normal comparison of $|S+\sigma G|$ with $z\sqrt{\sum_i X_i^2Y_i^2+\sigma^2}$ works as well by the same linearized observation argument.
 
-These results delimit the attainable **order of size error for vanishing power loss**. They do not determine the sharp joint tradeoff for every positive loss. They also do not rule out conservative tests with vanishing power loss and zero positive excess size.
+These results delimit the attainable **order of size error for vanishing power loss**. A [subsequent proof](tradeoff.md) matches the joint tradeoff when the allowed absolute size error is between orders $1/n$ and $n^{-2/3}$ and gives a different result with constant column variances. These results do not rule out conservative tests with vanishing power loss and zero positive excess size.
 
 ## 2. Lower bound by changing how often two noise spikes coincide
 

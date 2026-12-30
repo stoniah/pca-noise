@@ -8,7 +8,11 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 For two independent raw columns with centered entries, the worst excess rejection probability of exhaustive sign flips is of order $1/\sqrt n$ under the stated moment bounds. [Three asymmetric rows](smoothing.md) suffice. Adding a small independent Gaussian to each inner product before ranking absolute values reduces the absolute error to $O(1/n)$. The proof gives a sharp threshold for the noise scale.
 
-There is a [cost to detecting highly localized factors](screening.md). Under fourth-moment constraints, no test with absolute calibration error $O(1/n)$ at every null can attain all the fixed-strength power benchmarks. An extra check for large entries and products recovers the power guarantee with an arbitrarily slowly diverging multiple of $1/n$ in size error. [Two-column code](smooth.py)
+There is a [cost to detecting highly localized factors](screening.md). With arbitrary variance profiles under fourth-moment constraints, no test with absolute calibration error $O(1/n)$ at every null can attain all the fixed-strength power benchmarks. An extra check for large entries and products recovers the power guarantee with an arbitrarily slowly diverging multiple of $1/n$ in size error. [Two-column code](smooth.py)
+
+The [quantitative tradeoff](tradeoff.md) gives matching rates. Allowing order $n^{-2/3}$ in absolute size error gives optimal worst-case power loss of order $n^{-1/3}$. If each column's variance is constant across rows, even when unknown, a different rule achieves $O(1/n)$ in size error and $O(1/\sqrt n)$ in power loss. This assumption matters. Misapplying the constant-variance test to alternating variances gave 8.09% false positives at nominal 5% in [16,000 simulations](simulate_tradeoff.py).
+
+The [variance estimation proof](shifted.md) gives matching minimax rates for recovering the noise-only variance of the inner product per row from two raw columns with unknown mean vectors. A [sorted estimator](tradeoff.py) attains them without knowing the total signal energy. The lower bound constructs two mixtures with identical data distributions before the energy restriction, even with identical mean vectors in the two columns.
 
 ## Detecting a shared factor
 
@@ -107,11 +111,14 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_design.py](check_design.py) | 494 rational pair-frame witnesses, Gaussian trace identities by exact quadrature and the median constant by integration. |
 | [check_lattice.py](check_lattice.py) | Exact sign-flip tail counts for three asymmetric rows, with independent enumeration for sizes 5 through 10. |
 | [check_screen.py](check_screen.py) | Rational checks of the spike-mixture derivative identity underlying the power lower bound. |
+| [check_shifted.py](check_shifted.py) | Exact three-point mixture matching and the resulting separation of noise targets for 48 parameter choices. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
 
 With NumPy and SciPy run `python3 -B adapt_three.py` for the adaptation search and its independent simulation, or `python3 -B simulate_design.py` for the projection checks, random frames and unbalanced factor experiment.
 
 For the [Gaussian jitter check](check_jitter.py) and [independent calibration study](simulate_smooth.py), run the corresponding Python scripts with NumPy and SciPy.
+
+The [tradeoff experiment](simulate_tradeoff.py) needs NumPy. Its numerical estimator checks can be run separately with `python3 -B -c "from check_shifted import fit_check; fit_check()"`.
 
 **Research status.** Developed with OpenAI Codex. The results are drafts. The general theorems have hand proofs. Lean verification covers selected discrete results only. The literature search is provisional and the work has not received independent peer review. These results concern first-component decisions and detection of a shared factor. They give no guarantee for arbitrary centering, later components, or deterministic parallel analysis.
