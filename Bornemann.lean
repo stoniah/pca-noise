@@ -7,3 +7,5 @@ import Bornemann.Coefficient
 import Bornemann.Single
 import Bornemann.Cancellation
 import Bornemann.Insertion
+import Bornemann.Stability
+import Bornemann.PairGrid

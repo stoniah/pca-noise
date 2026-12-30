@@ -28,11 +28,11 @@ def Dilates (p : MvPolynomial ℕ K) (l : ℕ) : Prop :=
     (∀ t : K, Polynomial.eval t f = eval (moments (xs.map (t * ·))) p) ∧
     ∀ n : ℕ, f.coeff n ≠ 0 → ∃ b : ℕ, n + 3*b = 2*l
 
-private def radial (p : MvPolynomial ℕ K) (xs : List K) : Polynomial K :=
+def radial (p : MvPolynomial ℕ K) (xs : List K) : Polynomial K :=
   ∑ m ∈ p.support, Polynomial.monomial (degreeOf m)
     (coeff m p * ∏ i ∈ m.support, moments xs i ^ m i)
 
-private theorem radial_eval (p : MvPolynomial ℕ K) (xs : List K) (t : K) :
+theorem radial_eval (p : MvPolynomial ℕ K) (xs : List K) (t : K) :
     Polynomial.eval t (radial p xs) = eval (moments (xs.map (t * ·))) p := by
   have he (i : ℕ) : moments (xs.map (t * ·)) i = t^(i+1) * moments xs i := by
     simp only [moments_apply, List.map_map, Function.comp_def, mul_pow, List.sum_map_mul_left]
@@ -42,10 +42,10 @@ private theorem radial_eval (p : MvPolynomial ℕ K) (xs : List K) (t : K) :
     ← pow_mul, Finset.prod_pow_eq_pow_sum, degreeOf, Finsupp.sum]
   ring
 
-private def slice (p : MvPolynomial ℕ K) (n : ℕ) : MvPolynomial ℕ K :=
+def slice (p : MvPolynomial ℕ K) (n : ℕ) : MvPolynomial ℕ K :=
   ∑ m ∈ p.support.filter (fun m => degreeOf m = n), monomial m (coeff m p)
 
-private theorem slice_eval (p : MvPolynomial ℕ K) (xs : List K) (n : ℕ) :
+theorem slice_eval (p : MvPolynomial ℕ K) (xs : List K) (n : ℕ) :
     eval (moments xs) (slice p n) = (radial p xs).coeff n := by
   rw [slice, map_sum, radial, Polynomial.finset_sum_coeff, Finset.sum_filter]
   simp only [Polynomial.coeff_monomial, eval_monomial, Finsupp.prod]

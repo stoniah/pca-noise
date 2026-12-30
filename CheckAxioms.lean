@@ -69,3 +69,16 @@ run_cmd do
 #print axioms Bornemann.Cancellation.insertion_bound
 #print axioms Bornemann.Cancellation.insertion_sum
 #print axioms Bornemann.Cancellation.insertion_operator
+#print axioms Bornemann.Cancellation.eval_realize
+#print axioms Bornemann.Cancellation.finite_realization
+#print axioms Bornemann.Cancellation.cut_realize
+#print axioms Bornemann.Cancellation.realize_cut_degree
+#print axioms Bornemann.Cancellation.hyperplanes
+#print axioms Bornemann.Cancellation.determined
+#print axioms Bornemann.Cancellation.stable_representation
+#print axioms Bornemann.Cancellation.stable_weight
+#print axioms Bornemann.Cancellation.compatible_defect
+#print axioms Bornemann.Cancellation.pair_grid_iff
+#print axioms Bornemann.Cancellation.dilation_grid_iff
+#print axioms Bornemann.Cancellation.grid_insertion
+#print axioms Bornemann.Cancellation.grid_derivative

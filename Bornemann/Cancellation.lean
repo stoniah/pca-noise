@@ -18,7 +18,7 @@ variable {K : Type*} [Field K]
 abbrev Point (K : Type*) := ℕ → K
 
 /-- Translation with arbitrary multiplicity a. -/
-def line (x v : Point K) (a : K) : Point K := fun i => x i + a * v i
+def line {ι : Type*} (x v : ι → K) (a : K) : ι → K := fun i => x i + a * v i
 
 /-- Power sums of one node, with a fixed coordinate multiplier. -/
 def curve (d : Point K) (t : K) : Point K := fun i => d i * t^(i+1)
@@ -104,12 +104,12 @@ private theorem reach {S : Point K → Prop} (d x y : Point K) (hx : S x)
     · intro j hj
       simp [line, hvz j hj, hzz j hj]
 
-private def restrictLine (p : MvPolynomial ℕ K) (x v : Point K) : Polynomial K :=
+def restrictLine {ι : Type*} (p : MvPolynomial ι K) (x v : ι → K) : Polynomial K :=
   eval₂Hom Polynomial.C (fun i =>
     Polynomial.C (x i) + Polynomial.X * Polynomial.C (v i)) p
 
 omit [CharZero K] in
-private theorem line_eval (p : MvPolynomial ℕ K) (x v : Point K) (t : K) :
+theorem line_eval {ι : Type*} (p : MvPolynomial ι K) (x v : ι → K) (t : K) :
     Polynomial.eval t (restrictLine p x v) = eval (line x v t) p := by
   unfold restrictLine
   induction p using MvPolynomial.induction_on with
@@ -121,7 +121,7 @@ private theorem line_eval (p : MvPolynomial ℕ K) (x v : Point K) (t : K) :
     exact Or.inl (mul_comm _ _)
 
 omit [CharZero K] in
-private theorem line_degree (p : MvPolynomial ℕ K) (x v : Point K) :
+theorem line_degree {ι : Type*} (p : MvPolynomial ι K) (x v : ι → K) :
     (restrictLine p x v).natDegree ≤ p.totalDegree := by
   unfold restrictLine
   conv_lhs => rw [as_sum p, map_sum]

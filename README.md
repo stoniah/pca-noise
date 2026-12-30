@@ -4,7 +4,7 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 [Main proof](theory.md) · [Small sign biases](bias.md) · [Calculator](bounds.py) · [Research directions](RESEARCH.md) · [Dated log and prior work](research/log/)
 
-[Lean proofs for the soft-edge count](formalization.md) cover the alternating product, selected-rank signs, corrected finite count reconstruction and the pair interaction. A [finite cancellation criterion](contour-cancellation.md) proves when a stable polynomial in power sums uses only odd powers. Lean carries its monomials through to the derivative bound under explicit dilation and empty-list assumptions. The [formal contour reduction](contour-descent.md) gives the derivative bound $2j$ and classifies the highest terms for arbitrary input words satisfying the stated weight conditions. Its application assumes the contour recurrence. The all-orders estimates remain under review.
+[Lean proofs for the soft-edge count](formalization.md) cover the alternating product, selected-rank signs, corrected finite count reconstruction and the pair interaction. The [stable representation proof](contour-stability.md) constructs one polynomial in power sums from separate symmetric polynomials satisfying a common degree bound and stability under inserting zero. For degree at most $2l$ Lean reduces cancellation and dilation to tests on at most $2l$ nodes, then carries the [odd-power reduction](contour-cancellation.md) to the derivative bound given the empty value. The [formal contour reduction](contour-descent.md) gives the derivative bound $2j$ and classifies the highest terms for arbitrary input words satisfying the stated weight conditions. Its application assumes the contour recurrence. The all-orders estimates remain under review.
 
 ## What survives sign flips and permutations?
 
@@ -212,6 +212,9 @@ Use Lean 4.19.0 and Lake from `lean-toolchain`. The cache command downloads the 
 | [Bornemann/Ordered.lean](Bornemann/Ordered.lean) | Alternating product, signed-subset expansion and inversion sign for every finite subset. |
 | [Bornemann/Count.lean](Bornemann/Count.lean) | Exact reconstruction of the ordinary count polynomial and the error for any numerator. |
 | [Bornemann/Interaction.lean](Bornemann/Interaction.lean) | Pair interaction and diagonal cancellation for every positive odd exponent in the contour calculation. |
+| [Stability.lean](Bornemann/Stability.lean) | Construct a single polynomial in power sums at every size and bound its weight. |
+| [PairGrid.lean](Bornemann/PairGrid.lean) | Transfer two finite tests on nodes to the conditional contour derivative bound. |
+| [check_stability.py](check_stability.py) | Check the ranks of the grids in the monomial symmetric basis through degree six. |
 | [CheckAxioms.lean](CheckAxioms.lean) | Transitive axiom audit of all imported project proof modules. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |

@@ -4,7 +4,7 @@
 
 [Contour argument](edge-contour.md#4-why-only-odd-power-sums-remain) · [Proof map and build](formalization.md) · [Cancellation](Bornemann/Cancellation.lean) · [Insertions](Bornemann/Insertion.lean) · [Exact tests](check_cancellation.py)
 
-A polynomial in power sums loses all dependence on the even powers if inserting two opposite nodes never changes its value. Lean now checks this step after (8), including a finite criterion, and carries the resulting monomials through the [contour recurrence](contour-descent.md). The starting assumption is **one polynomial valid for every list size**. Establishing that assumption and cancellation for the specific Pfaffian ratio is still separate work.
+A polynomial in power sums loses all dependence on the even powers if inserting two opposite nodes never changes its value. Lean now checks this step after (8), including a finite criterion, and carries the resulting monomials through the [contour recurrence](contour-descent.md). The starting assumption is **one polynomial valid for every list size**. The [new Lean proof](contour-stability.md) derives that assumption from bounded degree, symmetry and zero stability at every size. These inputs and cancellation for the specific Pfaffian still require proof in Lean.
 
 ## 1. A finite cancellation test
 
