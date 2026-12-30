@@ -4,6 +4,8 @@
 
 [Two shifts](edge-triangle.md) · [Density comparison](edge-sign-profile.md) · [Calculator](edge_signs.py) · [Exact tests](check_sign_affine.py) · [Numerical audit](sign_affine_test.py)
 
+**Later audit.** The [next random term](edge-sign-audit.md) has a proposed sharp order $n^{-11/6}$ using exact linear coefficients and finite Wishart curvature. For the explicit affine argument after a deterministic correction the upper bound still loses an arbitrarily small power. A [different signed derivative proof](edge-moving-score.md) compares directly to the finite Gaussian slope.
+
 The third correction changes the **scale** of the edge. Once that scale is fitted, the next discrepancy is deterministic to first order. Its coefficient is forced by the fact that averaging the conditional CDF must recover the original distribution. Even an affine fit chosen after observing the entire conditional CDF cannot remove this discrepancy, since the limiting law is non-Gaussian.
 
 ## 1. Statement

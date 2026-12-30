@@ -167,3 +167,38 @@ def correlation_affine(x):
     b, h = edge(n, p)
     change = first * (h*(2*b-1-p/n)/(2*b*sqrt(p/n)))
     return np.maximum(0.5, 1-change), first+second
+
+
+def correlation_fourth(x):
+    """Star and path terms at order n^(-11/6), in standardized edge units.
+
+    Multiply the sum by minus the TW1 density after using exact deterministic
+    pair and triangle coefficients and the centered square in edge-sign-audit.md.
+    The path calculation forms the p by p Gram matrix of centered squares.
+    """
+    x = np.asarray(x, dtype=float)
+    if x.ndim < 2 or not np.isfinite(x).all():
+        raise ValueError("use finite matrices")
+    n, p = x.shape[-2:]
+    if min(n, p) < 4:
+        raise ValueError("use at least four rows and columns")
+    scale = np.max(np.abs(x), axis=-2, keepdims=True)
+    if np.any(scale == 0):
+        raise ValueError("zero column")
+    cells = (x/scale)**2
+    cells = cells/cells.sum(axis=-2, keepdims=True)-1/n
+    one = cells.sum(-1)
+    two = (cells*cells).sum(-1)
+    three = (cells**3).sum(-1)
+    four = (cells**4).sum(-1)
+    triples = (one**3-3*one*two+2*three).sum(-1)
+    star = (one**4-6*one**2*two+3*two**2+8*one*three-6*four).sum(-1)
+    gram = cells.swapaxes(-2, -1) @ cells
+    i = np.arange(p)
+    gram[..., i, i] = 0
+    sums = gram.sum(-1)
+    paths = (sums**2).sum(-1)-(gram*gram).sum((-2, -1))
+    paths -= 2*(p-2)*sums.sum(-1)/(n*(n+2)) + 4*triples/(n+4)
+    b, h = edge(n, p)
+    factor = b/(n*h*(p/n)**2.5)
+    return factor*star, factor*2*paths

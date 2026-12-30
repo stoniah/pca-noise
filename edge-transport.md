@@ -4,6 +4,8 @@
 
 [Permutation consequence](permutation-curvature.md) · [Trace identities](trace-generator.md) · [Earlier interval estimate](edge-pairs.md) · [Checks](check_curvature.py)
 
+A [later comparison for the quadratic score](edge-moving-score.md) centers the velocity window on the observed largest root. It tests the resulting divergence directly against the spherical gradient and gives a quantitative bound relative to the finite Wishart slope.
+
 The issue here is one more order of cancellation. A centered trace has a CDF pairing of order $n^{-1/3}$ at the normalized largest root. To analyze the square of that trace, one needs the **local signed mass** of the trace to relative precision on this same shrinking scale. An asymptotic CDF statement cannot simply be differentiated.
 
 ## 1. Statement
