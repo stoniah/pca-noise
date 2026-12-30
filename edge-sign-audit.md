@@ -4,6 +4,8 @@
 
 [Affine fit](edge-sign-affine.md) · [Local derivative proof](edge-moving-score.md) · [Calculator](edge_signs.py) · [Exact tests](check_sign_audit.py) · [Conditional and numerical checks](sign_audit_test.py)
 
+**Later comparison.** The [variance-profile edge](edge-profile-prior.md#5-the-star-and-path-comparison) predicts both fourth-order shapes in projection. A separate single-column fluctuation obstructs translating the fresh distribution by this centered profile edge.
+
 The [affine calculation](edge-sign-affine.md) predicts an order $n^{-5/3}$ error with a **deterministic** leading term. A mean check cannot tell whether we missed a random term of that same size. This audit resolves the next random contribution after calibrating two linear coefficients. It comes from two different polynomials of the observed squares. At small sizes **both measured coefficients can have the opposite sign** from their limits.
 
 ## 1. Statement
