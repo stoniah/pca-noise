@@ -49,7 +49,7 @@ $$
 \sup_{\delta\le u\le1-\delta}|q^*(u)-q(u)-hD|=o_{\mathbb P}(n^{-4}).
 \tag{3}
 $$
-The fresh reference in (2) is exact in finite dimensions. This is a fluctuation due to conditioning on the column orbits, with no bound here on the error of using Tracy–Widom in place of $F$. No Monte Carlo randomizations are included. The rate assumes equal lengths. The most direct use of (1) is to characterize a very small effect. See Section 5 before considering it as a numerical correction.
+The fresh reference in (2) is exact in finite dimensions. This is a fluctuation due to conditioning on the column orbits, with no bound here on the error of using Tracy–Widom in place of $F$. No Monte Carlo randomizations are included. The rate assumes equal lengths. The most direct use of (1) is to characterize a very small effect. See Section 5 before considering it as a numerical correction. The [next-order calculation](permutation-curvature.md) sharpens the second line of (2) to exact order $n^{-11/3}$ and gives a lower bound for every translation.
 
 ## 2. A sharp bound for spectral statistics
 

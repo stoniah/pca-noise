@@ -37,6 +37,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_edge_permutation.py
 "$python_bin" -B check_reflection.py
 "$python_bin" -B check_sixth.py
+"$python_bin" -B check_curvature.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do
