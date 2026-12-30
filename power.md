@@ -211,7 +211,7 @@ $$
 
 At fixed $k>0$ this increases strictly for $\delta\ge k$. Thus the intercept and derivatives recover $\delta$ and then $s$. This contradicts equal boundaries for distinct targets. $\square$
 
-This rules out exact simultaneous optimality. It leaves open how small the loss can be over a range of targets. For example, targeting $s=2$ is maximin when all that is guaranteed is at least two active columns. Extra active columns can increase its power even though their own envelope is higher.
+This rules out exact simultaneous optimality. The [adaptation note](adaptation.md) now characterizes the smallest possible maximum shortfall across these limiting power curves. For example, targeting $s=2$ is maximin when all that is guaranteed is at least two active columns. Extra active columns can increase its power even though their own envelope is higher.
 
 ## 7. Reproduction and limits
 

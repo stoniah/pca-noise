@@ -10,6 +10,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_overlap.py
 "$python_bin" -B check_profile.py
 "$python_bin" -B check_factor.py
+"$python_bin" -B check_adaptation.py
 lean --version
 for proof in RankBound.lean Witness.lean
 do

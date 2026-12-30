@@ -6,6 +6,10 @@ Research notes on random matrices, component selection and parallel analysis. Th
 
 ## Detecting a shared factor
 
+When both the strength and number of active columns are unknown, how much power must one give up? The [adaptation proof](adaptation.md) gives an optimal finite mixture for the limiting power curves. With three columns and 5% size the [numerical search](adapt_three.py) estimates the largest loss at **2.80 percentage points** for a two-target mixture, **5.13** for the leading eigenvalue of the standardized off-diagonals and **6.99** for their sum of squares. These are numerical estimates. The finite-support theorem holds for any fixed number of columns above two.
+
+Allowing the weakest loading to vanish as rank grows changes the question. A [two-column counterexample](imbalance.md) shows that a test can attain every fixed-target optimum yet fail to do so uniformly. A [sufficient design condition](uniform.md) restores the uniform guarantee, including for within-pair demeaning.
+
 How strong must a factor be after fitting nuisance effects? For a fixed number of columns and unknown, possibly unequal noise variances, the [power theorem](power.md) derives the best limiting worst-case detection probability. With at least two active columns, the critical loading scale is the **fourth root of residual rank** for a unit-length factor direction. A single active column can be indistinguishable from a change of noise variance.
 
 The [test](factor.py) averages likelihood ratios over subsets of columns and loading signs. It uses a [capped noise estimate](cap.md) to keep a concentrated factor from distorting calibration. In one two-column Gaussian example at nominal 5%, the usual variance fit gives **3.83%** limiting power and the capped fit gives **17.01%**. Ordinary exhaustive flips have 5% power even if this one-row signal becomes arbitrarily large.
@@ -91,7 +95,10 @@ The second command requires Lean 4.19.0, pinned in `lean-toolchain`. No Mathlib 
 | [check_overlap.py](check_overlap.py) | Exact frame and mixture identities, asymmetric residual moments, and numerical integration for the paired example. |
 | [check_profile.py](check_profile.py) | Exact cut and variance inequalities on 98,288 pairs of profiles, plus a reversal and an exact cancellation. |
 | [check_factor.py](check_factor.py) | Signed subset moments, shift averaging, boundary comparison and derivative identities on 21 choices of column count and subset size. |
+| [check_adaptation.py](check_adaptation.py) | Exact sign-frame algebra, numerical integration of a posterior likelihood, and the two-column uniform loss bound. |
 | [RankBound.lean](RankBound.lean) | Prefix and weighted-sum inequalities underlying the two tail bounds. |
 | [Witness.lean](Witness.lean) | Signs of integer minors at both cutoffs for the 64 switched representatives of the example. |
+
+Run `python3 -B adapt_three.py` with NumPy and SciPy to reproduce the adaptation search and its independent simulation.
 
 **Research status.** Developed with OpenAI Codex. The results are drafts. The general theorems have hand proofs. Lean verification covers selected discrete results only. The literature search is provisional and the work has not received independent peer review. These results concern first-component decisions and detection of a shared factor. They give no guarantee for arbitrary centering, later components, or deterministic parallel analysis.
