@@ -48,6 +48,8 @@ Even the [best translation](permutation-curvature.md) of the exact fresh-directi
 
 Keeping the **exact fourth-pair coefficient** gives a sharp worst-case residual of $n^{-5}$ for spectral CDFs in these models. A sixth-degree pair and a triple of fourth moments are both needed at that order. [Proof and trace witnesses](permutation-residual.md) · [Independent reflection proof of the projection](orbit-reflection.md) · [Checks](check_reflection.py)
 
+After removing both of those terms exactly, a [second proof and audit](permutation-audit.md) gives a candidate sharp order $n^{-6}$ over spectral CDFs. The seventh trace witnesses this error. The audit also asks how many common output directions are necessary. Two distinct eighth-degree contributions can share a coefficient to leading order, but the ninth trace disproves exact proportionality. [Rational checks](check_permutation_audit.py)
+
 At the largest eigenvalue both terms have order $n^{-16/3}$. Their combination is a [sixth trace with its fourth-pair contribution removed](edge-sixth.md). This rate requires exact subtraction of the leading pair. A direct simulation on over a million $16\times8$ matrices confirmed that the asymptotic fourth-pair correction predicts the wrong sign for the mean at that size. [Trace projection proof](trace-generator.md) · [Calculator](sixth_score.py) · [Numerical checks](check_sixth.py)
 
 For sign flips, subtracting the contribution of the overlaps of squared columns reduces the worst-case error for the whole CDF to order $1/n$. A [sharp variance calculation](orbit-sharp.md) separates the remaining two-column effect from interactions of three or more quadratic factors. The [uniform proof](orbit-cdf.md) also gives sharp residual orders for both permutation procedures.

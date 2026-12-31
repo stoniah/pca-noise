@@ -43,6 +43,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_edge_triangle.py
 "$python_bin" -B check_edge_permutation.py
 "$python_bin" -B check_reflection.py
+"$python_bin" -B check_permutation_audit.py
 "$python_bin" -B check_sixth.py
 "$python_bin" -B check_curvature.py
 "$python_bin" -B check_normalization.py

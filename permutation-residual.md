@@ -6,6 +6,8 @@
 
 For spectral statistics of equally weighted spherical columns, keeping the **exact** coefficient of the fourth harmonic pair leaves a residual of sharp worst-case order $n^{-5}$ in the whole permutation CDF. Two interactions suffice to capture this residual to smaller order. The sixth trace gives a lower bound. This statement does not require a spectral edge limit.
 
+**Follow-up, 31 December.** An [independent audit](permutation-audit.md) recovers the leading order and sharpens the bound on $H$ below to a candidate sharp worst-case order $n^{-6}$. It also checks how many common output directions are needed at smaller scales. The original estimates are retained here for comparison.
+
 ## 1. Statement
 
 Use the [two permutation models](edge-permutation.md#1-models-score-and-statement). The columns are independent uniform on the sphere of dimension $n-1$, either in the centered subspace of $\mathbb R^{n+1}$ with independent column permutations, or in $\mathbb R^n$ with independent signed permutations within columns. The ratio $p/n$ stays in a compact subset of $(0,\infty)$. Write $P$ for exhaustive orbit averaging, $C=U^\top U$, and $\mathcal E$ for conditional expectation given the spectrum. For a real square-integrable spectral function $f$ define
