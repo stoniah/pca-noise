@@ -238,7 +238,7 @@ $$
 $$
 For signs $(a,d_g)=(5/6,2\sqrt2\,b_g/(\sigma_g\sqrt g))$. For both permutation models $(a,d_g)=(10/3,24\sqrt2\,b_g/(\sigma_g g^{3/2}))$. Indeed the first coefficient uses $s_n=2g+O(n^{-1})$. The second uses $\sqrt{24}\sqrt3\cdot8/2=24\sqrt2$ and $D_4=n^4(1+O(n^{-1}))/24$. Both rescaled harmonic errors are $O(n^{-1/6})$.
 
-The $o(1)$ limit in (1) now recovers the conjectured maximal correlation constants by taking the norm of the rank-one map. No rate follows here for replacing $g$ by $\gamma$ or $B_n$ by $q_n$. The proof revisits the trace regression and its application. A separate audit of the full harmonic estimates, particularly the high-degree permutation tail, remains worthwhile.
+The $o(1)$ limit in (1) now recovers the conjectured maximal correlation constants by taking the norm of the rank-one map. No rate follows here for replacing $g$ by $\gamma$ or $B_n$ by $q_n$. The proof revisits the trace regression and its application. The [separate permutation audit](permutation-tail.md) bounds the operator norm above total degree twelve by $O(n^{-4})$. The low-degree spectral estimates require separate control.
 
 ## 7. Precedents and scope of the comparison
 

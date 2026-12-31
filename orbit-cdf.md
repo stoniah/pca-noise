@@ -28,6 +28,8 @@ The supremum of the sum before multiplication by $\sqrt r$ has bounded fourth mo
 | Column-even centered permutations | $n^{-3}$ | 12 |
 | Signed permutations | $n^{-3}$ | 12 |
 
+For the last two rows, subtracting **all** terms through total degree twelve gives a further [sharp uniform order](permutation-tail.md#6-the-whole-cdf-after-total-degree-twelve) of $n^{-4}$.
+
 **Ties.** Work first on the probability scale. Add an independent uniform mark $W$ and put $Y=F(T-)+W(F(T)-F(T-))$. This is uniform on $[0,1]$. Use the functions $f_t=\Pr_W(Y\le t\mid X)$, which are nested and have expectations $t$. For each $x$, $f_{F(x)}=1_{\{T\le x\}}$ almost surely. We may transfer bounds back using countably many rational $x$ and right continuity, also for the averaged functions. The coefficient vector defined with $f_t$ is continuous since
 $$
 \|a(t)-a(u)\|_{\ell^2}^2\le\|f_t-f_u\|_2^2\le |t-u|.

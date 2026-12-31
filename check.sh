@@ -47,6 +47,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_edge_permutation.py
 "$python_bin" -B check_reflection.py
 "$python_bin" -B check_permutation_audit.py
+"$python_bin" -B check_permutation_tail.py
 "$python_bin" -B check_matrix_binomial.py
 "$python_bin" -B check_sixth.py
 "$python_bin" -B check_curvature.py

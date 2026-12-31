@@ -145,6 +145,8 @@ This bounds each summand by $O_k(n^{-\lceil k/2\rceil})$. Taking $k=5$ proves (3
 
 ### Permutation rules
 
+For the two rules with $L=12$ an [independent calculation](permutation-tail.md) strengthens (3) to the exact squared multiplier $a_8/h_8(d)$ for $d\ge128$. The argument below suffices for (3).
+
 A degree $l>L$ suffices by (1). For $l\ge12$ the product estimate of Section 2 at $l=12,b=4$ gives $O(n^{-9})$. The remaining fixed degrees above $L$ have fraction $O(n^{-l})$. A full invariant block has even total degree by common reflection $-I$. For blocks with all degrees at most $L$, keep just enough positive-degree projections for the sum $q$ of retained degrees to reach at least $L+2$. Thus $L+2\le q\le 2L+1$. There are boundedly many retained slots and each projection has bounded rank by Section 2.
 
 Expand the projections into rank-one summands. For one such product, use a unit vector $w_i$ of degree $l_i$ in each retained slot. As in Section 3 the norm of its common-rotation average is at most
