@@ -12,3 +12,4 @@ import Bornemann.PairGrid
 import Bornemann.Mixed
 import Bornemann.WaveDegree
 import Bornemann.TurningSeries
+import Bornemann.Letters
