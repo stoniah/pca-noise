@@ -70,6 +70,8 @@ The question left by these comparisons is the **uniform upper bound** in (1). We
 
 ## 3. A change of variables for arbitrary tests
 
+An [independent audit](dependence-audit.md) gives another route to (7) for arbitrary tests, with a single positive smoothing kernel and an integration by parts calculation in the Gaussian entries. It also checks the scope of the score comparison and gives [finite counterchecks](dependence-audit.md#8-attempts-to-break-the-calculation).
+
 Couple the directions by normalizing the columns of an $n\times p$ standard Gaussian matrix $G_0$. Write $W=G_0^\top G_0/n$, $y_1$ for its largest root and $Y=(y_1-b_g)/h$. In the centered model we work in isometric coordinates only for this coupling. Let $F_j$ denote the centered monic Chebyshev traces from [the sphere generator (4)](trace-generator.md#2-a-calculation-on-the-product-of-spheres). Put $s_n=\operatorname{sd}(\operatorname{tr}C^2)$ and $S=F_2/s_n$.
 
 Take $\epsilon=1/10000$, $r=n^{-1/400}$ and $\delta=n^{-1/32}$. Use an even signed kernel $K$ of integral one supported on $[-1,1]$, twice continuously differentiable and with moments one through fifteen zero. One choice is $(1-t^2)_+^4$ times an even polynomial of degree fourteen. The moment matrix is positive definite by integration of squares. Put $K_\delta(t)=K(t/\delta)/\delta$.
