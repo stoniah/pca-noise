@@ -69,6 +69,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_sign_profile.py
 "$python_bin" -B check_sign_affine.py
 "$python_bin" -B check_sign_audit.py
+"$python_bin" -B check_spacings.py
 "$python_bin" -B check_profile_edge.py
 "$python_bin" -B -c "from check_contour import run; run(4)"
 lake env lean --version
