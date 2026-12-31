@@ -15,3 +15,7 @@ import Bornemann.TurningSeries
 import Bornemann.Letters
 import Bornemann.Separating
 import Bornemann.Unique
+import Bornemann.Principal
+import Bornemann.Lowering
+import Bornemann.Reciprocal
+import Bornemann.Contraction

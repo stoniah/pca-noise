@@ -189,7 +189,7 @@ Return to the original endpoint by evaluating at $\chi(s)=s+c h s^2+O(h^2)$, fro
 
 ## 6. The top-degree Pfaffian is a change of spectral coordinate
 
-[The endpoint proofs](contour-descent.md#3-restoring-the-endpoint) verify the multiplicity, sign and Taylor factors for (1)–(2) per word. The derivation of the Pfaffian insertion coefficients below remains a hand proof.
+[The endpoint proofs](contour-descent.md#3-restoring-the-endpoint) verify the multiplicity, sign and Taylor factors for (1)–(2) per word. The derivation of the Pfaffian insertion coefficients below remains a hand proof. The [exterior lowering argument](exterior-principal.md) gives a separate route to the highest derivative, with a Lean extraction theorem and a conditional factorial formula. The [comparison with Takebe](exterior-principal.md#5-a-close-precedent-and-finite-checks) identifies the logarithm in (10) with the odd Grunsky expansion.
 
 Retain at order $j$ only terms of total degree $2j$ in the contour variables, keeping $S$ at order zero. For $T=h z^2$, put
 $$

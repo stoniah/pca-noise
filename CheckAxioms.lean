@@ -246,3 +246,17 @@ run_cmd do
 #print axioms Bornemann.Neutral.Fock.solution
 #print axioms Bornemann.Neutral.Fock.Solution.bounds
 #print axioms Bornemann.Neutral.Fock.Solution.eval
+#print axioms Bornemann.Neutral.Fock.Cert.principal
+#print axioms Bornemann.Neutral.Fock.Solution.principal
+#print axioms Bornemann.Neutral.Fock.Solution.edge
+#print axioms Bornemann.Neutral.Fock.probe_defect
+#print axioms Bornemann.Neutral.Fock.LowDefect.vanish
+#print axioms Bornemann.Neutral.Fock.Solution.defect
+#print axioms Bornemann.Neutral.Fock.Solution.defect_iff
+#print axioms Bornemann.Neutral.Fock.Solution.boundary_of_low
+#print axioms Bornemann.Neutral.Fock.clipped_comm
+#print axioms Bornemann.Neutral.Fock.down_word
+#print axioms Bornemann.Neutral.Fock.two_nodes
+#print axioms Bornemann.Neutral.Fock.Solution.boundary_of_top
+#print axioms Bornemann.Neutral.Fock.contract_biv
+#print axioms Bornemann.Neutral.Fock.contract_pow
