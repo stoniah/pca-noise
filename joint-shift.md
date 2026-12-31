@@ -88,6 +88,8 @@ $$
 $$
 Integrate the tail bound, using one above the edge scale. The full second inverse moment is infinite because $R(0)>0$ at almost every fixed conditioning.
 
+The [later comparison with log-concavity results](edge-walls.md#3-the-law-at-one-closing-gap) studies the corresponding small gaps in singular-value coordinates. Its [quadratic loss](edge-walls.md#4-a-quadratic-loss-for-the-signed-cutoff) concerns the signed common derivative after projection. The estimates here retain the entire tail and also involve individual and second derivatives.
+
 **A differentiable cutoff.** Let $\zeta$ be a product of smooth cutoffs, equal to one for $|y_i-b|\le\eta/2$, $\Delta_i\ge2u$ through $r$, vanishing outside $|y_i-b|<\eta$, $\Delta_i>u$. Use fixed profiles at these scales. The lost mass is $O_*(n^{-2/3})$. Extend $\rho\zeta$ by zero in the selected variables. With $\nabla$ denoting derivatives in $Y$, and $\mathcal R=\sum_{j\le l} y_j\partial_{y_j}$, we have
 $$
 \begin{aligned}

@@ -76,6 +76,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_spacing_audit.py
 "$python_bin" -B check_joint_shift.py
 "$python_bin" -B check_mixed_gaps.py
+"$python_bin" -B check_walls.py
 "$python_bin" -B check_profile_edge.py
 "$python_bin" -B -c "from check_contour import run; run(4)"
 lake env lean --version
