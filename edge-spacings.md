@@ -4,6 +4,8 @@
 
 [Sign-flip edge](edge-signs.md) · [Affine fit to the largest root](edge-sign-affine.md) · [Exact checks](check_spacings.py) · [Numerical diagnostic](spacing_test.py)
 
+**Later audit.** A [second derivation](spacing-audit.md) revisits (9) through reflection and raw centered traces. It identifies the triangle as the proposed sharp $n^{-2}$ residual after the exact pair and after using $a_*$ alone. It replaces the open sharpness question below with a candidate answer under review. The [orientation counterexample](spacing-audit.md#7-tests-and-failure-of-global-inversion) limits the change of variables to a high-probability region.
+
 A common translation drops out of adjacent differences. That observation alone says little about their conditional law, since knowing individual marginal shifts does not identify a coupling. Here is a joint calculation for a fixed number of gaps under exhaustive sign flips. The proposed first change is a dilation, visible in the mean gap itself. Dividing by the next root reduces its coefficient. A different power of that root kills the coefficient.
 
 ## 1. Statement
