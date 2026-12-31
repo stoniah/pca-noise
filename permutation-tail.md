@@ -128,6 +128,8 @@ since $\|S_3\|^2=O(d)$. Consequently $\langle M,D\otimes D\otimes(H/\|H\|)\rangl
 
 ### Independent normalization of the mixed triple
 
+A [separate comparison with an eigenfunction sum rule](permutation-coupling.md) recovers the same coefficient from sample kurtosis moments and identifies the precedent for the weighted identity.
+
 There is also a finite calculation. It avoids estimating the trace losses in (4) and tests the effect of the second invariant sextic. For $d\ge3$ define
 $$
 C_d=\frac{11520(d+2)}{d^2(d-1)^2(d+1)(d+3)(d+8)(d+10)(d+12)} .
