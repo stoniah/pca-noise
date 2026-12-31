@@ -10,6 +10,8 @@ The [Lean proofs for the transformed Airy profiles](exterior-profile.md) constru
 
 The [Lean proof of endpoint restoration](exterior-reduction.md) bounds the skew exponential, inverts the endpoint change and determines a line of coefficients from the principal derivatives. The derivative bound for the Wishart count still assumes the exterior actions, their leading span and the bracket identity.
 
+The [Schur function comparison](schur-bridge.md) explains why the two algorithms agree. It identifies their common algebra in earlier work and gives a hand proof that the order of the contour reductions cannot affect the answer. [Exact tests](check_schur.py) compare arbitrary insertions as well as the Wishart corrections.
+
 ## What survives sign flips and permutations?
 
 **At the high-dimensional spectral edge**, the leading change in the sign-flip reference is a random translation. With independent uniform unit columns and comparable dimensions, its CDF fluctuates on the $n^{-5/6}$ scale. Translating the exact fresh-direction CDF by a [shift computed from squared entries](edge-translation.md) leaves a root mean square supremum error of exact order $n^{-4/3}$. A [second shift](edge-triangle.md) from triples of squared entries removes this term. The two standardized shifts have independent Gaussian limits after rescaling. At moderate dimensions this approximation can overstate the change substantially. For raw white Gaussian data, total energy drives a larger $n^{-1/3}$ fluctuation. [Theorem and experiments](edge-signs.md) · [Uniform density limit](edge-density.md) · [Small intervals](edge-balls.md) · [Total energy](edge-trace.md)

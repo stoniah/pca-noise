@@ -81,6 +81,8 @@ Pull back the base and every variation vector by the same increasing coordinate 
 
 ## 4. Why these products span
 
+The [Schur function comparison](schur-bridge.md#2-the-leading-spanning-assertion) gives a shorter proof of the spanning step. Each increasing word corresponds to a Schur $P$-function and $B_m$ acts by multiplication by the odd power sum. [The full operators](schur-bridge.md#3-all-lower-terms-and-earlier-w-operators) also have an expression in earlier $W$-operators. The following adjoint calculation is a separate check on the normalization.
+
 This is the neutral fermion form of the type B boson–fermion correspondence. See [Wang and Li, Section 2](https://arxiv.org/pdf/1807.02259#page=3). We give the normalization check since the scalar coordinate affects the first term of the skew variation.
 
 Give ordered exterior monomials an orthogonal inner product with squared norm $2^{-p}$ for $p$ **positive** indices. On the full exterior algebra set
@@ -149,6 +151,8 @@ In fact the two derivative terms cancel their respective Jacobians before acting
 For the degree in $\tau$, a coefficient of order $j$ in (6) has degree at most $j$ by the same recursion, and this bound persists under inversion and composition. The original symbols have this bound by [the wave recurrence](wave-symbol.md#4-computing-the-wave-without-its-normalization-integrals). All basis operations are independent of $\tau$. Finally the [ordinary count combination](edge-count.md#4-branches-derivatives-and-extraction) commutes with the threshold operators. This yields (1).
 
 ## 6. Uniqueness for the whole family
+
+A [finite separation argument](schur-bridge.md#5-why-equality-on-the-tests-determines-the-operator) now gives an alternative using only the first $d+1$ auxiliary coefficients for operators of order at most $d$. It uses the right tail of their scalar integrals.
 
 One detail matters for comparing algorithms. The reduction before the coordinate change appears to allow derivatives through order $5j$. Could a different representation of the same functions be hiding the cancellation? There is **no** nonzero differential operator with polynomial coefficients in $s$, independent of $w$, annihilating the entire family $F(s,w)$ on the real line.
 

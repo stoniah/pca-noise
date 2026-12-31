@@ -38,6 +38,8 @@ Here $B_r$ in Lean denotes $B_{2r+1}$ in [equation (4)](edge-exterior.md#3-chang
 
 On arrays $D(k,p)$ for $s^p\partial_s^k$, left differentiation has entry $(p+1)D(k,p+1)+D(k-1,p)$ with the last term omitted at zero. Thus $s^r\partial_s$ raises $2p+k$ by at most $2r+1$. The first action on the identity introduces a derivative, and later actions preserve positive derivative order. [`action_tight`](Bornemann/Endpoint.lean) and [`reduce_exp`](Bornemann/Reduction.lean) give representatives $P_n$ for $\mathcal E_n$ with $P_0=\mathrm{id}$ and $k>0,\ 2p+k\le 2n$ at positive orders. This is the entire input needed next.
 
+A [separate hand argument](schur-bridge.md#2-the-leading-spanning-assertion) now gives the leading span by a Schur multiplication rule, with an explicit convention for zero. [A contour calculation](schur-bridge.md#4-a-common-endpoint-rule) realizes the step rule on each scalar test. These arguments have yet to be formalized.
+
 ## 3. Undoing the endpoint
 
 For the forward endpoint $s\varphi(hs)$ with $\varphi(0)=1$, define

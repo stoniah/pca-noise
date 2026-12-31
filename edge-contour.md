@@ -1,8 +1,10 @@
-# An independent contour reduction for real Wishart corrections
+# A contour reduction for real Wishart corrections
 
 **Hand proof under review · 30 December 2026**
 
 [Original exterior argument](edge-exterior.md) · [Normalization](wave-symbol.md) · [Exact comparison](check_contour.py) · [Finite probabilities](contour_test.py)
+
+**Relationship between the proofs.** The [Schur function comparison](schur-bridge.md) identifies the ratio in (7) with the exterior exponential in another basis, including the zero node. It gives a hand proof that both reductions return identical operators on every finite even word, and that (9) is independent of reduction order. The contour derivation below avoids assuming the neutral fermion basis theorem. The implementations are separate, with a common algebraic explanation for their agreement.
 
 The delicate algebraic step in [the earlier proof](edge-exterior.md#4-why-these-products-span) uses a zero mode, commutators and a basis of exterior products. Here we replace that step by a scalar integral at each power of the count parameter. The last coordinate becomes an extra variable **equal to zero**. A cancellation at opposite variables keeps only odd power sums. Integration by parts then gives a triangular recursion down to threshold derivatives.
 
