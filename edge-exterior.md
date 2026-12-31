@@ -81,7 +81,7 @@ Pull back the base and every variation vector by the same increasing coordinate 
 
 ## 4. Why these products span
 
-The [Lean proof](exterior-modes.md) constructs the neutral modes on the full rational exterior algebra. It proves the shift and central commutators, the action (4), exact mass and linear independence. It uses lowering and extraction of the scalar part directly. Adjoint identification and the final dimension count below are hand arguments.
+The [Lean proof](exterior-modes.md) constructs the neutral modes on the full rational exterior algebra. It proves the shift and central commutators, the action (4), exact mass and linear independence. It uses lowering and extraction of the scalar part directly. The [dimension count](exterior-certificate.md#2-completing-the-leading-span) is also checked in Lean. Adjoint identification remains a hand argument.
 
 The [Schur function comparison](schur-bridge.md#2-the-leading-spanning-assertion) gives a shorter proof of the spanning step. Each increasing word corresponds to a Schur $P$-function and $B_m$ acts by multiplication by the odd power sum. [The full operators](schur-bridge.md#3-all-lower-terms-and-earlier-w-operators) also have an expression in earlier $W$-operators. The following adjoint calculation is a separate check on the normalization.
 
@@ -146,7 +146,7 @@ $$
 $$
 In fact the two derivative terms cancel their respective Jacobians before acting. The right side at order $j$ has weight at most $2j+1$. The reciprocal Jacobian has the form $1+\sum_{r\ge1} b_r h^r x^r$. At order $j>0$, move all positive-order velocity contributions to the right. For $r<j$ their weight is at most $2(j-r)+2r+1$ by induction and the vector rule. For $r=j$ use $W_j$ from (2). The remaining left side is $\nabla\tilde D_j$, multiplication of its symbol by $z+v$. Therefore $\tilde D_j$ has weight at most $2j$. This calculation can be done at $w=1$ before restoring the factors $w^2,w$, so nothing is lost at $w=0$.
 
-[Formal proof and hypotheses](exterior-reduction.md) cover the exponential and the inverse endpoint. The Lean reduction assumes the exterior action, the leading span in Section 4 and the bracket rule (5).
+[Formal proof and hypotheses](exterior-reduction.md) cover the exponential and the inverse endpoint. The [sorted certificate proof](exterior-certificate.md) constructs the full exterior action and proves the leading span over the rationals. Its formal bounds hold without (5). Its analytic interpretation requires (5).
 
 **Conclusion.** The coefficient at order $j$ in the exterior exponential of the pulled correction has weight at most $2j$, by addition of weights. Apply Section 4. Undoing the change of endpoint requires evaluating the resulting series at $\psi^{-1}(s)=s+O(h)$. A term from order $l$ contributes at most $j-l$ additional derivatives at order $j$. Thus the order is bounded by $2l+j-l\le2j$, and positive orders still have no undifferentiated term. This proves the claimed linear form over $\mathbb Q[s,\tau]$ independently of $w$.
 
