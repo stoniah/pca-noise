@@ -2,7 +2,7 @@
 
 **31 December 2026** · [Formal proof map](formalization.md) · [Exterior argument, §5](edge-exterior.md#5-cutting-the-order-from-five-times-the-index-to-twice-the-index) · [Independent Taylor tests](check_transport.py)
 
-The [previous proof](exterior-profile.md#3-what-is-required-for-7) had a separate divisibility test at every order of (7). We can now discharge **all** those tests from the single mixed identity of the original profiles. The result is a general Lean proof for the pullback defined by the density flow. Identifying that flow with analytic substitution and proving the original identity for the Laguerre waves are separate steps.
+The [previous proof](exterior-profile.md#3-what-is-required-for-7) had a separate divisibility test at every order of (7). We can now discharge **all** those tests from the single mixed identity of the original profiles. The result is a general Lean proof for the pullback defined by the density flow. The [later Lean proof](wave-formal.md) supplies the original identity for the canonical Laguerre symbols. Identifying the actual wave coefficients and the formal flow with analytic substitution are separate steps.
 
 ## 1. Statement
 

@@ -6,6 +6,8 @@
 
 This note supplies the finite-rank step of the real Wishart argument. A scalar multiple of the entire Airy kernel at a positive order could spoil the reduction to derivatives of the limiting law. A separate issue is matching the last column of the skew matrix. We check both by comparing the two parities at zero Laplace parameter.
 
+**Formal check.** The [Lean construction](wave-formal.md) starts at the scalar recurrence in §4 and proves (2) for the canonical symbols. It verifies equivalence with (4) after removing the Airy exponential and scaling the second component by $g$. Identifying the actual profiles with this solution still requires the analytic comparisons in §3 or an independent normalization proof.
+
 **Independent check.** The [chi product proof](wave-branch.md) obtains the normalizations and the spatial expansion together. It gives a uniform description near zero tilt with a second branch. It also distinguishes the differential definition of the second transform from its integral at $n-N\le1$. The argument below uses exact integrated equations only with $n-N$ growing linearly. [Bornemann II (B.7)](https://arxiv.org/pdf/2503.12644#page=19) already implies the first constant-symbol identity by differentiating the primitive coefficients.
 
 The [circle calculation](wave-saddle.md#4-a-local-calculation-of-the-two-constants) independently recovers both constant symbols without exact zero-tilt integrals or matching different parities.

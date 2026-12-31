@@ -10,3 +10,4 @@ import Bornemann.Insertion
 import Bornemann.Stability
 import Bornemann.PairGrid
 import Bornemann.Mixed
+import Bornemann.WaveDegree
