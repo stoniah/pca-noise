@@ -55,6 +55,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_wave_solution.py
 "$python_bin" -B check_pulled.py
 "$python_bin" -B check_transport.py
+"$python_bin" -B check_turning.py
 "$python_bin" -B check_ladder.py
 "$python_bin" -B check_branch.py
 "$python_bin" -B check_saddle.py

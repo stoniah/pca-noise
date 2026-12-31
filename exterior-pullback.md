@@ -31,7 +31,7 @@ Here $u_j=[X^j]u$, $W_j$ is the [base variation](exterior-profile.md#2-construct
 $$
  \operatorname{wt} T_j\le 2j,\qquad T_j(0,y)=\tilde f_j(y).
 $$
-The [uniqueness result](Bornemann/Kernel.lean) fixes every positive row. The original symbols need no weight hypotheses. In particular the $2j$ bound on the kernel is conditional on the transformed scalar bounds. [`Airy.dress_bound`](Bornemann/Profile.lean) supplies such bounds given the scalar recurrence and the multiplier representations. Their identification for these flow outputs remains open in Lean.
+The [uniqueness result](Bornemann/Kernel.lean) fixes every positive row. The original symbols need no weight hypotheses. In particular the $2j$ bound on the kernel is conditional on the transformed scalar bounds. [`Airy.dress_bound`](Bornemann/Profile.lean) supplies such bounds given the scalar recurrence and the multiplier representations. The [turning coordinate proof](turning-formal.md) establishes the scalar bounds for the canonical symbols under (6) by a direct equation for the substituted profile.
 
 ## 2. Why the base is needed
 

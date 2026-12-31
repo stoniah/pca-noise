@@ -4,7 +4,7 @@
 
 [Finite count law](edge-count.md) · [Normalization proof](wave-symbol.md) · [First two orders by hand](edge-linear.md) · [Exact algorithm](check_exterior.py) · [Finite experiment](exterior_test.py) · [Contour audit and sharpness](edge-contour.md)
 
-**Formal update, 31 December.** [The coefficient proofs](exterior-profile.md) construct (2), verify the border and the pair coefficients in (4), and prove the weight induction after (6) given the scalar and skew recurrences. [The solvability tests](Bornemann/Compatibility.lean) isolate a remaining hypothesis of the kernel argument. [Exact calculations](check_pulled.py) test the transformed data at finite orders.
+**Formal update, 31 December.** [The coefficient proofs](exterior-profile.md) construct (2), verify the border and the pair coefficients in (4), and prove the weight induction after (6) given the scalar and skew recurrences. The [turning coordinate proof](turning-formal.md) now constructs (6), derives both transformed bounds and proves every [solvability test](Bornemann/Compatibility.lean) for the canonical symbols. [Exact calculations](check_pulled.py) test the transformed data at finite orders.
 
 The [linear form hypothesis in Bornemann III, Section 3.4](https://arxiv.org/pdf/2506.18673#page=15) predicts that a correction computed from a matrix kernel can be obtained by differentiating a single limiting function. The earlier argument through order two used a cancellation that fails for general terms in the sixth derivative. The approach here keeps all the mixed derivatives. Its key step is that infinitesimal changes of the integration variable generate a basis of the relevant exterior algebra.
 
@@ -131,7 +131,7 @@ $$
 $$
 also have weights at most $2j$, since the extra factors are series in $hx$ and nonnegative powers of $h$ by the explicit multiplier for $q$.
 
-**Kernel.** The [Lean proof for the density flow](exterior-pullback.md) derives (7) and its divisibility from [the original mixed identity](wave-symbol.md#1-what-must-be-proved). The analytic chain rule and the profile identification in this argument remain hand steps.
+**Kernel.** The [Lean proof for the density flow](exterior-pullback.md) derives (7) and its divisibility from [the original mixed identity](wave-symbol.md#1-what-must-be-proved). The [formal Taylor proof](turning-formal.md#3-a-direct-equation-for-the-substituted-profile) retains a first derivative to give the same weight bound directly for the substituted symbols. The analytic passage from the actual profiles to these series remains a hand step.
 
 Pull the augmented skew data back by $\psi$, obtaining interior $\tilde D=\psi'(x)\psi'(y)D(\psi(x),\psi(y))$ before the factor $w^2$. All its positive-order corrections are still finite bivectors with the correct borders. To see this explicitly, for any formal polynomial-coefficient coordinate series starting at the identity, the $h$ derivative of its pullback of fixed data equals the density Lie derivative of the pulled data with velocity $\partial_h\psi/\psi'$. This follows from the chain rule. Each velocity coefficient is polynomial in $x$, so (2) and the vector rule for $\delta_r$ prove preservation inductively, also on each individual original coefficient.
 
