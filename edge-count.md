@@ -41,6 +41,8 @@ Consequently, extracting the $z^k$ coefficient at zero gives the same expansion 
 
 **Parameter caution.** $F(s,w)=1-w\operatorname{tr}H_s+O(w^2)$ and $\operatorname{tr}H_s=\tfrac12\int_s^\infty\operatorname{Ai}(x)\,dx$ is positive for $s\ge0$. Thus ordinary differentiation of the separate branches in $\xi=w^2$ cannot be uniform down to zero as worded in [Hypothesis I](https://arxiv.org/pdf/2506.18673#page=15). Section 4 below checks the singularity even in the leading remainder. For the ordinary generating function the variable in [Theorem 3.4](https://arxiv.org/pdf/2506.18673#page=16) is $1-z$ and both endpoints are regular.
 
+**All-orders check.** The [branch derivative audit](branch-jets.md#4-what-must-be-removed-from-a-branch) gives a candidate sharp error for the $q$th derivative of either separate branch at every truncation and the minimal number of odd coefficients needed to regularize it. [The ordinary bound](branch-jets.md#5-ordinary-counts-and-the-derivative-in-theorem-34) holds throughout the thinning interval, including the fixed count endpoint. These are threshold norm statements.
+
 ## 2. The exact finite determinant
 
 Use the notation of [the ordered integral calculation](wave-gap.md#3-separating-zero-and-one-exceedances). There $C_n(s,z)=L(1-z^2,1-z)$ and $L(u,v)$ is affine in $v$. Write $L(u,v)=a(u)+(1-v)b(u)$. Taking even and odd parts in $z$ identifies $a(u)=\sum(1-u)^j p_{2j}$ and $b(u)=\sum(1-u)^j p_{2j+1}$ as polynomial identities. In particular

@@ -62,6 +62,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_modes.py
 "$python_bin" -B check_certificate.py
 "$python_bin" -B check_bracket.py
+"$python_bin" -B check_branch_jets.py
 "$python_bin" -B check_ladder.py
 "$python_bin" -B check_branch.py
 "$python_bin" -B check_saddle.py

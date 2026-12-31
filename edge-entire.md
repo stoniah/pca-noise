@@ -10,6 +10,8 @@ There are two distinct claims. The **analytic estimate** uses the [Laguerre wave
 
 **Independent audit.** A [Gram representation and a common polynomial approximation](edge-count-tail.md) recover the summation bound without counting pairings. Under the same wave input they give a stronger error summable against $e^{\delta k^2}$ for some $\delta>0$. An independent interpolation obstruction at the last possible count prevents a higher power of $k$ uniformly, even among classical Laguerre laws of integral shape.
 
+**Derivative audit.** The [argument from a single integrated value](branch-jets.md) checks the remainder under differentiation and tests sharpness for each fixed count in threshold interval norm. It keeps both the earlier uniform wave input for the full shape range and the separate restrictions for the continued source.
+
 ## 1. Models, centering and claims
 
 Use the conventions of [Bornemann III, Appendix A](https://arxiv.org/pdf/2506.18673#page=17). Let $N$ be the number of levels, $\beta=1$ or $4$ the power of the absolute Vandermonde and $c_1=1/2$, $c_4=1$. The Gaussian weight on the line is $e^{-c_\beta X^2}$. The Laguerre weight on the positive half-line is $X^\alpha e^{-c_\beta X}$ for any real $\alpha>-1$. In particular the real white Wishart matrix with $n$ rows and $N$ columns has $\beta=1$ and $\alpha=(n-N-1)/2$ for the **unscaled** Gram matrix.
