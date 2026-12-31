@@ -60,6 +60,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_branch.py
 "$python_bin" -B check_saddle.py
 "$python_bin" -B check_ordered.py
+"$python_bin" -B check_endpoint.py
 "$python_bin" -B check_cancellation.py
 "$python_bin" -B check_stability.py
 "$python_bin" -B check_alternating.py
