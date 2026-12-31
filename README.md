@@ -18,6 +18,8 @@ The [Schur function comparison](schur-bridge.md) explains why the two algorithms
 
 ## What survives sign flips and permutations?
 
+**Can a nonlinear test pick up more dependence than an eigenvalue threshold?** A [comparison with maximal correlation](edge-dependence.md) suggests that optimizing over all square-integrable tests preserves the $n^{-5/6}$ sign rate and the $n^{-10/3}$ permutation rate for normalized columns. The proposed optimal test uses the location score of the real Tracy–Widom law. Among pairs of events, a single threshold at a mode already gives the conjectured leading constant. The argument for rare events needs independent review. [Exact two-column checks](check_edge_dependence.py) · [Finite diagnostics](edge_dependence_test.py)
+
 **How much does column normalization change the leading gaps?** For fresh real Gaussian data the [joint shift audit](joint-shift.md) gives a candidate $O_\epsilon(n^{-2/3+\epsilon})$ total variation bound on any fixed number of upper gaps. Keeping the original eigenbasis and remaining eigenvalues in the comparison reveals a larger effect of order $n^{-1/3}$ up to subpower factors. The comparison concerns fresh draws. The conditional sign experiment below has a discrete law.
 
 **At the high-dimensional spectral edge**, the leading change in the sign-flip reference is a random translation. With independent uniform unit columns and comparable dimensions, its CDF fluctuates on the $n^{-5/6}$ scale. Translating the exact fresh-direction CDF by a [shift computed from squared entries](edge-translation.md) leaves a root mean square supremum error of exact order $n^{-4/3}$. A [second shift](edge-triangle.md) from triples of squared entries removes this term. The two standardized shifts have independent Gaussian limits after rescaling. At moderate dimensions this approximation can overstate the change substantially. For raw white Gaussian data, total energy drives a larger $n^{-1/3}$ fluctuation. [Theorem and experiments](edge-signs.md) · [Uniform density limit](edge-density.md) · [Small intervals](edge-balls.md) · [Total energy](edge-trace.md)
@@ -251,6 +253,7 @@ Use Lean 4.19.0 and Lake from `lean-toolchain`. The cache command downloads the 
 | [check_determinant.py](check_determinant.py) | 119 gamma crossing integrals, 665 exact two-column tilts, 102 signed Rayleigh deficit tests and a score cancellation. |
 | [check_determinant_audit.py](check_determinant_audit.py) | 112 gamma velocity moments, 1,015 entries of a Haar mean, 558 signed block tests, 3,279 path variance tests and 186 raw trace checks. [Rank loss and radius experiment](determinant_boundary.py) uses NumPy and SciPy. |
 | [check_profile_edge.py](check_profile_edge.py) | Fifteen exact critical-point and gradient expansions, 100 sphere moment checks and 512 sign matrices. |
+| [check_edge_dependence.py](check_edge_dependence.py) | 588 two-column cross moments from signed cycles and Gaussian pairings, plus the first missed kernel moment. |
 | [check_edge_permutation.py](check_edge_permutation.py) | 108 one-column projections, 48 mixed velocity pairings and 17,280 relative randomizations for the exact fourth trace check. |
 | [check_permutation_audit.py](check_permutation_audit.py) | Reflection bounds, harmonic contractions, cyclic words and 64 direct integrations using complex null vectors. |
 | [check_matrix_binomial.py](check_matrix_binomial.py) | Fifteen partitions, the ninth trace, 131 rational evaluations of two tensor identities and a direct matrix calculation. |
@@ -308,6 +311,7 @@ python3 -B -c "from check_orbit_sharp import numerical; numerical()"
 python3 -B -c "from check_edge_signs import numerical; numerical()"
 python3 -B -c "from check_edge_density import numerical; numerical()"
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_edge_density.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B edge_dependence_test.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_edge_signs.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_pa_orbits.py
 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -B simulate_hub_flips.py

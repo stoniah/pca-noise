@@ -206,6 +206,8 @@ The [calculator](edge_permutation.py) returns $hD$ in eigenvalue units with `shi
 
 ## 6. Scope and prior work
 
+The [maximal correlation comparison](edge-dependence.md#5-projection-maximal-correlation-and-event-tests) combines (4) with a candidate uniform trace estimate for arbitrary square-integrable functions of the top root. It tests the entire conditional expectation operator in a different norm from the CDF supremum.
+
 * [Dobriban](https://arxiv.org/abs/1710.00479) investigates permutation selection, and [Hong, Sheng and Dobriban](https://arxiv.org/abs/2012.02985) study sign flips. [FlipPA](https://github.com/dahong67/FlipPA.jl/blob/148ed86e06fd2eab4e129f0a98364b93d7015b31/src/FlipPA.jl#L123-L131) draws separate column permutations for its permutation routine. The present limit concerns the exhaustive conditional law averaged over spherical input data.
 * [Hu, Wang, Zhang and Zhou, Theorems 2.3 and 2.6](https://arxiv.org/pdf/2301.11718#page=4) already give polynomial comparisons allowing threshold displacements and probability errors for finite population models. Their assumptions cover populations beyond uniform spherical columns. In (2) we center by the exact fresh correlation law, extract the leading random discrepancy and work in second norm of a supremum.
 * [Klartag, Proposition 3.2](https://arxiv.org/pdf/math/0312064#page=8) gives the single-sphere projection precedent. Exact [permutation moment calculations](https://papers.neurips.cc/paper/3858-efficient-moments-based-permutation-tests.pdf) and kurtosis dependence are established. The [rotation proof](orbit-flow.md#6-independent-checks-and-precedents) compares the three-column calculation with periodic Volterra dynamics, frame geometry and the Kac model.

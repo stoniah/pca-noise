@@ -120,6 +120,8 @@ print(leading_shifts(g))  # correlation and raw eigenvalue displacements
 
 ## 5. Prior work and limitations
 
+For unit columns the [maximal correlation comparison](edge-dependence.md) asks what survives when the threshold indicator may be replaced by any test of variance one. The candidate leading constant then uses the Fisher information of the limiting location family. The CDF argument alone cannot justify that step.
+
 [Hong, Sheng and Dobriban](https://arxiv.org/abs/2012.02985) and [FlipPA.jl](https://github.com/dahong67/FlipPA.jl/blob/148ed86e06fd2eab4e129f0a98364b93d7015b31/src/FlipPA.jl#L90-L92) motivate the conditional reference. [Bao, Pan and Zhou](https://arxiv.org/abs/1110.5208) and [Pillai and Yin](https://arxiv.org/abs/1112.2381) establish correlation edge laws. [Hu, Wang, Zhang and Zhou](https://arxiv.org/abs/2301.11718) include a largest-eigenvalue approximation for permutation parallel analysis. Their sampling-without-replacement framework covers data outside the spherical model used here. The present question asks for the first random difference from the exact unconditional CDF under entrywise flips.
 
 [Klartag's random-basis averaging](https://arxiv.org/pdf/math/0312064#page=8) is an important precursor to the [sphere projection bound](orbit-proof.md). Related joint-limit work includes [linear statistics and the Wigner edge](https://arxiv.org/abs/2210.07878), [sample covariance outliers and linear statistics](https://arxiv.org/abs/2009.11010), and [extreme covariance entries and the Frobenius norm](https://arxiv.org/abs/2302.13914). Independence at leading order alone would not give the smaller covariance in (3) of [the pair calculation](edge-pairs.md).
