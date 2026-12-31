@@ -96,7 +96,9 @@ With one prespecified exceptional column and a common Gaussian background scale,
 
 ## Testing spherical noise with one residual vector
 
-**At residual leverage one half**, a [candidate test for dense designs](half-leverage.md) has sufficient separation $r^{-2/5}\log r$ in mean squared eigenvalue deviation. This covers the union of any two orthogonal bases. The [matrix certificate](half-certificate.md) checks the weights against all variance profiles. In a rank-24 experiment power was only 20.9% even at a strong variance change. [Implementation](half_leverage.py) · [Finite experiment](half_experiment.py)
+**At residual leverage one half**, a [candidate quartic test](gram-score.md) improves the sufficient separation in mean squared eigenvalue deviation to $r^{-3/7}\log r$ for any two stacked orthogonal bases. The argument uses overlap between local eigenvectors and allows arbitrarily many additional low-leverage rows with a weighted penalty. The unrestricted gap remains open.
+
+The [earlier test for dense designs](half-leverage.md) has sufficient separation $r^{-2/5}\log r$. The [matrix certificate](half-certificate.md) checks the weights against all variance profiles. In a rank-24 experiment power was only 20.9% even at a strong variance change. [Implementation](half_leverage.py) · [Finite experiment](half_experiment.py)
 
 The [geometric argument behind the test](direction-audit.md) also gives a candidate proof of the [two-query approximate LDC conjecture after Theorem 1.3](https://arxiv.org/pdf/1402.6952#page=3) in the real-vector model. The proposed bound $\log_2(2n)\ge2\delta\alpha^2d$ is attained by choosing one representative from each antipodal pair of cube vertices. The [earlier Gaussian derivation](directions.md) lost a factor of two. Both the proof and its originality remain under review. [Exact tests](check_direction_audit.py) · [Numerical diagnostics](direction_test.py)
 
@@ -248,6 +250,7 @@ Use Lean 4.19.0 and Lake from `lean-toolchain`. The cache command downloads the 
 | [check_edge_permutation.py](check_edge_permutation.py) | 108 one-column projections, 48 mixed velocity pairings and 17,280 relative randomizations for the exact fourth trace check. |
 | [check_permutation_audit.py](check_permutation_audit.py) | Reflection bounds, harmonic contractions, cyclic words and 64 direct integrations using complex null vectors. |
 | [check_matrix_binomial.py](check_matrix_binomial.py) | Fifteen partitions, the ninth trace, 131 rational evaluations of two tensor identities and a direct matrix calculation. |
+| [check_gram_score.py](check_gram_score.py) | Symmetric contractions, Gaussian integration, clipped reflection and a counterexample without alignment. |
 | [check_direction_audit.py](check_direction_audit.py) | Rational channel divergence bounds, nested lists, antipodal matchings, reflection weights and Wick variance. |
 | [check_directions.py](check_directions.py) | Check the cube equality, signed span reduction, projection reflection and mixed fourth Wick term. |
 | [check_ladder.py](check_ladder.py) | Verify the physical shifts on polynomials, cancellation in the compact test through cubic order and the differentiated Airy moments. |

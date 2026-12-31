@@ -4,7 +4,7 @@
 
 ## Research allocation
 
-The [latest ten sessions](research/log/2026-12-31.md) start with conditional dilation of PCA spacings and end with the audit of the Airy bracket through zeros. Count each session by its primary activity and note unusually long or mixed work in the log. Adjust subsequent choices for actual effort.
+The [latest ten sessions](research/log/2026-12-31.md) start with the uniform spacing audit and end with the extension of the half-leverage test. Count each session by its primary activity and note unusually long or mixed work in the log. Adjust subsequent choices for actual effort.
 
 | Activity | Target | Last ten |
 | --- | ---: | ---: |
@@ -29,7 +29,9 @@ The [latest ten sessions](research/log/2026-12-31.md) start with conditional dil
 
 **Earlier design audit.** The [finite channel proof](direction-audit.md) recovers a factor of two for arbitrary real two-vector spans. Its matching inequality is sharp on the antipodal quotient of the cube. The [statistical audit](half-certificate.md) gives a design-only matrix certificate, an additive loss on clipping, a reflection counterexample to a multiplicative variant and the exact scale bias. [Implementation](half_leverage.py) · [Rational tests](check_direction_audit.py) · [Finite diagnostics](half_experiment.py). Recheck the trace rigidity and the certificate on near-singular inputs. The literature comparison is incomplete. Continue the primary PCA audits and keep the geometric consequence tied to the statistical problem.
 
-**Latest extension.** The [joint spacings calculation](edge-spacings.md) predicts a common random dilation of the first few standardized gaps, with sharp RMS order $n^{-3/2}$ in $W_1$. Power $1+b/(2\sqrt g)$ on the lower root cancels it, leaving a candidate upper bound $O_\epsilon(n^{-11/6+\epsilon})$. [Finite regression](edge-spacings.md#6-a-finite-regression-identity-and-a-stress-test) shows how slowly that cancellation can set in. The audit above revisits the fixed-degree estimate and the uniform Lipschitz passage. [Exact tests](check_spacings.py) · [Numerical diagnostic](spacing_test.py)
+**Latest extension.** A [quartic using eigenvector overlaps](gram-score.md) suggests sufficient separation $r^{-3/7}\log r$ for one-vector sphericity at half residual leverage. The low-leverage penalty now weights each deficit by its leverage. [Rational controls](check_gram_score.py) check local identities. Audit (2)–(6) independently, especially the order of mixture and tensor choice, and test whether the second score also improves the unrestricted bound. The general gap remains open.
+
+**Spacing extension.** The [joint spacings calculation](edge-spacings.md) predicts a common random dilation of the first few standardized gaps, with sharp RMS order $n^{-3/2}$ in $W_1$. Power $1+b/(2\sqrt g)$ on the lower root cancels it, leaving a candidate upper bound $O_\epsilon(n^{-11/6+\epsilon})$. [Finite regression](edge-spacings.md#6-a-finite-regression-identity-and-a-stress-test) shows how slowly that cancellation can set in. The audit above revisits the fixed-degree estimate and the uniform Lipschitz passage. [Exact tests](check_spacings.py) · [Numerical diagnostic](spacing_test.py)
 
 **Earlier extension.** A [Gaussian direction bound](directions.md) gives simultaneous matrix inequalities for all pairs. The [reflection argument](half-leverage.md) uses it to give a candidate sufficient order $r^{-2/5}\log r$ at half leverage without a sparse basis. The complementary energy obstructs a general conclusion. The [two-query consequence](directions.md#3-two-query-spans-and-the-approximate-code-conjecture) would give the exponent proposed after [Theorem 1.3](https://arxiv.org/pdf/1402.6952#page=3). The audit above gives a stronger bound and a second derivation. Continue checking for prior resolutions. [Rational tests](check_directions.py) · [Quadrature](direction_test.py)
 

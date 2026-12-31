@@ -6,6 +6,8 @@
 
 The well-conditioned leverage argument requires a fixed margin above $1/2$. Exactly at $1/2$ the squared projection can have a large null space, even with no zero rows. Here a reflection converts the failure of inversion into a question about pair directions of a finite collection of vectors. A Gaussian channel bounds the cost of covering those directions.
 
+A [later argument using eigenvector overlaps](gram-score.md) gives a candidate improvement to $r^{-3/7}\log r$ at half leverage with a larger class of quartic tests.
+
 ## 1. Statement
 
 Observe one $x\sim N(0,\Sigma)$ with $\Sigma=U^\top\operatorname{diag}(v)U$, where the known real matrix $U$ has $r\ge8$ orthonormal columns and $n$ rows after zero rows are removed. Write $u_i^\top$ for row $i$, $P=UU^\top$, $h_i=P_{ii}$ and $a\le v_i\le b$ with $0<a<b$. Define

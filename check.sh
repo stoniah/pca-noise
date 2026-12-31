@@ -23,6 +23,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_leverage.py
 "$python_bin" -B check_directions.py
 "$python_bin" -B check_direction_audit.py
+"$python_bin" -B check_gram_score.py
 "$python_bin" -B check_fourth.py
 "$python_bin" -B check_dpa.py
 "$python_bin" -B check_hub.py
