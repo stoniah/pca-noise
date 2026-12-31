@@ -62,6 +62,8 @@ The argument below gives a separate estimate for the fresh laws of a fixed vecto
 
 ## 2. A joint change of Gaussian roots
 
+**Follow-up.** The [joint shift audit](joint-shift.md) gives another derivation of (5) and the signed estimates (11). It uses the signed Jacobian identity and ties the selected Gaussian roots before averaging over the frame. It also proposes a faster comparison for the marginal law of the gaps. The remaining harmonic estimates in Sections 4–6 require separate scrutiny.
+
 Write $W=X^\top X/n=Q\,\mathrm{diag}(y)\,Q^\top$ for real standard Gaussian data, $D=\mathrm{diag}(W)$ as a diagonal matrix and $C=D^{-1/2}WD^{-1/2}$. The frame $Q$ is Haar independent of the ordered positive roots $y_1>\ldots>y_l$, $l=\min(n,p)$, after randomizing signs and the null frame. Pad $y$ with zeros. Set $Y=(y_1,\ldots,y_r)$, $X_c=(\lambda_1,\ldots,\lambda_r)$ and $F=(Q,y_{>r})$. The following comparison keeps the frame and **all** the Gaussian roots below the selected ones,
 $$
 d_{\rm TV}\big(\operatorname{Law}(X_c,F),\operatorname{Law}(Y,F)\big)
