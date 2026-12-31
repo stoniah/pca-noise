@@ -13,3 +13,4 @@ import Bornemann.Mixed
 import Bornemann.WaveDegree
 import Bornemann.TurningSeries
 import Bornemann.Letters
+import Bornemann.Separating

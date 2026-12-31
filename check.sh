@@ -58,6 +58,7 @@ python_bin="${PYTHON:-python3}"
 "$python_bin" -B check_turning.py
 "$python_bin" -B check_restoration.py
 "$python_bin" -B check_schur.py
+"$python_bin" -B check_modes.py
 "$python_bin" -B check_ladder.py
 "$python_bin" -B check_branch.py
 "$python_bin" -B check_saddle.py

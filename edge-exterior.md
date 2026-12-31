@@ -81,6 +81,8 @@ Pull back the base and every variation vector by the same increasing coordinate 
 
 ## 4. Why these products span
 
+The [Lean proof](exterior-modes.md) constructs the neutral modes on the full rational exterior algebra. It proves the shift and central commutators, the action (4), exact mass and linear independence. It uses lowering and extraction of the scalar part directly. Adjoint identification and the final dimension count below are hand arguments.
+
 The [Schur function comparison](schur-bridge.md#2-the-leading-spanning-assertion) gives a shorter proof of the spanning step. Each increasing word corresponds to a Schur $P$-function and $B_m$ acts by multiplication by the odd power sum. [The full operators](schur-bridge.md#3-all-lower-terms-and-earlier-w-operators) also have an expression in earlier $W$-operators. The following adjoint calculation is a separate check on the normalization.
 
 This is the neutral fermion form of the type B boson–fermion correspondence. See [Wang and Li, Section 2](https://arxiv.org/pdf/1807.02259#page=3). We give the normalization check since the scalar coordinate affects the first term of the skew variation.
