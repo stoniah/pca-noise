@@ -70,7 +70,7 @@ The skew exponential has mass at most $2n$ at positive order, so `exp_cert` appl
 
 To check uniqueness, `below_zero` shows that a test of cost $d$ annihilates the lower errors of mass below $d$. Thus if $c(v)\le c(u)$, `triangular` gives $\mathrm{test}_u(q_v)=0$ for $u\ne v$ and the nonzero denominator in §2 for $u=v$. In a nonzero finite relation, choose a word of maximal cost in its support and apply its test. This contradiction proves [`full_independent`](Bornemann/Unique.lean), including the empty product. By `Cert.coeffs` and `Cert.unique` the first column fixes the coefficients and hence the second column, even across different cutoffs. The left inverse of pull then gives uniqueness of $R$.
 
-**Conditional step.** To interpret the formal solution, `Solution.eval` requires [`Rules full rep`](exterior-reduction.md#2-three-hypotheses-for-the-bracket). A relation containing the zero and vacuum pairs, closed under joint linear combinations and carrying $(x,D)$ to $(Q_rx,s^r\partial_s D)$, relates $\mathcal E_n$ to the pulled operator at every order. Verifying this for the actual skew bracket in (5) remains a separate analytic problem.
+**Conditional step.** To interpret the formal solution, `Solution.eval` requires [`Rules full rep`](exterior-reduction.md#2-three-hypotheses-for-the-bracket). A relation containing the zero and vacuum pairs, closed under joint linear combinations and carrying $(x,D)$ to $(Q_rx,s^r\partial_s D)$, relates $\mathcal E_n$ to the pulled operator at every order. The [Airy bracket audit](exterior-bracket.md#5-from-a-rational-certificate-to-evaluation) gives a separate hand proof for the actual skew bracket in (5) and checks how to extend the formal identity in shape.
 
 ## 5. Attempts to break the calculation
 

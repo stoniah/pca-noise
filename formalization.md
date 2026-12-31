@@ -98,4 +98,6 @@ The [first command](fetch-mathlib.sh) runs the pinned cache helper through Leanâ
 
 ## Remaining proof obligations
 
+The [evaluation of the Airy bracket](exterior-bracket.md) verifies the hypotheses of `Solution.eval` and gives a polynomial extension in shape by hand. Both steps remain outside the checked Lean code.
+
 The all-orders argument for the classical white ensembles remains a candidate hand proof. Formalization has yet to reach the skew inverse, Pfaffian identities, derivation of (9) by integration, polynomiality and (8) for the actual Pfaffian insertions, the analytic identification of the canonical symbols with the actual wave profiles, the analytic bracket rule (5), the shape degree for the skew construction, shared wave estimates, endpoint regularity or uniform remainders. Agreement of [the contour](edge-contour.md) and [exterior](edge-exterior.md) algorithms at finite orders gives no bound at arbitrary order. [Hypotheses I and II and conditional Theorem 3.4](https://sigma-journal.com/2026/047/sigma26-047.pdf#page=15) remain outside this Lean result. The normalized PCA and conditional randomization estimates require additional arguments.
