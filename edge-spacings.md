@@ -10,6 +10,8 @@ For the underlying **fresh** laws, a [joint shift calculation](joint-shift.md) c
 
 A common translation drops out of adjacent differences. That observation alone says little about their conditional law, since knowing individual marginal shifts does not identify a coupling. Here is a joint calculation for a fixed number of gaps under exhaustive sign flips. The proposed first change is a dilation, visible in the mean gap itself. Dividing by the next root reduces its coefficient. A different power of that root kills the coefficient.
 
+For the residual after exact signed pair and triangle subtraction, see the [disjoint-pair audit](mixed-gaps.md). The distinction between one normalization and several already matters for two roots.
+
 ## 1. Statement
 
 Let the $p$ columns of $U$ be independent and uniform on the real unit sphere in dimension $n$. Write $\lambda_1\ge\lambda_2\ge\cdots$ for the roots of $C=U^\top U$. Assume $g=p/n\to\gamma\in(0,\infty)$ and put

@@ -330,6 +330,8 @@ Absorb for large $n$. The induction starts with the absence of one-column invari
 
 ### The disjoint pair
 
+The [follow-up audit](mixed-gaps.md) keeps the signed derivative in this bound. Its proposed leading term cancels for one common power but survives for different powers tested jointly.
+
 Let $R_4$ be the four-distinct-label component of $S^2$, keeping both orders of disjoint edges. This direction has projected norm of order $1/n$ and could compete directly with the triangle. First
 $$
 |\mathbb E[(S^2-1)\phi(V)]|=\widetilde O(n^{-4/3}).
