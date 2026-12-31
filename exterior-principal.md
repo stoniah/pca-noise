@@ -4,7 +4,7 @@
 
 [Contour (1)–(2)](edge-contour.md#1-statement) · [Sorted certificates](exterior-certificate.md#1-statement) · [Modes](exterior-modes.md#3-identification-with-the-manuscript) · [Proof map and build](formalization.md#reproduction) · [Finite checks](check_principal.py)
 
-For each order $n$ we can read off the coefficient of $\partial_s^{2n}$ directly from the exterior exponential. This identity is proved in Lean for every rational shape. A second Lean theorem makes the proposed value $((\tau-3)/5)^n/n!$ equivalent to the vanishing of one scalar per order. A **hand argument** below evaluates those scalars via a reciprocal change of variable. Its formal power series steps still need to be checked in Lean.
+For each order $n$ we can read off the coefficient of $\partial_s^{2n}$ directly from the exterior exponential. This identity is proved in Lean for every rational shape. A second Lean theorem makes the proposed value $((\tau-3)/5)^n/n!$ equivalent to the vanishing of one scalar per order. A **hand argument** below evaluates those scalars via a reciprocal change of variable. The [input kernel identity](exterior-spectral.md) now has a Lean proof. Its use on the exterior exponential remains to be formalized.
 
 ## 1. The exact reading
 
@@ -57,7 +57,7 @@ These give the first line of [contour (1) and the coefficient in (2)](edge-conto
 
 ## 3. A reciprocal coordinate for the top layer
 
-**Hand calculation.** We now construct the $Y$ and $c$ of the second sufficient condition. Work coefficientwise in $h$ with independent indeterminates $z,v$. For a skew polynomial $K$ denote its bivector by $b(K)=\sum_{i<j} K_{ij} e_i e_j$ with $K_{ij}=[z^iv^j]K$. Use only the upper triangle.
+**Formal kernel and hand calculation.** We now construct the $Y$ and $c$ of the second sufficient condition. Work coefficientwise in $h$ with independent indeterminates $z,v$. For a skew polynomial $K$ denote its bivector by $b(K)=\sum_{i<j} K_{ij} e_i e_j$ with $K_{ij}=[z^iv^j]K$. Use only the upper triangle.
 
 At order $n$ retain only mass $2n$ in the skew correction. Write $T=h z^2$, $J=(T\varphi)'$, $B=1+\tau T\varphi$, $C=1+T\varphi$, where $\varphi(0)=1$ and $J^2\varphi C=B^2$. Define
 $$
@@ -125,7 +125,7 @@ U_rY=b\big((z^m+v^m)H(z,v)\big)Y .
 $$
 Indeed $U_r$ minus left multiplication by $U_r1$ acts as the derivation shifting each generator up by $m$. Applying it to the exponential gives the stated multiplier on $K$, since the shifted bivector commutes with the exponent. The vacuum contribution is exactly $b((z^m+v^m)S)$. The odd power makes this a polynomial. Substituting (5) in (7) proves $Z_n(Y)=0$ at every order, which is the outstanding second hypothesis for (3) in the hand argument.
 
-This route avoids taking a Pfaffian logarithm and avoids the contour integration by parts. It shares the canonical top symbol with the contour calculation. The passage from the actual formal rows to (4), the use of power series and the assembly of the exterior operator equations are still outside the Lean proof.
+This route avoids taking a Pfaffian logarithm and avoids the contour integration by parts. It shares the canonical top symbol with the contour calculation. The [formal power series proof](exterior-spectral.md) now derives (4) from the actual formal rows after clearing denominators. Applying (4) to the contractions, exponentiating the highest masses and assembling the exterior operator equations still require formal proofs.
 
 ## 5. A close precedent and finite checks
 

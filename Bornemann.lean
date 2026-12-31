@@ -19,3 +19,4 @@ import Bornemann.Principal
 import Bornemann.Lowering
 import Bornemann.Reciprocal
 import Bornemann.Contraction
+import Bornemann.Spectral
